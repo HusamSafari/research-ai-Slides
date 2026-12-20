@@ -49,7 +49,7 @@
     var ar = I.lang === 'ar';
     return {
       slug: slug, title: ar ? 'عرض جديد' : 'New presentation', description: '', subject: ar ? 'عام' : 'General', category: '',
-      lang: ar ? 'ar' : 'en', dir: ar ? 'rtl' : 'ltr', theme: 'academic', transition: 'slide', footer: '',
+      lang: ar ? 'ar' : 'en', dir: ar ? 'rtl' : 'ltr', theme: 'ornev', transition: 'slide', footer: '',
       slides: [Object.assign({ id: 'cover', tone: 'beige' }, clone(TPL.cover.sample), ar ? { eyebrow: 'اسم المقرر', title: 'عنوان العرض', subtitle: 'عنوان فرعي', presenter: 'اسم المقدم' } : {})]
     };
   }
@@ -76,7 +76,7 @@
 
   function thumb(s, i) {
     var box = el('div', { class: 'ed-thumb' });
-    var c = el('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'academic'), dir: deck.dir });
+    var c = el('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'ornev'), dir: deck.dir });
     c.innerHTML = R.sectionHTML(s, { deck: deck, index: i, base: base() }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
     box.appendChild(c);
     return box;
@@ -104,7 +104,7 @@
   }
   function renderCanvas() {
     var c = $('#canvas');
-    c.className = 'ed-canvas sl theme-' + (deck.theme || 'academic');
+    c.className = 'ed-canvas sl theme-' + (deck.theme || 'ornev');
     c.setAttribute('dir', deck.dir || 'rtl'); c.setAttribute('lang', deck.lang || 'ar');
     var s = deck.slides[cur];
     c.innerHTML = s ? R.sectionHTML(s, { deck: deck, index: cur, base: base() }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '') : '';
@@ -293,7 +293,7 @@
   }
   function settings() {
     var f = $('#deck-form');
-    ['title', 'slug', 'description', 'subject', 'category', 'lang', 'theme', 'transition', 'footer'].forEach(function (k) { f.elements[k].value = deck[k] || (k === 'theme' ? 'academic' : k === 'transition' ? 'slide' : ''); });
+    ['title', 'slug', 'description', 'subject', 'category', 'lang', 'theme', 'transition', 'footer'].forEach(function (k) { f.elements[k].value = deck[k] || (k === 'theme' ? 'ornev' : k === 'transition' ? 'slide' : ''); });
     $('#deck-dlg').showModal();
   }
   $('#deck-dlg').addEventListener('close', function () {

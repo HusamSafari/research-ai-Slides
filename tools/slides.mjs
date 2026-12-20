@@ -66,7 +66,7 @@ function sync({ quiet } = {}) {
     const thumb = ['thumb.jpg', 'thumb.png', 'thumb.webp'].find((f) => existsSync(join(DECKS, slug, f)));
     entries.push({
       slug, title: deck.title, description: deck.description || '', subject: deck.subject || '', category: deck.category || '',
-      lang: deck.lang || 'ar', dir: deck.dir || (deck.lang === 'en' ? 'ltr' : 'rtl'), theme: deck.theme || 'academic',
+      lang: deck.lang || 'ar', dir: deck.dir || (deck.lang === 'en' ? 'ltr' : 'rtl'), theme: deck.theme || 'ornev',
       slides: deck.slides.length, thumbnail: thumb ? `decks/${slug}/${thumb}` : '', updated: deck.updated || '',
       flags: deck.slides.reduce((n, s) => n + (s.flags ? s.flags.length : 0), 0), order: deck.order ?? 100
     });
@@ -88,7 +88,7 @@ function create(slug) {
     slug, title: opt('title', ar ? 'عنوان العرض' : 'Presentation title'),
     description: ar ? 'وصف قصير للعرض.' : 'Short description.',
     subject: opt('subject', ar ? 'عام' : 'General'), category: opt('category', ar ? 'عروض' : 'Talks'),
-    lang, dir: ar ? 'rtl' : 'ltr', theme: 'academic', transition: 'slide', footer: '', updated: new Date().toISOString().slice(0, 10),
+    lang, dir: ar ? 'rtl' : 'ltr', theme: 'ornev', transition: 'slide', footer: '', updated: new Date().toISOString().slice(0, 10),
     slides: [
       { id: 'cover', template: 'cover', tone: 'beige', eyebrow: ar ? 'اسم المقرر' : 'Course', title: ar ? 'عنوان العرض' : 'Presentation title', subtitle: '', presenter: '' },
       { id: 'intro', template: 'bullets', tone: 'blue', title: ar ? 'المحاور' : 'Outline', items: [ar ? 'النقطة الأولى' : 'First point', ar ? 'النقطة الثانية' : 'Second point'], notes: '' },

@@ -18,9 +18,13 @@
     var jobs = [], seen = {};
     css.replace(/url\((['"]?)([^'")]+)\1\)/g, function (_, q, u) {
       if (/^data:/.test(u) || seen[u]) return; seen[u] = 1;
-      jobs.push(dataURL(abs(u, cssUrl)).then(function (d) { seen[u] = d; }, function () { seen[u] = u; }));
+      jobs.push(dataURL(abs(u, cssUrl)).then(function (d) { seen[u] = d; }, function () { seen[u] = null; }));
     });
     return Promise.all(jobs).then(function () {
+      // a font that could not be fetched is dropped, so the offline file never calls the network
+      css = css.replace(/@font-face\s*\{[^}]*\}/g, function (rule) {
+        var m = rule.match(/url\((['"]?)([^'")]+)\1\)/); return m && seen[m[2]] === null ? '' : rule;
+      });
       return css.replace(/url\((['"]?)([^'")]+)\1\)/g, function (m, q, u) { return /^data:/.test(u) ? m : 'url(' + seen[u] + ')'; });
     });
   }

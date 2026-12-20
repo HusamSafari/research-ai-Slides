@@ -42,7 +42,7 @@
     document.documentElement.dir = dir;
     document.title = R.plainTitle({ title: deck.title }) + ' — Slides';
     var reveal = $('.reveal');
-    reveal.classList.add('sl', 'theme-' + (deck.theme || 'academic'));
+    reveal.classList.add('sl', 'theme-' + (deck.theme || 'ornev'));
     reveal.setAttribute('dir', dir);
     $('.reveal .slides').innerHTML = R.deckHTML(deck, base);
 
@@ -145,7 +145,7 @@
     deck.slides.forEach(function (s, i) {
       var li = h('li', { 'data-i': i, class: s.template === 'section' || s.template === 'cover' ? 'is-section' : '' });
       var thumb = h('div', { class: 'toc-thumb' });
-      var canvas = h('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'academic'), dir: deck.dir || 'rtl' });
+      var canvas = h('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'ornev'), dir: deck.dir || 'rtl' });
       canvas.innerHTML = R.sectionHTML(s, { deck: deck, index: i, base: base }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
       thumb.appendChild(canvas);
       li.appendChild(thumb);

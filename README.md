@@ -22,7 +22,7 @@ assets/js/render.js     templates: deck.json → HTML (shared by player, editor,
 assets/js/player.js     Reveal.js player + toolbar
 assets/js/editor.js     editor
 assets/js/export.js     offline single-file export
-assets/css/slides.css   slide layout + default "academic" theme
+assets/css/slides.css   slide layout + default "ornev" theme (ORNEV design tokens)
 assets/css/themes.css   other themes (midnight, minimal)
 assets/vendor/reveal/   Reveal.js 5.2.1 (MIT), vendored so offline works
 assets/fonts/           IBM Plex Sans Arabic (OFL), self-hosted
@@ -65,7 +65,7 @@ Every push to `main` deploys to production; every other branch / pull request ge
   "subject": "Group heading in the library",
   "category": "Filter chip in the library",
   "lang": "en", "dir": "ltr",     // "ar" + "rtl" for Arabic
-  "theme": "academic",            // academic | midnight | minimal
+  "theme": "ornev",               // ornev | midnight | minimal
   "transition": "slide",          // slide | fade | convex | concave | zoom | none
   "footer": "Running footer text", // optional, with automatic page numbers
   "visibility": "public",         // "hidden" keeps it out of the library (URL still works)

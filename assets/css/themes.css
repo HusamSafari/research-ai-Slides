@@ -1,43 +1,43 @@
 /* Slides — reusable themes. A deck picks one with "theme" in deck.json.
-   "academic" is the default defined in slides.css. Each theme re-maps the
+   "ornev" is the default defined in slides.css. Each theme re-maps the
    per-slide tones (blue, purple, green, peach, beige, dark), so any deck can switch
    theme without touching its slides. Add a theme by copying a block below. */
 
 /* ---- midnight: dark stage for large halls ---- */
-.sl.theme-midnight { --navy: #0b1426; --blue: #3b82f6; }
-.sl.theme-midnight section[class*="tone-"] { --bg: #0e1729; --card: #16233c; --ink: #eef3fb; --muted: #a9b6cc; --line: #26385a; --soft: #16233c; --soft2: #13263a; }
-.sl.theme-midnight .tone-blue  { --accent: #5aa2ff; --kicker: #7cb6ff; }
-.sl.theme-midnight .tone-purple  { --accent: #d59ac6; --kicker: #e0b1d4; }
-.sl.theme-midnight .tone-green { --accent: #34d3a3; --kicker: #5fe0b8; }
-.sl.theme-midnight .tone-peach { --accent: #ffad66; --kicker: #ffc08a; }
-.sl.theme-midnight .tone-beige, .sl.theme-midnight .tone-dark { --accent: #9fc3ff; --kicker: #9fc3ff; }
-.sl.theme-midnight .cover { background: #0e1729; }
-.sl.theme-midnight .cover-title, .sl.theme-midnight .cover-eyebrow, .sl.theme-midnight .cover-sub, .sl.theme-midnight .cover-presenter, .sl.theme-midnight .cover-meta { color: #eef3fb; }
-.sl.theme-midnight .row-label, .sl.theme-midnight .col-title, .sl.theme-midnight .callout, .sl.theme-midnight .summary { background: #22355a; }
-.sl.theme-midnight .row.alt .row-label, .sl.theme-midnight .col.accent .col-title { background: #2f62c9; }
-.sl.theme-midnight .stat, .sl.theme-midnight .stat-box, .sl.theme-midnight .aside, .sl.theme-midnight .table-wrap, .sl.theme-midnight .flow-step, .sl.theme-midnight .ag-head, .sl.theme-midnight .ag-col li > * { background: #16233c; }
-.sl.theme-midnight table.data td, .sl.theme-midnight table.data th { color: #eef3fb; }
-.sl.theme-midnight table.data tbody th, .sl.theme-midnight table.data tbody tr:nth-child(even) td { background: #1a2944; }
-.sl.theme-midnight .stat.s2 .stat-v, .sl.theme-midnight .split .item h3, .sl.theme-midnight .aside h3, .sl.theme-midnight .cards.compact .card h3 { color: #8fbaff; }
-.sl.theme-midnight .stat.s0 .stat-v { color: #e0a8d4; }
-.sl.theme-midnight .col-sub { color: #8fbaff; }
-.sl.theme-midnight .bar-track { background: #1e2c47; }
-.sl.theme-midnight .pc.pros { background: #12302a; } .sl.theme-midnight .pc.cons { background: #3a1a1c; }
-.sl.theme-midnight .pc.pros h3, .sl.theme-midnight .pc.pros .ico { color: #5fe0b8; }
-.sl.theme-midnight .pc.cons h3, .sl.theme-midnight .pc.cons .ico, .sl.theme-midnight .pc.cons li strong { color: #ff9a92; }
+.sl.theme-midnight { --navy: #1B1916; --blue: #35596A; }
+.sl.theme-midnight section[class*="tone-"] { --bg: #24211E; --card: #2F2B27; --ink: #F4F1EC; --muted: #BDB5AA; --line: #3A3632; --soft: #2F2B27; --soft2: #2B2824; }
+.sl.theme-midnight .tone-blue  { --accent: #F0CC71; --kicker: #F0CC71; }
+.sl.theme-midnight .tone-purple  { --accent: #DEB068; --kicker: #DEB068; }
+.sl.theme-midnight .tone-green { --accent: #A8B78C; --kicker: #A8B78C; }
+.sl.theme-midnight .tone-peach { --accent: #DEB068; --kicker: #DEB068; }
+.sl.theme-midnight .tone-beige, .sl.theme-midnight .tone-dark { --accent: #F0CC71; --kicker: #F0CC71; }
+.sl.theme-midnight .cover { background: #24211E; }
+.sl.theme-midnight .cover-title, .sl.theme-midnight .cover-eyebrow, .sl.theme-midnight .cover-sub, .sl.theme-midnight .cover-presenter, .sl.theme-midnight .cover-meta { color: #F4F1EC; }
+.sl.theme-midnight .row-label, .sl.theme-midnight .col-title, .sl.theme-midnight .callout, .sl.theme-midnight .summary { background: #3A3632; }
+.sl.theme-midnight .row.alt .row-label, .sl.theme-midnight .col.accent .col-title { background: #35596A; }
+.sl.theme-midnight .stat, .sl.theme-midnight .stat-box, .sl.theme-midnight .aside, .sl.theme-midnight .table-wrap, .sl.theme-midnight .flow-step, .sl.theme-midnight .ag-head, .sl.theme-midnight .ag-col li > * { background: #2F2B27; }
+.sl.theme-midnight table.data td, .sl.theme-midnight table.data th { color: #F4F1EC; }
+.sl.theme-midnight table.data tbody th, .sl.theme-midnight table.data tbody tr:nth-child(even) td { background: #2B2824; }
+.sl.theme-midnight .stat.s2 .stat-v, .sl.theme-midnight .split .item h3, .sl.theme-midnight .aside h3, .sl.theme-midnight .cards.compact .card h3 { color: #F0CC71; }
+.sl.theme-midnight .stat.s0 .stat-v { color: #DEB068; }
+.sl.theme-midnight .col-sub { color: #F0CC71; }
+.sl.theme-midnight .bar-track { background: #3A3632; }
+.sl.theme-midnight .pc.pros { background: #2C3026; } .sl.theme-midnight .pc.cons { background: #3A2422; }
+.sl.theme-midnight .pc.pros h3, .sl.theme-midnight .pc.pros .ico { color: #A8B78C; }
+.sl.theme-midnight .pc.cons h3, .sl.theme-midnight .pc.cons .ico, .sl.theme-midnight .pc.cons li strong { color: #F0A49A; }
 
 /* ---- minimal: white paper, black ink, one accent ---- */
-.sl.theme-minimal { --navy: #111111; --blue: #2f54eb; }
-.sl.theme-minimal section[class*="tone-"] { --bg: #ffffff; --card: #f6f6f4; --ink: #121212; --muted: #555555; --line: #e3e3e0; --soft: #f4f4f2; --soft2: #eef2fe; --accent: #2f54eb; --kicker: #2f54eb; }
-.sl.theme-minimal section.tone-dark { --bg: #121212; --card: #1d1d1d; --ink: #f5f5f5; --muted: #bdbdbd; --line: #333; --soft: #1d1d1d; --soft2: #1d1d1d; --accent: #8aa4ff; --kicker: #8aa4ff; }
+.sl.theme-minimal { --navy: #111111; --blue: #35596A; }
+.sl.theme-minimal section[class*="tone-"] { --bg: #ffffff; --card: #f6f6f4; --ink: #121212; --muted: #555555; --line: #e3e3e0; --soft: #f4f4f2; --soft2: #F6EFE3; --accent: #35596A; --kicker: #35596A; }
+.sl.theme-minimal section.tone-dark { --bg: #121212; --card: #1d1d1d; --ink: #f5f5f5; --muted: #bdbdbd; --line: #333; --soft: #1d1d1d; --soft2: #1d1d1d; --accent: #F0CC71; --kicker: #F0CC71; }
 .sl.theme-minimal .cover { background: #f6f6f4; }
-.sl.theme-minimal .cover-chart { background: #121212; border-top-color: #2f54eb; }
+.sl.theme-minimal .cover-chart { background: #121212; border-top-color: #35596A; }
 .sl.theme-minimal .cover-chart i { background: #333; }
 .sl.theme-minimal .card, .sl.theme-minimal .stat, .sl.theme-minimal .flow-step { box-shadow: none; border: 1px solid #e3e3e0; }
-.sl.theme-minimal .split .item h3, .sl.theme-minimal .cards.compact .card h3, .sl.theme-minimal .aside h3 { color: #2f54eb; }
-.sl.theme-midnight table.data td.hl { background: #22355a !important; }
-.sl.theme-midnight .stat-box h3 { color: #e0a8d4; }
-.sl.theme-midnight .timeline li:nth-child(even) .tl-when { background: #22355a; }
-.sl.theme-midnight .bar.b2 .bar-fill { background: #5b84e8; } .sl.theme-midnight .bar.b2 .bar-v { color: #8fb0ff; }
-.sl.theme-midnight .bar.b0 .bar-v { color: #e0a8d4; }
-.sl.theme-minimal table.data td.hl { background: #eef2fe !important; }
+.sl.theme-minimal .split .item h3, .sl.theme-minimal .cards.compact .card h3, .sl.theme-minimal .aside h3 { color: #35596A; }
+.sl.theme-midnight table.data td.hl { background: #3A3632 !important; }
+.sl.theme-midnight .stat-box h3 { color: #DEB068; }
+.sl.theme-midnight .timeline li:nth-child(even) .tl-when { background: #3A3632; }
+.sl.theme-midnight .bar.b2 .bar-fill { background: #6B7A55; } .sl.theme-midnight .bar.b2 .bar-v { color: #A8B78C; }
+.sl.theme-midnight .bar.b0 .bar-v { color: #DEB068; }
+.sl.theme-minimal table.data td.hl { background: #F6EFE3 !important; }

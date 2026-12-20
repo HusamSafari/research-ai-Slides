@@ -1,8 +1,11 @@
 /* Slides — app UI (library, editor, docs). */
 :root {
-  --ui-font: 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-bg: #f5f7fb; --ui-card: #fff; --ui-ink: #0f1f3d; --ui-muted: #5b6b84; --ui-line: #dfe5ee;
-  --ui-accent: #1a5fd0; --ui-accent-ink: #fff; --ui-navy: #10284a;
+  /* ORNEV design tokens */
+  --ui-font: 'ORNEV Font', 'Plex Arabic', 'SF Pro Text', 'SF Arabic', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
+  --ui-bg: #F4F1EC; --ui-bg-2: #ECE7E0; --ui-card: #FFFEFB; --ui-ink: #2A2622; --ui-ink-2: #5A544E; --ui-muted: #857E77; --ui-line: #DDD7CF;
+  --ui-accent: #35596A; --ui-accent-hover: #2B4A58; --ui-accent-ink: #fff; --ui-navy: #24211E;
+  --ui-cta: #F0CC71; --ui-cta-hover: #DEB068; --ui-on-cta: #161513; --ui-brass: #B8925A; --ui-olive: #6B7A55; --ui-kicker: #7A5C2E;
+  --ui-brand: #E20202; --ui-radius: 4px;
 }
 * { box-sizing: border-box; }
 body.app { margin: 0; font-family: var(--ui-font); background: var(--ui-bg); color: var(--ui-ink); line-height: 1.6; }
@@ -56,3 +59,40 @@ a { color: var(--ui-accent); }
 .docs :not(pre) > code { background: #e8edf5; padding: 1px 5px; border-radius: 4px; }
 .docs table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .docs th, .docs td { border: 1px solid var(--ui-line); padding: 6px 10px; text-align: start; }
+
+/* ---------- ORNEV look ---------- */
+body.app { font-size: 15px; }
+.btn { background: var(--ui-cta); border-color: var(--ui-cta); color: var(--ui-on-cta); border-radius: var(--ui-radius); font-weight: 400; padding: 8px 16px; }
+.btn:hover { background: var(--ui-cta-hover); border-color: var(--ui-cta-hover); filter: none; }
+.btn.ghost { background: transparent; color: var(--ui-ink); border-color: var(--ui-ink); }
+.btn.ghost:hover { background: var(--ui-bg-2); }
+.btn.danger { color: #A3261F; border-color: #A3261F; background: transparent; }
+.btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.app-head { background: var(--ui-card); color: var(--ui-ink); border-bottom: 1px solid var(--ui-line); padding: 12px clamp(16px, 5vw, 64px); }
+.brand { color: var(--ui-ink); font-weight: 600; letter-spacing: 0; }
+.brand span { background: var(--ui-ink); color: #fff; border-radius: 4px; padding: 1px 10px; font-size: 19px; }
+.brand img { display: none; }
+.tagline { color: var(--ui-ink-2); }
+.app-head .btn.ghost { color: var(--ui-ink); border-color: var(--ui-ink); }
+.lib { max-width: 1440px; padding: 40px clamp(16px, 5vw, 64px); }
+.lib-tools h1 { font-weight: 400; font-size: 30px; }
+.lib-tools h1::after { content: ''; display: block; width: 120px; height: 3px; background: var(--ui-brass); border-radius: 2px; margin-top: 14px; }
+#q { border-radius: var(--ui-radius); border-color: #CFC9C1; background: var(--ui-card); height: 44px; }
+.chips button { border-radius: 999px; background: var(--ui-card); border-color: var(--ui-line); font-size: 13px; padding: 6px 14px; }
+.chips button[aria-selected=true] { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
+.subject h2 { color: var(--ui-kicker); font-size: 13px; font-weight: 700; text-transform: none; margin-top: 34px; }
+.deck-card { border-radius: var(--ui-radius); box-shadow: none; border: 1px solid var(--ui-line); border-bottom: 3px solid var(--ui-brass); background: var(--ui-card); }
+.deck-grid > .deck-card:nth-child(3n+2) { border-bottom-color: var(--ui-olive); }
+.deck-grid > .deck-card:nth-child(3n+3) { border-bottom-color: var(--ui-navy); }
+.deck-thumb { background: var(--ui-bg-2); }
+.deck-count { background: var(--ui-accent); border-radius: 999px; padding: 2px 10px; }
+.deck-cat { color: var(--ui-kicker); font-weight: 700; }
+.deck-body h3 { font-weight: 600; font-size: 17px; }
+.deck-body p { color: var(--ui-ink-2); }
+.deck-meta { color: var(--ui-muted); }
+.app-foot { border-top: 1px solid var(--ui-line); color: var(--ui-muted); margin-top: 40px; }
+.docs h1 { font-weight: 400; } .docs h2 { font-weight: 500; border-bottom-color: var(--ui-line); }
+.docs pre { background: var(--ui-navy); border-radius: var(--ui-radius); }
+.docs :not(pre) > code { background: var(--ui-bg-2); }
+.docs table { background: var(--ui-card); }
+.docs th { background: var(--ui-bg-2); font-weight: 600; }

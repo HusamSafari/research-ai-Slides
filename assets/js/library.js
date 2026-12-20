@@ -61,7 +61,7 @@
       var slug = el.dataset.slug;
       fetch('decks/' + encodeURIComponent(slug) + '/deck.json').then(function (r) { return r.json(); }).then(function (deck) {
         var c = document.createElement('div');
-        c.className = 'thumb-canvas sl theme-' + (deck.theme || 'academic'); c.dir = deck.dir || 'rtl';
+        c.className = 'thumb-canvas sl theme-' + (deck.theme || 'ornev'); c.dir = deck.dir || 'rtl';
         c.innerHTML = R.sectionHTML(deck.slides[0], { deck: deck, index: 0, base: 'decks/' + slug + '/' }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
         el.appendChild(c);
         var fit = function () { c.style.transform = 'scale(' + (el.clientWidth / 1280) + ')'; };

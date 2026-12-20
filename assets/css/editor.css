@@ -70,3 +70,26 @@ body.editor { height: 100vh; display: flex; flex-direction: column; overflow: hi
   .ed-stage { order: 1; } .ed-canvas-wrap { height: 56vw; flex: none; }
   .ed-props { order: 3; }
 }
+
+/* ---------- ORNEV look ---------- */
+.ed-head { background: var(--ui-card); color: var(--ui-ink); border-bottom: 1px solid var(--ui-line); }
+.ed-head .btn.ghost { color: var(--ui-ink); border-color: var(--ui-line); }
+.ed-head .btn.ghost:hover { border-color: var(--ui-ink); }
+.ed-title { color: var(--ui-ink); border-color: #CFC9C1; border-radius: 4px; }
+.ed-status { color: var(--ui-kicker); }
+.ed-list, .ed-props, .ed-stage-bar { background: var(--ui-card); }
+.ed-stage { background: var(--ui-bg-2); }
+.ed-canvas { box-shadow: 0 24px 60px rgba(42,38,34,.18); }
+.ed-slides li { border-radius: 4px; }
+.ed-slides li:hover { background: var(--ui-bg); }
+.ed-slides li.active { border-color: var(--ui-accent); background: var(--ui-bg); }
+.ed-num { background: var(--ui-accent); border-radius: 999px; }
+.ed-thumb { border-radius: 3px; box-shadow: none; border: 1px solid var(--ui-line); }
+.tabs button[aria-selected=true] { color: var(--ui-ink); border-color: var(--ui-brass); }
+.ed-form input, .ed-form textarea, .ed-form select, .ed-dialog input, .ed-dialog textarea, .ed-dialog select { border-radius: 4px; border-color: #CFC9C1; background: var(--ui-card); }
+.grp-item { border-radius: 4px; background: var(--ui-bg); }
+.ed-dialog { border-radius: 8px; background: var(--ui-card); }
+.ed-dialog h2 { font-weight: 500; }
+.tpl { border-radius: 4px; background: var(--ui-card); }
+.tpl:hover { border-color: var(--ui-brass); }
+.mini { border-radius: 4px; }
