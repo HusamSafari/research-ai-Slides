@@ -1,19 +1,4 @@
 {
   "generated": "node tools/slides.mjs sync",
-  "decks": [
-    {
-      "slug": "html-demo",
-      "title": "عرض تجريبي: شرائح HTML",
-      "description": "عرض بمحتوى افتراضي: كل شريحة HTML/CSS/JavaScript، وفيه حاسبة ورسم بياني تفاعلي.",
-      "subject": "عروض تجريبية",
-      "category": "تجريبي",
-      "lang": "ar",
-      "dir": "rtl",
-      "slides": 4,
-      "thumbnail": "",
-      "updated": "2026-12-20",
-      "flags": 0,
-      "order": 1
-    }
-  ]
+  "decks": []
 }
