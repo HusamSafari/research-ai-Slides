@@ -1,4 +1,19 @@
 {
   "generated": "node tools/slides.mjs sync",
-  "decks": []
+  "decks": [
+    {
+      "slug": "odoo-cloud",
+      "title": "Odoo والمنصات السحابية",
+      "description": "إزاي شركة مصرية صغيرة بتستورد ملابس (شركة النيل) تدير سلسلة الإمداد من على الكلاود بـ Odoo — ونظرة نقدية، وخريطة 50 منصة، وقرار.",
+      "subject": "إدارة حلول الأعمال السحابية",
+      "category": "ماجستير",
+      "lang": "ar",
+      "dir": "rtl",
+      "slides": 45,
+      "thumbnail": "",
+      "updated": "2026-12-20",
+      "flags": 0,
+      "order": 1
+    }
+  ]
 }

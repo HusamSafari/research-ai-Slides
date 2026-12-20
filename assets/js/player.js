@@ -64,10 +64,24 @@
         if (params.has('autoprint')) setTimeout(function () { window.print(); }, 900);
         return;
       }
+      slideStates();
       toolbar();
       revealDeck.addKeyBinding({ keyCode: 84, key: 'T', description: t('toc') }, toggleToc);
       revealDeck.addKeyBinding({ keyCode: 191, key: '?', description: t('help') }, function () { toast(t('keys'), 5000); });
     });
+  }
+
+  // ---------- tell each slide when it is shown / hidden (for animations) ----------
+  function slideStates() {
+    function tell(sec, state) {
+      var f = sec && sec.querySelector('.slide-frame');
+      if (f && f.contentWindow) f.contentWindow.postMessage({ slidesState: state }, '*');
+    }
+    document.querySelectorAll('.reveal .slide-frame').forEach(function (f) {
+      f.addEventListener('load', function () { if (f.closest('section') === revealDeck.getCurrentSlide()) tell(f.closest('section'), 'enter'); });
+    });
+    revealDeck.on('slidechanged', function (e) { tell(e.previousSlide, 'leave'); tell(e.currentSlide, 'enter'); });
+    tell(revealDeck.getCurrentSlide(), 'enter');
   }
 
   // ---------- toolbar ----------

@@ -40,7 +40,12 @@
   var KEY_JS =
     "(function(){var K={ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1,PageUp:1,PageDown:1,' ':1,Escape:1,f:1,F:1,s:1,S:1,t:1,T:1,o:1,O:1,b:1,B:1,'.':1};" +
     "addEventListener('keydown',function(e){var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;" +
-    "if(K[e.key]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();parent.postMessage({slidesKey:e.key},'*')}})})();";
+    "if(K[e.key]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();parent.postMessage({slidesKey:e.key},'*')}});" +
+    // slide state from the player: html.is-active while the slide is on screen (CSS animations key off it),
+    // and 'slide:enter' / 'slide:leave' events for slide scripts.
+    "addEventListener('message',function(e){var d=e.data;if(!d||!d.slidesState)return;var h=document.documentElement,c=h.classList;" +
+    "if(d.slidesState==='enter'){c.remove('is-active');void h.offsetWidth;c.add('is-active');document.dispatchEvent(new Event('slide:enter'))}" +
+    "else{c.remove('is-active');document.dispatchEvent(new Event('slide:leave'))}})})();";
 
   function isFullDoc(h) { return /^\s*(<!doctype|<html[\s>])/i.test(h || ''); }
 
