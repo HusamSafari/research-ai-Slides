@@ -22,6 +22,11 @@
       template: 'القالب', tone: 'لون الجزء', slideId: 'معرّف الشريحة (للروابط)', notes: 'ملاحظات المقدم', flags: 'ملاحظات المراجعة',
       invalidJson: 'JSON غير صالح', imported: 'تم الاستيراد', draft: 'مسودة محلية', published: 'النسخة المنشورة',
       uploadImg: 'رفع صورة', addItem: 'إضافة عنصر', remove: 'حذف', transitionSlide: 'انتقال الشريحة', defaultOpt: 'افتراضي',
+      addHtmlFile: 'إضافة ملف HTML', rerun: 'إعادة التشغيل', slideInfo: 'بيانات الشريحة', fSlideTitle: 'عنوان الشريحة (للفهرس)',
+      fHead: 'قالب العرض المشترك: CSS/JS/HTML يُضاف لكل الشرائح (داخل <head>)',
+      hintHtml: 'اكتب HTML الشريحة (مساحة 1280×720)، أو ألصق صفحة HTML كاملة تبدأ بـ <!DOCTYPE html>. الصور: img/اسم-الملف داخل مجلد العرض.',
+      hintCss: 'CSS خاص بهذه الشريحة. متاح: var(--ink) var(--bg) var(--card) var(--slate) var(--brass) var(--olive) var(--night) var(--gold) var(--font).',
+      hintJs: 'JavaScript يعمل بعد تحميل الشريحة، داخل بيئة معزولة (حاسبات، رسوم، تفاعل). Ctrl+Enter لإعادة التشغيل.',
       newSlug: 'عرض-جديد', bigImage: 'الصورة كبيرة؛ الأفضل وضعها في مجلد img داخل العرض على GitHub.'
     },
     en: {
@@ -42,6 +47,11 @@
       template: 'Template', tone: 'Section colour', slideId: 'Slide id (for links)', notes: 'Speaker notes', flags: 'Review notes',
       invalidJson: 'Invalid JSON', imported: 'Imported', draft: 'Local draft', published: 'Published version',
       uploadImg: 'Upload image', addItem: 'Add item', remove: 'Remove', transitionSlide: 'Slide transition', defaultOpt: 'Default',
+      addHtmlFile: 'Add HTML file', rerun: 'Re-run', slideInfo: 'Slide info', fSlideTitle: 'Slide title (for contents)',
+      fHead: 'Shared deck template: CSS/JS/HTML added to every slide (inside <head>)',
+      hintHtml: 'Write the slide HTML (1280×720 canvas), or paste a complete HTML page starting with <!DOCTYPE html>. Images: img/file-name inside the deck folder.',
+      hintCss: 'CSS for this slide. Available: var(--ink) var(--bg) var(--card) var(--slate) var(--brass) var(--olive) var(--night) var(--gold) var(--font).',
+      hintJs: 'JavaScript that runs after the slide loads, in a sandbox (calculators, charts, interaction). Ctrl+Enter re-runs.',
       newSlug: 'new-deck', bigImage: 'Large image; better to put it in the deck img folder on GitHub.'
     }
   };

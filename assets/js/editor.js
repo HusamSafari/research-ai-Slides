@@ -1,21 +1,19 @@
-/* Slides — browser slide editor.
-   Edits a deck in the browser and keeps it as a local draft (localStorage).
-   GitHub stays the source of truth: the editor exports deck.json and opens the
-   right GitHub page to commit it. No credentials or tokens live in this code. */
+/* Slides — browser editor for HTML slides.
+   Each slide is HTML + CSS + JavaScript; the preview runs it live in a sandbox.
+   Work is kept as a local draft (localStorage). GitHub stays the source of truth:
+   "Publish" copies deck.json and opens the right file on GitHub. No credentials here. */
 (function () {
   'use strict';
-  var R = window.SlideRender, I = window.Slidesi18n, t = I.t, TPL = R.templates;
+  var R = window.SlideRender, I = window.Slidesi18n, t = I.t;
   var SITE = window.SLIDES_SITE || { repo: '', branch: 'main' };
   var params = new URLSearchParams(location.search);
-  var deck, published = null, cur = 0, history = [], future = [], saveTimer;
-  var TONES = ['blue', 'purple', 'green', 'peach', 'beige', 'dark'];
+  var deck, published = null, cur = 0, undoStack = [], redoStack = [], saveTimer, previewTimer, tab = 'html';
 
   function $(s) { return document.querySelector(s); }
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
       if (k === 'text') e.textContent = attrs[k];
-      else if (k === 'html') e.innerHTML = attrs[k];
       else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
       else if (attrs[k] != null && attrs[k] !== false) e.setAttribute(k, attrs[k]);
     });
@@ -25,362 +23,215 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function key() { return 'slides.draft.' + deck.slug; }
   function base() { return 'decks/' + encodeURIComponent(deck.slug) + '/'; }
-  function status(msg) { var s = $('#status'); s.textContent = msg; clearTimeout(s._t); s._t = setTimeout(function () { s.textContent = isDraft() ? t('draft') : ''; }, 2200); }
-  function isDraft() { return !!I.store(key()); }
+  function ctx(i) { return { deck: deck, index: i, base: base(), root: '' }; }
+  function status(msg) { var s = $('#status'); s.textContent = msg; clearTimeout(s._t); s._t = setTimeout(function () { s.textContent = I.store(key()) ? t('draft') : ''; }, 2200); }
 
-  // ---------- persistence ----------
-  function snapshot() { history.push(JSON.stringify(deck)); if (history.length > 100) history.shift(); future = []; }
-  function changed(opts) {
-    opts = opts || {};
+  // ---------- persistence & history ----------
+  function snapshot() { undoStack.push(JSON.stringify(deck)); if (undoStack.length > 150) undoStack.shift(); redoStack = []; }
+  function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       deck.updated = new Date().toISOString().slice(0, 10);
-      I.store(key(), JSON.stringify(deck));
-      var list = JSON.parse(I.store('slides.drafts') || '[]'); if (list.indexOf(deck.slug) < 0) { list.push(deck.slug); I.store('slides.drafts', JSON.stringify(list)); }
-      status(t('saved'));
+      I.store(key(), JSON.stringify(deck)); status(t('saved'));
     }, 400);
-    if (!opts.keepForm) renderAll(); else { renderList(); renderCanvas(); }
   }
-  function undo() { if (!history.length) return; future.push(JSON.stringify(deck)); deck = JSON.parse(history.pop()); cur = Math.min(cur, deck.slides.length - 1); changed(); }
-  function redo() { if (!future.length) return; history.push(JSON.stringify(deck)); deck = JSON.parse(future.pop()); changed(); }
+  function changed(full) { save(); if (full) renderAll(); else { schedulePreview(); renderListItem(cur); } }
+  function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(deck)); deck = JSON.parse(undoStack.pop()); cur = Math.min(cur, deck.slides.length - 1); save(); renderAll(); }
+  function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(deck)); deck = JSON.parse(redoStack.pop()); save(); renderAll(); }
 
+  function blankSlide(id) { var s = clone(R.NEW_SLIDE); s.id = id; if (deck && deck.lang === 'en') { s.html = s.html.replace('عنوان الشريحة', 'Slide title').replace('اكتب HTML هنا، أو ألصق صفحة HTML كاملة.', 'Write HTML here, or paste a complete HTML page.'); } return s; }
   function newDeck() {
-    var slug = t('newSlug') === 'عرض-جديد' ? 'new-deck-' + Date.now().toString(36).slice(-4) : 'new-deck-' + Date.now().toString(36).slice(-4);
     var ar = I.lang === 'ar';
-    return {
-      slug: slug, title: ar ? 'عرض جديد' : 'New presentation', description: '', subject: ar ? 'عام' : 'General', category: '',
-      lang: ar ? 'ar' : 'en', dir: ar ? 'rtl' : 'ltr', theme: 'ornev', transition: 'slide', footer: '',
-      slides: [Object.assign({ id: 'cover', tone: 'beige' }, clone(TPL.cover.sample), ar ? { eyebrow: 'اسم المقرر', title: 'عنوان العرض', subtitle: 'عنوان فرعي', presenter: 'اسم المقدم' } : {})]
-    };
+    deck = { slug: 'new-deck-' + Date.now().toString(36).slice(-4), title: ar ? 'عرض جديد' : 'New presentation', description: '', subject: '', category: '',
+      lang: ar ? 'ar' : 'en', dir: ar ? 'rtl' : 'ltr', transition: 'slide', head: '', slides: [] };
+    deck.slides.push(blankSlide('slide-1'));
+    return deck;
   }
   function load() {
     var slug = params.get('deck');
-    if (params.get('new') || !slug) { deck = newDeck(); changed(); return Promise.resolve(); }
+    if (params.get('new') || !slug) { newDeck(); save(); renderAll(); return Promise.resolve(); }
     return fetch('decks/' + encodeURIComponent(slug) + '/deck.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { published = d; }, function () { published = null; })
       .then(function () {
         var draft = I.store('slides.draft.' + slug);
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
+        deck.slides = deck.slides && deck.slides.length ? deck.slides : [blankSlide('slide-1')];
         renderAll(); status(draft ? t('draft') : t('published'));
       });
   }
 
   // ---------- rendering ----------
-  function applyDir() {
+  function applyLang() {
     document.documentElement.lang = I.lang; document.documentElement.dir = I.dir();
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
   }
-  function renderAll() { renderHead(); renderList(); renderCanvas(); renderForm(); }
-  function renderHead() { $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — Slides'; }
-
-  function thumb(s, i) {
+  function renderAll() {
+    $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — Slides';
+    renderList(); renderPreview(); renderPanel();
+  }
+  function thumb(i) {
     var box = el('div', { class: 'ed-thumb' });
-    var c = el('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'ornev'), dir: deck.dir });
-    c.innerHTML = R.sectionHTML(s, { deck: deck, index: i, base: base() }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
+    var c = el('div', { class: 'thumb-canvas sl', dir: deck.dir });
+    c.innerHTML = R.slideHTML(deck.slides[i], ctx(i), { inert: true });
     box.appendChild(c);
+    requestAnimationFrame(function () { c.style.transform = 'scale(' + (box.clientWidth / 1280) + ')'; });
     return box;
   }
   var dragFrom = null;
+  function listItem(i) {
+    var s = deck.slides[i];
+    var li = el('li', { class: i === cur ? 'active' : '', draggable: 'true', tabindex: '0', 'data-i': i,
+      onclick: function () { select(i); },
+      onkeydown: function (e) { if (e.key === 'Enter') select(i); },
+      ondragstart: function (e) { dragFrom = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); li.classList.add('dragging'); },
+      ondragend: function () { li.classList.remove('dragging'); },
+      ondragover: function (e) { e.preventDefault(); li.classList.add('over'); },
+      ondragleave: function () { li.classList.remove('over'); },
+      ondrop: function (e) { e.preventDefault(); li.classList.remove('over'); if (dragFrom != null && dragFrom !== i) move(dragFrom, i); dragFrom = null; }
+    }, [el('span', { class: 'ed-num', text: String(i + 1) }), thumb(i), el('span', { class: 'ed-cap', text: R.plainTitle(s) || s.id })]);
+    return li;
+  }
   function renderList() {
     var ol = $('#slides'); ol.innerHTML = '';
-    deck.slides.forEach(function (s, i) {
-      var li = el('li', { class: i === cur ? 'active' : '', draggable: 'true', tabindex: '0', 'data-i': i,
-        onclick: function () { select(i); },
-        onkeydown: function (e) { if (e.key === 'Enter') select(i); },
-        ondragstart: function (e) { dragFrom = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); li.classList.add('dragging'); },
-        ondragend: function () { li.classList.remove('dragging'); },
-        ondragover: function (e) { e.preventDefault(); li.classList.add('over'); },
-        ondragleave: function () { li.classList.remove('over'); },
-        ondrop: function (e) { e.preventDefault(); li.classList.remove('over'); if (dragFrom != null && dragFrom !== i) move(dragFrom, i); dragFrom = null; }
-      }, [
-        el('span', { class: 'ed-num', text: String(i + 1) }),
-        thumb(s, i),
-        el('span', { class: 'ed-cap', text: (TPL[s.template] ? TPL[s.template].label : s.template) + (s.flags && s.flags.length ? '  ⚑' + s.flags.length : '') })
-      ]);
-      ol.appendChild(li);
-    });
+    deck.slides.forEach(function (s, i) { ol.appendChild(listItem(i)); });
     $('#pos').textContent = (cur + 1) + ' / ' + deck.slides.length;
   }
-  function renderCanvas() {
-    var c = $('#canvas');
-    c.className = 'ed-canvas sl theme-' + (deck.theme || 'ornev');
-    c.setAttribute('dir', deck.dir || 'rtl'); c.setAttribute('lang', deck.lang || 'ar');
-    var s = deck.slides[cur];
-    c.innerHTML = s ? R.sectionHTML(s, { deck: deck, index: cur, base: base() }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '') : '';
+  var thumbTimer;
+  function renderListItem(i) {
+    clearTimeout(thumbTimer);
+    thumbTimer = setTimeout(function () { var old = document.querySelector('.ed-slides > li[data-i="' + i + '"]'); if (old) old.replaceWith(listItem(i)); }, 900);
+  }
+  function renderPreview() {
+    var c = $('#canvas'); c.setAttribute('dir', deck.dir || 'rtl');
+    c.innerHTML = deck.slides[cur] ? R.slideHTML(deck.slides[cur], ctx(cur)) : '';
     fit();
   }
+  function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 350); }
   function fit() {
     var w = $('#canvas-wrap'), c = $('#canvas');
     var k = Math.min((w.clientWidth - 24) / 1280, (w.clientHeight - 24) / 720);
-    c.style.transform = 'scale(' + Math.max(k, 0.1) + ')';
+    k = Math.max(k, 0.1);
+    c.style.transform = 'scale(' + k + ')';
     c.style.left = ((w.clientWidth - 1280 * k) / 2) + 'px'; c.style.top = ((w.clientHeight - 720 * k) / 2) + 'px';
   }
-  function select(i) { cur = Math.max(0, Math.min(deck.slides.length - 1, i)); renderList(); renderCanvas(); renderForm(); var a = document.querySelector('.ed-slides > li.active'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+  var HINT = {
+    html: function () { return t('hintHtml'); }, css: function () { return t('hintCss'); }, js: function () { return t('hintJs'); }
+  };
+  function renderPanel() {
+    var s = deck.slides[cur]; if (!s) return;
+    document.querySelectorAll('.tabs [role=tab]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
+    $('#code-pane').hidden = tab === 'info'; $('#info').hidden = tab !== 'info';
+    if (tab !== 'info') { $('#code').value = s[tab] || ''; $('#code-hint').textContent = HINT[tab](); }
+    $('#f-title').value = s.title || ''; $('#f-id').value = s.id || ''; $('#f-transition').value = s.transition || ''; $('#f-notes').value = s.notes || '';
+  }
+  function select(i) {
+    cur = Math.max(0, Math.min(deck.slides.length - 1, i));
+    document.querySelectorAll('.ed-slides > li').forEach(function (li) { li.classList.toggle('active', +li.dataset.i === cur); });
+    $('#pos').textContent = (cur + 1) + ' / ' + deck.slides.length;
+    renderPreview(); renderPanel();
+    var a = document.querySelector('.ed-slides > li.active'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
 
   // ---------- slide operations ----------
-  function uid(base) { var id = base, n = 2; var ids = deck.slides.map(function (s) { return s.id; }); while (ids.indexOf(id) >= 0) id = base + '-' + n++; return id; }
-  function add(tpl) {
-    snapshot();
-    var s = clone(TPL[tpl].sample); s.id = uid(tpl); s.tone = deck.slides[cur] ? deck.slides[cur].tone || 'blue' : 'blue';
-    deck.slides.splice(cur + 1, 0, s); cur++; changed();
-  }
-  function dup() { snapshot(); var s = clone(deck.slides[cur]); s.id = uid(s.id.replace(/-\d+$/, '')); deck.slides.splice(cur + 1, 0, s); cur++; changed(); }
-  function del() {
-    if (deck.slides.length <= 1 || !confirm(t('confirmDelete'))) return;
-    snapshot(); deck.slides.splice(cur, 1); cur = Math.min(cur, deck.slides.length - 1); changed();
-  }
-  function move(from, to) {
-    if (to < 0 || to >= deck.slides.length) return;
-    snapshot(); var s = deck.slides.splice(from, 1)[0]; deck.slides.splice(to, 0, s); cur = to; changed();
+  function uid(b) { var id = b, n = 2; var ids = deck.slides.map(function (s) { return s.id; }); while (ids.indexOf(id) >= 0) id = b + '-' + n++; return id; }
+  function add(slide) { snapshot(); deck.slides.splice(cur + 1, 0, slide || blankSlide(uid('slide-' + (deck.slides.length + 1)))); cur++; changed(true); }
+  function dup() { snapshot(); var s = clone(deck.slides[cur]); s.id = uid(String(s.id).replace(/-\d+$/, '')); deck.slides.splice(cur + 1, 0, s); cur++; changed(true); }
+  function del() { if (deck.slides.length <= 1 || !confirm(t('confirmDelete'))) return; snapshot(); deck.slides.splice(cur, 1); cur = Math.min(cur, deck.slides.length - 1); changed(true); }
+  function move(from, to) { if (to < 0 || to >= deck.slides.length) return; snapshot(); var s = deck.slides.splice(from, 1)[0]; deck.slides.splice(to, 0, s); cur = to; changed(true); }
+  function addHtmlFile(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      var html = String(r.result), m = html.match(/<title[^>]*>([^<]*)<\/title>/i);
+      add({ id: uid((file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'slide')), title: m ? m[1].trim() : file.name, html: html, css: '', js: '' });
+    };
+    r.readAsText(file);
   }
 
-  // ---------- property form ----------
-  function field(labelText, input, wide) { return el('label', { class: 'fld' + (wide ? ' wide' : '') }, [el('span', { text: labelText }), input]); }
-  function bindText(obj, k, multiline, after) {
-    var inp = el(multiline ? 'textarea' : 'input', { rows: multiline ? 3 : null, dir: 'auto' });
-    inp.value = obj[k] == null ? '' : obj[k];
-    inp.addEventListener('focus', snapshot, { once: true });
-    inp.addEventListener('input', function () { if (inp.value === '') delete obj[k]; else obj[k] = inp.value; if (after) after(); changed({ keepForm: true }); });
-    return inp;
+  // ---------- code editing ----------
+  var code = $('#code'), typingSnap = false;
+  code.addEventListener('input', function () {
+    if (!typingSnap) { snapshot(); typingSnap = true; setTimeout(function () { typingSnap = false; }, 1500); }
+    var s = deck.slides[cur]; if (code.value) s[tab] = code.value; else delete s[tab];
+    changed(false);
+  });
+  code.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); var a = code.selectionStart, b = code.selectionEnd; code.setRangeText('  ', a, b, 'end'); code.dispatchEvent(new Event('input')); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); renderPreview(); }
+  });
+  function bindInfo(id, k, after) {
+    var inp = $(id);
+    inp.addEventListener('focus', snapshot);
+    inp.addEventListener('input', function () { var s = deck.slides[cur]; if (inp.value) s[k] = inp.value; else delete s[k]; if (after) after(); changed(false); });
+    inp.addEventListener('change', function () { renderListItem(cur); });
   }
-  function bindNumber(obj, k) {
-    var inp = el('input', { type: 'number', step: 'any' }); inp.value = obj[k] == null ? '' : obj[k];
-    inp.addEventListener('input', function () { if (inp.value === '') delete obj[k]; else obj[k] = +inp.value; changed({ keepForm: true }); });
-    return inp;
-  }
-  function bindSelect(obj, k, options, blank) {
-    var sel = el('select');
-    if (blank) sel.appendChild(el('option', { value: '', text: blank }));
-    options.forEach(function (o) { sel.appendChild(el('option', { value: o, text: o })); });
-    sel.value = obj[k] || '';
-    sel.addEventListener('change', function () { snapshot(); if (sel.value) obj[k] = sel.value; else delete obj[k]; changed({ keepForm: true }); });
-    return sel;
-  }
-  function bindImage(obj, k) {
-    var wrap = el('div', { class: 'img-fld' });
-    var inp = bindText(obj, k, false, function () { prev.src = resolve(obj[k]); });
-    inp.setAttribute('dir', 'ltr'); inp.placeholder = 'img/picture.jpg';
-    var prev = el('img', { alt: '', src: resolve(obj[k]) });
-    var file = el('input', { type: 'file', accept: 'image/*', hidden: true });
-    file.addEventListener('change', function () {
-      var f = file.files[0]; if (!f) return;
-      if (f.size > 400 * 1024) alert(t('bigImage'));
-      var r = new FileReader(); r.onload = function () { snapshot(); obj[k] = r.result; inp.value = ''; prev.src = r.result; changed({ keepForm: true }); }; r.readAsDataURL(f);
-    });
-    var btn = el('button', { type: 'button', class: 'btn ghost sm', text: t('uploadImg'), onclick: function () { file.click(); } });
-    wrap.appendChild(inp); wrap.appendChild(btn); wrap.appendChild(file); if (obj[k]) wrap.appendChild(prev);
-    return wrap;
-    function resolve(v) { return !v ? '' : /^(data:|https?:|\/)/.test(v) ? v : base() + v; }
-  }
-  function linesField(obj, k, toText, fromText) {
-    var ta = el('textarea', { rows: 5, dir: 'auto' });
-    ta.value = (obj[k] || []).map(toText).join('\n');
-    ta.addEventListener('focus', snapshot, { once: true });
-    ta.addEventListener('input', function () { obj[k] = ta.value.split('\n').filter(function (l) { return l.trim(); }).map(fromText); changed({ keepForm: true }); });
-    return ta;
-  }
-  var asTerm = {
-    to: function (i) { return typeof i === 'string' ? i : (i.term + ': ' + i.text); },
-    from: function (l) { var m = l.match(/^([^:：]{1,40})[:：]\s*(.+)$/); return m ? { term: m[1].trim(), text: m[2].trim() } : l.trim(); }
-  };
-  function groupField(obj, f) {
-    obj[f.k] = obj[f.k] || [];
-    var box = el('div', { class: 'grp' });
-    obj[f.k].forEach(function (item, i) {
-      var card = el('fieldset', { class: 'grp-item' });
-      card.appendChild(el('legend', {}, [
-        el('span', { text: '#' + (i + 1) }),
-        el('button', { type: 'button', class: 'mini', title: 'Up', text: '↑', onclick: function () { if (i) { snapshot(); var a = obj[f.k]; a.splice(i - 1, 0, a.splice(i, 1)[0]); changed(); } } }),
-        el('button', { type: 'button', class: 'mini', title: 'Down', text: '↓', onclick: function () { var a = obj[f.k]; if (i < a.length - 1) { snapshot(); a.splice(i + 1, 0, a.splice(i, 1)[0]); changed(); } } }),
-        el('button', { type: 'button', class: 'mini danger', title: t('remove'), text: '×', onclick: function () { snapshot(); obj[f.k].splice(i, 1); changed(); } })
-      ]));
-      f.sub.forEach(function (sf) {
-        var inp;
-        if (sf.type === 'textarea') inp = bindText(item, sf.k, true);
-        else if (sf.type === 'number') inp = bindNumber(item, sf.k);
-        else if (sf.type === 'image') inp = bindImage(item, sf.k);
-        else if (sf.type === 'links') inp = linesField(item, sf.k, function (x) { return x.to ? x.text + ' | ' + x.to : (x.text || x); }, function (l) { var p = l.split('|'); return p[1] ? { text: p[0].trim(), to: p[1].trim() } : { text: l.trim() }; });
-        else inp = bindText(item, sf.k, false);
-        card.appendChild(field(sf.label, inp));
-      });
-      box.appendChild(card);
-    });
-    box.appendChild(el('button', { type: 'button', class: 'btn ghost sm', text: '+ ' + t('addItem'), onclick: function () {
-      snapshot(); var o = {}; f.sub.forEach(function (sf) { o[sf.k] = sf.type === 'links' ? [] : ''; }); obj[f.k].push(o); changed();
-    } }));
-    return box;
-  }
-  function tableField(s) {
-    var wrap = el('div', { class: 'tbl-fld' });
-    var head = el('input', { dir: 'auto' }); head.value = (s.headers || []).join(' | ');
-    var rows = el('textarea', { rows: 6, dir: 'auto' }); rows.value = (s.rows || []).map(function (r) { return r.join(' | '); }).join('\n');
-    [head, rows].forEach(function (x) { x.addEventListener('focus', snapshot, { once: true }); });
-    head.addEventListener('input', function () { s.headers = head.value.split('|').map(function (c) { return c.trim(); }); changed({ keepForm: true }); });
-    rows.addEventListener('input', function () { s.rows = rows.value.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return l.split('|').map(function (c) { return c.trim(); }); }); changed({ keepForm: true }); });
-    wrap.appendChild(field('Headers (a | b | c)', head, true)); wrap.appendChild(field('Rows — one per line (a | b | c)', rows, true));
-    return wrap;
-  }
-  function sideField(s, k) {
-    s[k] = s[k] || { title: '', items: [] };
-    var w = el('div', { class: 'grp-item' });
-    w.appendChild(field('Title', bindText(s[k], 'title')));
-    w.appendChild(field('Items — "Term: text" per line', linesField(s[k], 'items', asTerm.to, asTerm.from)));
-    return w;
-  }
-  function boxField(s, k) {
-    s[k] = s[k] || { title: '', text: '' };
-    var w = el('div', { class: 'grp-item' });
-    w.appendChild(field('Title', bindText(s[k], 'title'))); w.appendChild(field('Text', bindText(s[k], 'text', true)));
-    return w;
-  }
+  bindInfo('#f-title', 'title'); bindInfo('#f-id', 'id'); bindInfo('#f-transition', 'transition'); bindInfo('#f-notes', 'notes');
+  document.querySelectorAll('.tabs [role=tab]').forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; renderPanel(); }; });
 
-  function renderForm() {
-    var form = $('#form'); form.innerHTML = '';
-    var s = deck.slides[cur]; if (!s) return;
-    var def = TPL[s.template] || { fields: [] };
-    // template switcher
-    var tplSel = el('select');
-    Object.keys(TPL).forEach(function (k) { tplSel.appendChild(el('option', { value: k, text: TPL[k].label })); });
-    tplSel.value = s.template;
-    tplSel.addEventListener('change', function () { snapshot(); s.template = tplSel.value; changed(); });
-    form.appendChild(field(t('template'), tplSel));
-    var row = el('div', { class: 'fld-row' });
-    row.appendChild(field(t('slideId'), (function () { var i = bindText(s, 'id'); i.setAttribute('dir', 'ltr'); i.pattern = '[A-Za-z0-9_-]+'; return i; })()));
-    row.appendChild(field(t('tone'), bindSelect(s, 'tone', TONES)));
-    form.appendChild(row);
-    def.fields.forEach(function (f) {
-      var inp;
-      switch (f.type) {
-        case 'textarea': inp = bindText(s, f.k, true); break;
-        case 'number': inp = bindNumber(s, f.k); break;
-        case 'select': inp = bindSelect(s, f.k, f.options, t('defaultOpt')); break;
-        case 'image': inp = bindImage(s, f.k); break;
-        case 'list': inp = linesField(s, f.k, String, function (l) { return l.trim(); }); break;
-        case 'terms': inp = linesField(s, f.k, asTerm.to, asTerm.from); break;
-        case 'group': inp = groupField(s, f); break;
-        case 'table': inp = tableField(s); break;
-        case 'side': inp = sideField(s, f.k); break;
-        case 'box': inp = boxField(s, f.k); break;
-        default: inp = bindText(s, f.k);
-      }
-      form.appendChild(field(f.label, inp, ['group', 'table', 'side', 'box'].indexOf(f.type) >= 0));
-    });
-    form.appendChild(field(t('transitionSlide'), bindSelect(s, 'transition', ['slide', 'fade', 'convex', 'concave', 'zoom', 'none'], t('defaultOpt'))));
-    form.appendChild(field(t('notes'), bindText(s, 'notes', true)));
-    if (s.flags && s.flags.length) {
-      form.appendChild(el('div', { class: 'flags' }, [el('strong', { text: t('flags') })].concat(s.flags.map(function (f) {
-        return el('p', { html: '<span class="flag-tag flag-' + R.esc(f.type) + '">' + R.esc(f.type) + '</span> ' + R.md(f.text) });
-      }))));
-    }
-    $('#json').value = JSON.stringify(s, null, 2); $('#json-err').textContent = '';
-  }
-
-  // ---------- dialogs / actions ----------
-  function picker() {
-    var g = $('#tpl-grid'); g.innerHTML = '';
-    Object.keys(TPL).forEach(function (k) {
-      var s = clone(TPL[k].sample); s.id = 'p-' + k; s.tone = k === 'cover' || k === 'section' || k === 'thanks' ? 'beige' : 'blue';
-      var b = el('button', { type: 'button', class: 'tpl', onclick: function () { $('#picker').close(); add(k); } }, [thumb(s, 0), el('span', { text: TPL[k].label })]);
-      g.appendChild(b);
-    });
-    $('#picker').showModal(); scaleThumbs($('#tpl-grid'));
-  }
-  function scaleThumbs(root) {
-    requestAnimationFrame(function () {
-      root.querySelectorAll('.ed-thumb').forEach(function (b) { var c = b.firstChild; if (c) c.style.transform = 'scale(' + (b.clientWidth / 1280) + ')'; });
-    });
-  }
-  function settings() {
-    var f = $('#deck-form');
-    ['title', 'slug', 'description', 'subject', 'category', 'lang', 'theme', 'transition', 'footer'].forEach(function (k) { f.elements[k].value = deck[k] || (k === 'theme' ? 'ornev' : k === 'transition' ? 'slide' : ''); });
-    $('#deck-dlg').showModal();
-  }
+  // ---------- deck settings ----------
+  var FIELDS = ['title', 'slug', 'description', 'subject', 'category', 'lang', 'transition', 'head'];
+  function settings() { var f = $('#deck-form'); FIELDS.forEach(function (k) { f.elements[k].value = deck[k] || (k === 'transition' ? 'slide' : ''); }); $('#deck-dlg').showModal(); }
   $('#deck-dlg').addEventListener('close', function () {
     var v = $('#deck-dlg').returnValue, f = $('#deck-form');
-    if (v === 'reset') {
-      if (confirm(t('confirmDiscard'))) { I.store(key(), ''); try { localStorage.removeItem(key()); } catch (e) {} location.reload(); }
-      return;
-    }
+    if (v === 'reset') { if (confirm(t('confirmDiscard'))) { try { localStorage.removeItem(key()); } catch (e) {} location.reload(); } return; }
     if (v !== 'ok') return;
     snapshot();
     var oldSlug = deck.slug;
-    ['title', 'slug', 'description', 'subject', 'category', 'lang', 'theme', 'transition', 'footer'].forEach(function (k) { deck[k] = f.elements[k].value.trim(); });
+    FIELDS.forEach(function (k) { deck[k] = k === 'head' ? f.elements[k].value : f.elements[k].value.trim(); });
     deck.dir = deck.lang === 'ar' ? 'rtl' : 'ltr';
     if (oldSlug !== deck.slug) { try { localStorage.removeItem('slides.draft.' + oldSlug); } catch (e) {} history.replaceState(null, '', '?deck=' + encodeURIComponent(deck.slug)); }
-    changed();
+    changed(true);
   });
 
-  function download(name, text) { window.SlidesExport.save(name, text, 'application/json'); }
-  function exportJson() { download(deck.slug + '.deck.json', JSON.stringify(deck, null, 2) + '\n'); }
+  // ---------- import / export / publish ----------
+  function exportJson() { window.SlidesExport.save(deck.slug + '.deck.json', JSON.stringify(deck, null, 2) + '\n', 'application/json'); }
   function importJson(file) {
     var r = new FileReader();
     r.onload = function () {
-      try {
-        var d = JSON.parse(r.result);
-        if (!d || !Array.isArray(d.slides) || !d.slug) throw new Error('deck.json needs "slug" and "slides"');
-        snapshot(); deck = d; cur = 0; changed(); status(t('imported'));
-      } catch (e) { alert(t('invalidJson') + ': ' + e.message); }
+      try { var d = JSON.parse(r.result); if (!d || !Array.isArray(d.slides) || !d.slug) throw new Error('deck.json needs "slug" and "slides"'); snapshot(); deck = d; cur = 0; changed(true); status(t('imported')); }
+      catch (e) { alert(t('invalidJson') + ': ' + e.message); }
     };
     r.readAsText(file);
   }
   function publish() {
-    var path = 'decks/' + deck.slug + '/deck.json';
-    var exists = !!published && published.slug === deck.slug;
+    var path = 'decks/' + deck.slug + '/deck.json', exists = !!published && published.slug === deck.slug, ar = I.lang === 'ar';
     var gh = SITE.repo ? 'https://github.com/' + SITE.repo + (exists ? '/edit/' + SITE.branch + '/' + path : '/new/' + SITE.branch + '?filename=' + encodeURIComponent(path)) : '';
-    var hasData = JSON.stringify(deck).indexOf('"data:image') >= 0;
-    var ar = I.lang === 'ar';
     $('#publish-body').innerHTML = (ar
-      ? '<ol><li>انسخ محتوى العرض (الزر بالأسفل) أو نزّل ملف JSON.</li><li>افتح الملف على GitHub والصق المحتوى مكان القديم، ثم اضغط <b>Commit changes</b>.</li><li>Cloudflare Pages ينشر التعديل تلقائيًا خلال دقيقة أو اثنتين.</li></ol><p class="muted">المحرر لا يحفظ أي كلمة مرور أو مفتاح؛ تسجيل الدخول يتم على GitHub نفسه.</p>'
-      : '<ol><li>Copy the deck (button below) or download the JSON file.</li><li>Open the file on GitHub, paste over the old content and press <b>Commit changes</b>.</li><li>Cloudflare Pages redeploys automatically within a minute or two.</li></ol><p class="muted">The editor stores no password or token; you sign in on GitHub itself.</p>') +
-      (hasData ? '<p class="warn">' + (ar ? 'تنبيه: بعض الصور مضمّنة داخل JSON. الأفضل رفعها في مجلد decks/' + R.esc(deck.slug) + '/img وكتابة اسم الملف بدلًا منها.' : 'Some images are embedded in the JSON. Better upload them to decks/' + R.esc(deck.slug) + '/img and reference the file name.') + '</p>' : '') +
+      ? '<ol><li>انسخ محتوى العرض (الزر بالأسفل) أو نزّل ملف JSON.</li><li>افتح الملف على GitHub والصق المحتوى مكان القديم، ثم اضغط <b>Commit changes</b>.</li><li>Cloudflare يعيد النشر تلقائيًا خلال دقيقة أو اثنتين.</li></ol><p class="muted">المحرر لا يحفظ أي كلمة مرور أو مفتاح؛ تسجيل الدخول يتم على GitHub نفسه.</p>'
+      : '<ol><li>Copy the deck (button below) or download the JSON file.</li><li>Open the file on GitHub, paste over the old content and press <b>Commit changes</b>.</li><li>Cloudflare redeploys automatically within a minute or two.</li></ol><p class="muted">The editor stores no password or token; you sign in on GitHub itself.</p>') +
       '<p><code dir="ltr">' + R.esc(path) + '</code></p>';
-    var acts = el('div', { class: 'publish-acts' }, [
-      el('button', { type: 'button', class: 'btn', text: ar ? 'نسخ JSON' : 'Copy JSON', onclick: function () {
-        navigator.clipboard.writeText(JSON.stringify(deck, null, 2) + '\n').then(function () { status(ar ? 'تم النسخ' : 'Copied'); });
-      } }),
+    $('#publish-body').appendChild(el('div', { class: 'publish-acts' }, [
+      el('button', { type: 'button', class: 'btn', text: ar ? 'نسخ JSON' : 'Copy JSON', onclick: function () { navigator.clipboard.writeText(JSON.stringify(deck, null, 2) + '\n').then(function () { status(ar ? 'تم النسخ' : 'Copied'); }); } }),
       el('button', { type: 'button', class: 'btn ghost', text: t('exportJson'), onclick: exportJson }),
       gh ? el('a', { class: 'btn ghost', href: gh, target: '_blank', rel: 'noopener', text: ar ? 'فتح على GitHub' : 'Open on GitHub' }) : null
-    ]);
-    $('#publish-body').appendChild(acts);
+    ]));
     $('#publish-dlg').showModal();
   }
 
   // ---------- wiring ----------
-  applyDir();
-  $('#add').onclick = picker;
+  applyLang();
+  $('#add').onclick = function () { add(); };
+  $('#add-file').onclick = function () { $('#html-file').click(); };
+  $('#html-file').onchange = function (e) { [].forEach.call(e.target.files, addHtmlFile); e.target.value = ''; };
   $('#dup').onclick = dup; $('#del').onclick = del;
   $('#up').onclick = function () { move(cur, cur - 1); }; $('#down').onclick = function () { move(cur, cur + 1); };
   $('#prev').onclick = function () { select(cur - 1); }; $('#next').onclick = function () { select(cur + 1); };
+  $('#rerun').onclick = renderPreview;
   $('#settings').onclick = settings; $('#deck-title').onclick = settings;
   $('#export').onclick = exportJson;
   $('#import').onclick = function () { $('#import-file').click(); };
   $('#import-file').onchange = function (e) { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ''; };
   $('#publish').onclick = publish;
   $('#undo').onclick = undo; $('#redo').onclick = redo;
-  $('#present').onclick = function () {
-    I.store(key(), JSON.stringify(deck));
-    window.open('present.html?draft=' + encodeURIComponent(deck.slug) + '#/' + encodeURIComponent(deck.slides[cur].id), '_blank');
-  };
+  $('#present').onclick = function () { I.store(key(), JSON.stringify(deck)); window.open('present.html?draft=' + encodeURIComponent(deck.slug) + '#/' + encodeURIComponent(deck.slides[cur].id), '_blank'); };
   $('#offline').onclick = function () { window.SlidesExport.offline(deck, base(), './'); };
-  document.querySelectorAll('.tabs [role=tab]').forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll('.tabs [role=tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-      $('#form').hidden = b.dataset.tab !== 'form'; $('#json-pane').hidden = b.dataset.tab !== 'json';
-    };
-  });
-  $('#json-apply').onclick = function () {
-    try { var o = JSON.parse($('#json').value); if (!o.template) throw new Error('"template" is required'); snapshot(); deck.slides[cur] = o; changed(); }
-    catch (e) { $('#json-err').textContent = t('invalidJson') + ': ' + e.message; }
-  };
   document.addEventListener('keydown', function (e) {
     var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { if (typing) return; e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     else if (!typing && (e.key === 'ArrowDown' || e.key === 'PageDown')) { e.preventDefault(); select(cur + 1); }
     else if (!typing && (e.key === 'ArrowUp' || e.key === 'PageUp')) { e.preventDefault(); select(cur - 1); }
     else if (!typing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); dup(); }
   });
-  window.addEventListener('resize', function () { fit(); scaleThumbs(document); });
-  new MutationObserver(function () { scaleThumbs($('#slides')); }).observe($('#slides'), { childList: true });
+  window.addEventListener('resize', function () { fit(); document.querySelectorAll('.ed-thumb').forEach(function (b) { b.firstChild.style.transform = 'scale(' + (b.clientWidth / 1280) + ')'; }); });
   load().catch(function (e) { alert(e.message); });
 })();

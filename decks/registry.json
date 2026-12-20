@@ -2,34 +2,18 @@
   "generated": "node tools/slides.mjs sync",
   "decks": [
     {
-      "slug": "sample-ar",
-      "title": "عرض تجريبي: معرض قوالب Slides",
-      "description": "عرض بمحتوى افتراضي يستعرض كل قوالب الشرائح في المنصة باتجاه عربي من اليمين لليسار.",
+      "slug": "html-demo",
+      "title": "عرض تجريبي: شرائح HTML",
+      "description": "عرض بمحتوى افتراضي: كل شريحة HTML/CSS/JavaScript، وفيه حاسبة ورسم بياني تفاعلي.",
       "subject": "عروض تجريبية",
-      "category": "معرض القوالب",
+      "category": "تجريبي",
       "lang": "ar",
       "dir": "rtl",
-      "theme": "ornev",
-      "slides": 17,
+      "slides": 4,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1
-    },
-    {
-      "slug": "sample-en",
-      "title": "Sample: Slides template gallery",
-      "description": "Placeholder deck showing every slide template in English (left-to-right) with the Midnight theme.",
-      "subject": "Samples",
-      "category": "Template gallery",
-      "lang": "en",
-      "dir": "ltr",
-      "theme": "midnight",
-      "slides": 12,
-      "thumbnail": "",
-      "updated": "2026-12-20",
-      "flags": 0,
-      "order": 2
     }
   ]
 }

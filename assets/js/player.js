@@ -42,9 +42,9 @@
     document.documentElement.dir = dir;
     document.title = R.plainTitle({ title: deck.title }) + ' — Slides';
     var reveal = $('.reveal');
-    reveal.classList.add('sl', 'theme-' + (deck.theme || 'ornev'));
+    reveal.classList.add('sl');
     reveal.setAttribute('dir', dir);
-    $('.reveal .slides').innerHTML = R.deckHTML(deck, base);
+    $('.reveal .slides').innerHTML = R.deckHTML(deck, base, OFFLINE ? '' : ROOT);
 
     revealDeck = new Reveal(reveal, {
       width: 1280, height: 720, margin: 0.03, minScale: 0.1, maxScale: 2,
@@ -145,8 +145,8 @@
     deck.slides.forEach(function (s, i) {
       var li = h('li', { 'data-i': i, class: s.template === 'section' || s.template === 'cover' ? 'is-section' : '' });
       var thumb = h('div', { class: 'toc-thumb' });
-      var canvas = h('div', { class: 'thumb-canvas sl theme-' + (deck.theme || 'ornev'), dir: deck.dir || 'rtl' });
-      canvas.innerHTML = R.sectionHTML(s, { deck: deck, index: i, base: base }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
+      var canvas = h('div', { class: 'thumb-canvas sl', dir: deck.dir || 'rtl' });
+      canvas.innerHTML = R.sectionHTML(s, { deck: deck, index: i, base: base, root: OFFLINE ? '' : ROOT }, { inert: true }).replace(/<aside class="notes">[\s\S]*?<\/aside>/, '');
       thumb.appendChild(canvas);
       li.appendChild(thumb);
       li.appendChild(h('span', { class: 'toc-label' }, '<b>' + (i + 1) + '</b> ' + R.esc(R.plainTitle(s) || '—')));
@@ -181,6 +181,19 @@
     p.querySelectorAll('li').forEach(function (li) { li.onclick = function () { revealDeck.slide(+li.dataset.i); }; });
     document.body.appendChild(p);
   }
+
+  // Keys pressed while a slide (iframe) has focus are forwarded here.
+  window.addEventListener('message', function (e) {
+    var k = e.data && e.data.slidesKey; if (!k || !revealDeck) return;
+    var fromSlide = [].some.call(document.querySelectorAll('.reveal .slide-frame'), function (f) { return f.contentWindow === e.source; });
+    if (!fromSlide) return;
+    var R2 = revealDeck;
+    var map = { ArrowLeft: R2.left, ArrowRight: R2.right, ArrowUp: R2.up, ArrowDown: R2.down, PageUp: R2.prev, PageDown: R2.next, ' ': R2.next,
+      Escape: R2.toggleOverview, o: R2.toggleOverview, O: R2.toggleOverview, b: R2.togglePause, B: R2.togglePause, '.': R2.togglePause,
+      f: fullscreen, F: fullscreen, t: toggleToc, T: toggleToc,
+      s: function () { var n = R2.getPlugin('notes'); if (n) n.open(); }, S: function () { var n = R2.getPlugin('notes'); if (n) n.open(); } };
+    if (map[k]) map[k].call(R2);
+  });
 
   loadDeck().then(function (d) { deck = d; build(); }).catch(function (e) { fail(e.message); });
 })();

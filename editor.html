@@ -6,7 +6,6 @@
 <title>Slides — المحرر</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/slides.css">
-<link rel="stylesheet" href="assets/css/themes.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/css/editor.css">
 </head>
@@ -25,22 +24,27 @@
     <button class="btn ghost sm" id="publish" type="button" data-t="publish"></button>
     <button class="btn sm" id="present" type="button" data-t="present"></button>
     <input type="file" id="import-file" accept="application/json,.json" hidden>
+    <input type="file" id="html-file" accept=".html,.htm,text/html" hidden>
   </nav>
 </header>
 <div class="ed-body">
   <aside class="ed-list" aria-label="Slides">
     <div class="ed-list-head">
       <strong data-t="slidesTitle"></strong>
-      <button class="btn sm" id="add" type="button">+ <span data-t="add"></span></button>
+      <span class="ed-list-actions">
+        <button class="btn ghost sm" id="add-file" type="button" data-t="addHtmlFile"></button>
+        <button class="btn sm" id="add" type="button">+ <span data-t="add"></span></button>
+      </span>
     </div>
     <ol id="slides" class="ed-slides"></ol>
   </aside>
   <main class="ed-stage">
-    <div class="ed-canvas-wrap" id="canvas-wrap"><div class="ed-canvas" id="canvas"></div></div>
+    <div class="ed-canvas-wrap" id="canvas-wrap"><div class="ed-canvas sl" id="canvas"></div></div>
     <div class="ed-stage-bar">
       <button class="btn ghost sm" id="prev" type="button">‹</button>
       <span id="pos"></span>
       <button class="btn ghost sm" id="next" type="button">›</button>
+      <button class="btn ghost sm" id="rerun" type="button" data-t="rerun"></button>
       <span class="spacer"></span>
       <button class="btn ghost sm" id="dup" type="button" data-t="duplicate"></button>
       <button class="btn ghost sm" id="up" type="button" data-t="moveUp"></button>
@@ -48,27 +52,25 @@
       <button class="btn danger sm" id="del" type="button" data-t="delete"></button>
     </div>
   </main>
-  <aside class="ed-props" aria-label="Slide properties">
+  <aside class="ed-props" aria-label="Slide code">
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="form" aria-selected="true" data-t="content"></button>
-      <button type="button" role="tab" data-tab="json" aria-selected="false">JSON</button>
+      <button type="button" role="tab" data-tab="html" aria-selected="true">HTML</button>
+      <button type="button" role="tab" data-tab="css" aria-selected="false">CSS</button>
+      <button type="button" role="tab" data-tab="js" aria-selected="false">JavaScript</button>
+      <button type="button" role="tab" data-tab="info" aria-selected="false" data-t="slideInfo"></button>
     </div>
-    <form id="form" class="ed-form" autocomplete="off" onsubmit="return false"></form>
-    <div id="json-pane" class="ed-json" hidden>
-      <textarea id="json" spellcheck="false" dir="ltr"></textarea>
-      <button class="btn sm" id="json-apply" type="button" data-t="apply"></button>
-      <p class="err" id="json-err"></p>
+    <div class="code-pane" id="code-pane">
+      <textarea id="code" class="code" spellcheck="false" dir="ltr" autocomplete="off" autocapitalize="off"></textarea>
+      <p class="code-hint" id="code-hint"></p>
     </div>
+    <form id="info" class="ed-form" autocomplete="off" onsubmit="return false" hidden>
+      <label class="fld"><span data-t="fSlideTitle"></span><input id="f-title" dir="auto"></label>
+      <label class="fld"><span data-t="slideId"></span><input id="f-id" dir="ltr" pattern="[A-Za-z0-9_-]+"></label>
+      <label class="fld"><span data-t="transitionSlide"></span><select id="f-transition"><option value="" data-t="defaultOpt"></option><option>slide</option><option>fade</option><option>convex</option><option>concave</option><option>zoom</option><option>none</option></select></label>
+      <label class="fld"><span data-t="notes"></span><textarea id="f-notes" rows="6" dir="auto"></textarea></label>
+    </form>
   </aside>
 </div>
-
-<dialog id="picker" class="ed-dialog">
-  <form method="dialog">
-    <h2 data-t="chooseTemplate"></h2>
-    <div class="tpl-grid" id="tpl-grid"></div>
-    <div class="dlg-actions"><button class="btn ghost" value="cancel" data-t="cancel"></button></div>
-  </form>
-</dialog>
 
 <dialog id="deck-dlg" class="ed-dialog">
   <form method="dialog" id="deck-form">
@@ -80,9 +82,8 @@
       <label><span data-t="fSubject"></span><input name="subject"></label>
       <label><span data-t="fCategory"></span><input name="category"></label>
       <label><span data-t="fLang"></span><select name="lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select></label>
-      <label><span data-t="fTheme"></span><select name="theme"><option>ornev</option><option>midnight</option><option>minimal</option></select></label>
       <label><span data-t="fTransition"></span><select name="transition"><option>slide</option><option>fade</option><option>convex</option><option>concave</option><option>zoom</option><option>none</option></select></label>
-      <label><span data-t="fFooter"></span><input name="footer"></label>
+      <label class="span2"><span data-t="fHead"></span><textarea name="head" rows="9" class="code" dir="ltr" spellcheck="false"></textarea></label>
     </div>
     <div class="dlg-actions">
       <button class="btn ghost" value="cancel" formnovalidate data-t="cancel"></button>

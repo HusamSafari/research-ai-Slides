@@ -13,7 +13,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DECKS = join(ROOT, 'decks');
-const TEMPLATES = ['cover', 'section', 'agenda', 'bullets', 'cards', 'rows', 'columns', 'procon', 'table', 'stats', 'chart', 'timeline', 'flow', 'split', 'image', 'references', 'sources', 'thanks'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const args = process.argv.slice(2);
@@ -35,18 +34,16 @@ function validate(slug, deck) {
   if (!Array.isArray(deck.slides) || !deck.slides.length) errs.push('no slides');
   const ids = new Set();
   (deck.slides || []).forEach((s, i) => {
-    if (!TEMPLATES.includes(s.template)) errs.push(`slide ${i + 1}: unknown template "${s.template}"`);
+    if (typeof s.html !== 'string' || !s.html.trim()) errs.push(`slide ${i + 1}: "html" is empty`);
     if (!s.id) errs.push(`slide ${i + 1}: missing id`);
     else if (ids.has(s.id)) errs.push(`slide ${i + 1}: duplicate id "${s.id}"`);
     ids.add(s.id);
   });
   // images referenced by the deck must exist
-  JSON.stringify(deck, (k, v) => {
-    if (['image', 'logo', 'thumb', 'src'].includes(k) && typeof v === 'string' && v && !/^(https?:|data:|\/)/.test(v)) {
-      if (!existsSync(join(DECKS, slug, v))) errs.push(`missing image file: ${v}`);
-    }
-    return v;
-  });
+  const code = [deck.head || ''].concat((deck.slides || []).flatMap((s) => [s.html || '', s.css || '', s.js || ''])).join('\n');
+  for (const m of code.matchAll(/["'(]\s*((?:\.\/)?img\/[^"')\s]+)/g)) {
+    if (!existsSync(join(DECKS, slug, m[1]))) errs.push(`missing file: ${m[1]}`);
+  }
   return errs;
 }
 
@@ -66,8 +63,7 @@ function sync({ quiet } = {}) {
     const thumb = ['thumb.jpg', 'thumb.png', 'thumb.webp'].find((f) => existsSync(join(DECKS, slug, f)));
     entries.push({
       slug, title: deck.title, description: deck.description || '', subject: deck.subject || '', category: deck.category || '',
-      lang: deck.lang || 'ar', dir: deck.dir || (deck.lang === 'en' ? 'ltr' : 'rtl'), theme: deck.theme || 'ornev',
-      slides: deck.slides.length, thumbnail: thumb ? `decks/${slug}/${thumb}` : '', updated: deck.updated || '',
+      lang: deck.lang || 'ar', dir: deck.dir || (deck.lang === 'en' ? 'ltr' : 'rtl'),       slides: deck.slides.length, thumbnail: thumb ? `decks/${slug}/${thumb}` : '', updated: deck.updated || '',
       flags: deck.slides.reduce((n, s) => n + (s.flags ? s.flags.length : 0), 0), order: deck.order ?? 100
     });
   }
@@ -86,13 +82,11 @@ function create(slug) {
   const ar = lang === 'ar';
   const deck = {
     slug, title: opt('title', ar ? 'عنوان العرض' : 'Presentation title'),
-    description: ar ? 'وصف قصير للعرض.' : 'Short description.',
-    subject: opt('subject', ar ? 'عام' : 'General'), category: opt('category', ar ? 'عروض' : 'Talks'),
-    lang, dir: ar ? 'rtl' : 'ltr', theme: 'ornev', transition: 'slide', footer: '', updated: new Date().toISOString().slice(0, 10),
+    description: '', subject: opt('subject', ''), category: opt('category', ''),
+    lang, dir: ar ? 'rtl' : 'ltr', transition: 'slide', head: '', updated: new Date().toISOString().slice(0, 10),
     slides: [
-      { id: 'cover', template: 'cover', tone: 'beige', eyebrow: ar ? 'اسم المقرر' : 'Course', title: ar ? 'عنوان العرض' : 'Presentation title', subtitle: '', presenter: '' },
-      { id: 'intro', template: 'bullets', tone: 'blue', title: ar ? 'المحاور' : 'Outline', items: [ar ? 'النقطة الأولى' : 'First point', ar ? 'النقطة الثانية' : 'Second point'], notes: '' },
-      { id: 'thanks', template: 'thanks', tone: 'beige', title: ar ? 'شكرًا لكم' : 'Thank you', subtitle: ar ? 'أسئلة؟' : 'Questions?' }
+      { id: 'slide-1', title: ar ? 'الشريحة الأولى' : 'First slide',
+        html: `<main style="padding:64px"><h1 style="font-weight:500;font-size:52px;margin:0">${ar ? 'عنوان العرض' : 'Presentation title'}</h1></main>` }
     ]
   };
   writeJSON(join(dir, 'deck.json'), deck);

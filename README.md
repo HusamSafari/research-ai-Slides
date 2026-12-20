@@ -6,7 +6,7 @@ GitHub is the source of truth for every presentation.
 
 - **Library** (`/`) — every presentation with title, thumbnail, description, slide count, grouped by subject and filterable by category.
 - **Player** (`/decks/<slug>/`) — 16:9 Reveal.js player, Arabic RTL and English LTR, keyboard/touch navigation, contents panel with thumbnails, overview mode, direct links to slides (`#/slide-id`), speaker notes and presenter mode, transitions, PDF export (one slide per page), offline single-file HTML download.
-- **Editor** (`/editor.html?deck=<slug>`) — add, edit, duplicate, delete and rearrange slides (buttons or drag and drop), 18 templates, themes, undo/redo, local drafts, JSON import/export, “Publish to GitHub” helper. No credentials or tokens in the code.
+- **Editor** (`/editor.html?deck=<slug>`) — HTML / CSS / JavaScript per slide with live preview, add a whole `.html` file as a slide, duplicate, delete and rearrange (buttons or drag and drop), undo/redo, local drafts, JSON import/export, “Publish to GitHub” helper. No credentials or tokens in the code.
 
 ## Repository layout
 
@@ -18,12 +18,11 @@ decks/registry.json     generated list of decks shown in the library
 decks/<slug>/deck.json  one presentation (all content lives here)
 decks/<slug>/img/       its images
 decks/<slug>/index.html generated player page → URL /decks/<slug>/
-assets/js/render.js     templates: deck.json → HTML (shared by player, editor, export)
+assets/js/render.js     builds each slide's sandboxed HTML document (player, editor, export)
 assets/js/player.js     Reveal.js player + toolbar
 assets/js/editor.js     editor
 assets/js/export.js     offline single-file export
-assets/css/slides.css   slide layout + default "ornev" theme (ORNEV design tokens)
-assets/css/themes.css   other themes (midnight, minimal)
+assets/css/slides.css   slide canvas (sandboxed HTML frames)
 assets/vendor/reveal/   Reveal.js 5.2.1 (MIT), vendored so offline works
 assets/fonts/           IBM Plex Sans Arabic (OFL), self-hosted
 tools/slides.mjs          CLI: new deck, sync registry, validate
@@ -55,7 +54,7 @@ git add decks/my-talk decks/registry.json && git commit -m "Add my-talk" && git 
 Edit `decks/<slug>/deck.json` (by hand, or in the editor and publish as above) and push to `main`.
 Every push to `main` deploys to production; every other branch / pull request gets a preview URL.
 
-## deck.json
+## deck.json — every slide is HTML
 
 ```jsonc
 {
@@ -64,46 +63,31 @@ Every push to `main` deploys to production; every other branch / pull request ge
   "description": "One line for the library card",
   "subject": "Group heading in the library",
   "category": "Filter chip in the library",
-  "lang": "en", "dir": "ltr",     // "ar" + "rtl" for Arabic
-  "theme": "ornev",               // ornev | midnight | minimal
+  "lang": "ar", "dir": "rtl",     // "en" + "ltr" for English
   "transition": "slide",          // slide | fade | convex | concave | zoom | none
-  "footer": "Running footer text", // optional, with automatic page numbers
+  "head": "<style>…</style><script>…</script>",   // shared template: added to every slide's <head>
   "visibility": "public",         // "hidden" keeps it out of the library (URL still works)
-  "order": 10,                    // optional sort order in the library
   "slides": [
-    { "id": "cover", "template": "cover", "tone": "beige", "title": "…", "notes": "speaker notes" }
+    {
+      "id": "calculator",         // used in links: /decks/my-talk/#/calculator
+      "title": "Calculator",      // shown in the contents panel
+      "html": "<main>…</main>",   // slide markup, or a complete <!DOCTYPE html> page
+      "css": "main { padding: 64px }",
+      "js": "document.querySelector('main').textContent = 6 * 7;",
+      "notes": "speaker notes",
+      "transition": "fade"
+    }
   ]
 }
 ```
 
-Every slide has `id` (used in links), `template`, optional `tone`
-(`blue`, `purple`, `green`, `peach`, `beige`, `dark`), `transition`, `notes` and `flags`
-(review notes shown only in the review panel: `[{ "type": "conflict|check|typo|privacy", "text": "…" }]`).
-Text fields accept `**bold**`, `*italic*`, `` `code` `` and line breaks.
-
-| Template | Use for | Main fields |
-|---|---|---|
-| `cover` | title slide | eyebrow, title, subtitle, presenter, meta[], image, logo |
-| `section` | divider | number, title, subtitle, image |
-| `agenda` | clickable map | groups[{label, title, to, items[{text, to}]}], hint |
-| `bullets` | key points | lead, items[ "text" or {term, text} ], image, imageSide |
-| `cards` | ideas, KPIs, glossary | cards[{title, text, icon, label, items[]}], layout grid/list, columns, compact, feature, image |
-| `rows` | steps, Q&A | rows[{label, text}] |
-| `columns` | A vs B vs C | columns[{title, subtitle, body, example}], summary |
-| `procon` | pros / cons | pros{title, items[]}, cons{title, items[]}, note |
-| `table` | tables | headers[], rows[[]], highlight (column #) |
-| `stats` | big numbers | stats[{value, label}], cards[], box{title, text} |
-| `chart` | bar chart | bars[{label, value, max, display}], caption |
-| `timeline` | dates | items[{when, text}] |
-| `flow` | process diagram | steps[{label, title, text}] |
-| `split` | list + image/aside | items[{title, text}], image, imageSide, aside{title, items[]} |
-| `image` | picture(s) | image, caption, or images[{src, alt, caption}] |
-| `references` | citations | items[{label, text}] |
-| `sources` | image credits | items[{url, source, thumb}] |
-| `thanks` | closing | title, subtitle |
-
-All templates also accept `kicker`, `title`, `intro`, `callout` and `next` (footer line).
-Icons for cards: `bolt check alert brain signal robot chart file boxes ship calc cloud server shield link clock barcode globe users target arrow`.
+- Each slide is a **1280×720** page that runs in a sandboxed `<iframe>` (`allow-scripts`, no same-origin):
+  scripts run (calculators, charts, small apps, forms) but cannot read the site, other slides or saved drafts.
+- `head` is the deck's own template: put shared CSS, fonts or helper scripts there once.
+- A complete HTML document in `html` (starting with `<!DOCTYPE html>`) is used exactly as written.
+- Images and other files go in `decks/<slug>/img/` and are referenced as `img/file.png`.
+- Built-in CSS variables: `--font --ink --ink-2 --muted --bg --bg-2 --card --line --slate --brass --olive --night --gold --brand`.
+- Keys pressed inside a slide (outside form fields) still drive the presentation.
 
 ## Player shortcuts
 
@@ -117,11 +101,6 @@ PDF, offline download, edit.
 
 **Offline:** toolbar → download produces one `.html` file with Reveal.js, fonts, images and the deck inside.
 It opens from any folder or USB stick with no internet.
-
-## Themes
-
-Add a theme by copying a block in `assets/css/themes.css`, renaming `.theme-<name>`, and setting
-`"theme": "<name>"` in a deck. Themes only re-map colours, so any deck can switch theme without changes.
 
 ## Deployment (Cloudflare Workers & Pages)
 
