@@ -1,0 +1,15 @@
+// Cloudflare Workers (static assets only — no server code, no database).
+// Workers Builds runs `npm run build` (regenerates decks/registry.json and the
+// per-deck player pages), then `npx wrangler deploy` uploads the site below.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slides",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

@@ -123,18 +123,22 @@ It opens from any folder or USB stick with no internet.
 Add a theme by copying a block in `assets/css/themes.css`, renaming `.theme-<name>`, and setting
 `"theme": "<name>"` in a deck. Themes only re-map colours, so any deck can switch theme without changes.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers & Pages)
+
+The site is a Cloudflare **Worker with static assets only** (no server code), connected to
+`HusamSafari/slides` with Workers Builds:
 
 | Setting | Value |
 |---|---|
-| Project name | `slides` |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | `node tools/slides.mjs sync` |
-| Build output directory | `/` |
+| Worker name | `slides` |
+| Production branch | `main` (every push deploys) |
+| Build command | `npm run build` (runs `node tools/slides.mjs sync`) |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branches | preview URLs (`npx wrangler versions upload`) |
+| Config | `wrangler.jsonc` (assets = repo root, minus `.assetsignore`) |
 
-Preview deployments are enabled for all other branches. Custom domain: add it later in
-*Pages → slides → Custom domains*.
+Live: `https://slides.husam-safari.workers.dev`. Custom domain: add it later under
+*Workers & Pages → slides → Settings → Domains & Routes*.
 
 ## Tests
 
