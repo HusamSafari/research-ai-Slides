@@ -1,14 +1,14 @@
-/* WOZM — presentation player.
+/* Slides — presentation player.
    Loads a deck (deck.json, a local draft, or an inlined offline deck), renders it
    with SlideRender and runs it in Reveal.js. Adds a toolbar with contents,
    thumbnails, presenter mode, PDF export and offline download. */
 (function () {
   'use strict';
-  var R = window.SlideRender, I = window.WOZMi18n, t = I.t;
-  var ROOT = window.WOZM_ROOT || './';
-  var OFFLINE = !!window.__WOZM_OFFLINE__;
+  var R = window.SlideRender, I = window.Slidesi18n, t = I.t;
+  var ROOT = window.SLIDES_ROOT || './';
+  var OFFLINE = !!window.__SLIDES_OFFLINE__;
   var params = new URLSearchParams(location.search);
-  var slug = window.WOZM_DECK || params.get('deck') || params.get('draft');
+  var slug = window.SLIDES_DECK || params.get('deck') || params.get('draft');
   var isDraft = params.has('draft');
   var isPrint = /print-pdf/gi.test(location.search);
   var deck, base, revealDeck;
@@ -25,9 +25,9 @@
   }
 
   function loadDeck() {
-    if (OFFLINE) return Promise.resolve(window.__WOZM_OFFLINE__.deck);
+    if (OFFLINE) return Promise.resolve(window.__SLIDES_OFFLINE__.deck);
     if (isDraft) {
-      var d = I.store('wozm.draft.' + slug);
+      var d = I.store('slides.draft.' + slug);
       if (d) { try { return Promise.resolve(JSON.parse(d)); } catch (e) { /* fall through */ } }
     }
     if (!slug) return Promise.reject(new Error(t('notFound')));
@@ -40,7 +40,7 @@
     var lang = deck.lang || 'ar', dir = deck.dir || (lang === 'ar' ? 'rtl' : 'ltr');
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = R.plainTitle({ title: deck.title }) + ' — WOZM';
+    document.title = R.plainTitle({ title: deck.title }) + ' — Slides';
     var reveal = $('.reveal');
     reveal.classList.add('sl', 'theme-' + (deck.theme || 'academic'));
     reveal.setAttribute('dir', dir);
@@ -56,7 +56,7 @@
       pdfMaxPagesPerSlide: 1, pdfSeparateFragments: false, fragments: true,
       plugins: window.RevealNotes ? [window.RevealNotes] : []
     });
-    window.WOZMReveal = revealDeck;
+    window.SlidesReveal = revealDeck;
     revealDeck.initialize().then(function () {
       document.body.dataset.ready = "1";
       if (isPrint) {
@@ -96,7 +96,7 @@
     if (window.RevealNotes) bar.appendChild(btn('notes', t('notes') + ' (S)', function () { revealDeck.getPlugin('notes').open(); }));
     bar.appendChild(btn('link', t('copyLink'), copyLink));
     bar.appendChild(btn('pdf', t('pdf'), exportPdf));
-    if (!OFFLINE) bar.appendChild(btn('dl', t('offline'), function () { window.WOZMExport.offline(deck, base, ROOT); }));
+    if (!OFFLINE) bar.appendChild(btn('dl', t('offline'), function () { window.SlidesExport.offline(deck, base, ROOT); }));
     if (!OFFLINE) bar.appendChild(btn('edit', t('edit'), function () { location.href = ROOT + 'editor.html?deck=' + encodeURIComponent(deck.slug || slug); }));
     var flags = countFlags();
     if (flags && !OFFLINE) {
@@ -131,7 +131,7 @@
     el.textContent = msg; el.classList.add('show'); clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 1800);
   }
-  window.WOZMToast = toast;
+  window.SlidesToast = toast;
 
   // ---------- contents panel with thumbnails ----------
   function toggleToc() {

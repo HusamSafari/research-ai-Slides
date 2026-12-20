@@ -1,4 +1,4 @@
-/* WOZM — reusable themes. A deck picks one with "theme" in deck.json.
+/* Slides — reusable themes. A deck picks one with "theme" in deck.json.
    "academic" is the default defined in slides.css. Each theme re-maps the
    per-slide tones (blue, purple, green, peach, beige, dark), so any deck can switch
    theme without touching its slides. Add a theme by copying a block below. */

@@ -1,4 +1,4 @@
-/* WOZM — editor layout */
+/* Slides — editor layout */
 body.editor { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 .ed-head { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--ui-navy); color: #fff; flex-wrap: wrap; }
 .ed-head .brand { font-size: 18px; }

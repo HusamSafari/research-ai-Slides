@@ -1,4 +1,4 @@
-/* WOZM — UI strings (Arabic / English). The interface language follows the
+/* Slides — UI strings (Arabic / English). The interface language follows the
    user's choice (saved locally), else the browser language. Deck language is
    independent and comes from each deck.json. */
 (function (g) {
@@ -46,10 +46,10 @@
     }
   };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var lang = store('wozm.uiLang') || ((navigator.language || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar');
-  g.WOZMi18n = {
+  var lang = store('slides.uiLang') || ((navigator.language || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar');
+  g.Slidesi18n = {
     get lang() { return lang; },
-    set: function (l) { lang = l === 'en' ? 'en' : 'ar'; store('wozm.uiLang', lang); },
+    set: function (l) { lang = l === 'en' ? 'en' : 'ar'; store('slides.uiLang', lang); },
     t: function (k) { return (S[lang] && S[lang][k]) || S.en[k] || k; },
     dir: function () { return lang === 'ar' ? 'rtl' : 'ltr'; },
     store: store

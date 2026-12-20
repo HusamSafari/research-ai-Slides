@@ -1,6 +1,6 @@
 {
   "slug": "sample-ar",
-  "title": "عرض تجريبي: معرض قوالب WOZM",
+  "title": "عرض تجريبي: معرض قوالب Slides",
   "description": "عرض بمحتوى افتراضي يستعرض كل قوالب الشرائح في المنصة باتجاه عربي من اليمين لليسار.",
   "subject": "عروض تجريبية",
   "category": "معرض القوالب",
@@ -8,7 +8,7 @@
   "dir": "rtl",
   "theme": "academic",
   "transition": "slide",
-  "footer": "WOZM | عرض تجريبي",
+  "footer": "Slides | عرض تجريبي",
   "updated": "2026-12-20",
   "order": 1,
   "slides": [

@@ -1,11 +1,11 @@
-/* WOZM — browser slide editor.
+/* Slides — browser slide editor.
    Edits a deck in the browser and keeps it as a local draft (localStorage).
    GitHub stays the source of truth: the editor exports deck.json and opens the
    right GitHub page to commit it. No credentials or tokens live in this code. */
 (function () {
   'use strict';
-  var R = window.SlideRender, I = window.WOZMi18n, t = I.t, TPL = R.templates;
-  var SITE = window.WOZM_SITE || { repo: '', branch: 'main' };
+  var R = window.SlideRender, I = window.Slidesi18n, t = I.t, TPL = R.templates;
+  var SITE = window.SLIDES_SITE || { repo: '', branch: 'main' };
   var params = new URLSearchParams(location.search);
   var deck, published = null, cur = 0, history = [], future = [], saveTimer;
   var TONES = ['blue', 'purple', 'green', 'peach', 'beige', 'dark'];
@@ -23,7 +23,7 @@
     return e;
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function key() { return 'wozm.draft.' + deck.slug; }
+  function key() { return 'slides.draft.' + deck.slug; }
   function base() { return 'decks/' + encodeURIComponent(deck.slug) + '/'; }
   function status(msg) { var s = $('#status'); s.textContent = msg; clearTimeout(s._t); s._t = setTimeout(function () { s.textContent = isDraft() ? t('draft') : ''; }, 2200); }
   function isDraft() { return !!I.store(key()); }
@@ -36,7 +36,7 @@
     saveTimer = setTimeout(function () {
       deck.updated = new Date().toISOString().slice(0, 10);
       I.store(key(), JSON.stringify(deck));
-      var list = JSON.parse(I.store('wozm.drafts') || '[]'); if (list.indexOf(deck.slug) < 0) { list.push(deck.slug); I.store('wozm.drafts', JSON.stringify(list)); }
+      var list = JSON.parse(I.store('slides.drafts') || '[]'); if (list.indexOf(deck.slug) < 0) { list.push(deck.slug); I.store('slides.drafts', JSON.stringify(list)); }
       status(t('saved'));
     }, 400);
     if (!opts.keepForm) renderAll(); else { renderList(); renderCanvas(); }
@@ -60,7 +60,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { published = d; }, function () { published = null; })
       .then(function () {
-        var draft = I.store('wozm.draft.' + slug);
+        var draft = I.store('slides.draft.' + slug);
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
         renderAll(); status(draft ? t('draft') : t('published'));
       });
@@ -72,7 +72,7 @@
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
   }
   function renderAll() { renderHead(); renderList(); renderCanvas(); renderForm(); }
-  function renderHead() { $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — WOZM'; }
+  function renderHead() { $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — Slides'; }
 
   function thumb(s, i) {
     var box = el('div', { class: 'ed-thumb' });
@@ -307,11 +307,11 @@
     var oldSlug = deck.slug;
     ['title', 'slug', 'description', 'subject', 'category', 'lang', 'theme', 'transition', 'footer'].forEach(function (k) { deck[k] = f.elements[k].value.trim(); });
     deck.dir = deck.lang === 'ar' ? 'rtl' : 'ltr';
-    if (oldSlug !== deck.slug) { try { localStorage.removeItem('wozm.draft.' + oldSlug); } catch (e) {} history.replaceState(null, '', '?deck=' + encodeURIComponent(deck.slug)); }
+    if (oldSlug !== deck.slug) { try { localStorage.removeItem('slides.draft.' + oldSlug); } catch (e) {} history.replaceState(null, '', '?deck=' + encodeURIComponent(deck.slug)); }
     changed();
   });
 
-  function download(name, text) { window.WOZMExport.save(name, text, 'application/json'); }
+  function download(name, text) { window.SlidesExport.save(name, text, 'application/json'); }
   function exportJson() { download(deck.slug + '.deck.json', JSON.stringify(deck, null, 2) + '\n'); }
   function importJson(file) {
     var r = new FileReader();
@@ -362,7 +362,7 @@
     I.store(key(), JSON.stringify(deck));
     window.open('present.html?draft=' + encodeURIComponent(deck.slug) + '#/' + encodeURIComponent(deck.slides[cur].id), '_blank');
   };
-  $('#offline').onclick = function () { window.WOZMExport.offline(deck, base(), './'); };
+  $('#offline').onclick = function () { window.SlidesExport.offline(deck, base(), './'); };
   document.querySelectorAll('.tabs [role=tab]').forEach(function (b) {
     b.onclick = function () {
       document.querySelectorAll('.tabs [role=tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });

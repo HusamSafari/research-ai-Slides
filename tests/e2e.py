@@ -1,4 +1,4 @@
-"""WOZM end-to-end checks (Playwright, Python).
+"""Slides end-to-end checks (Playwright, Python).
 
     python3 -m http.server 8787   # in the repo root
     python3 tests/e2e.py [base_url] [--chrome /path/to/chrome] [--shots dir]
@@ -61,9 +61,9 @@ async def main():
         for d in reg['decks']:
             await page.goto(BASE + f"decks/{d['slug']}/")
             await wait_ready(page)
-            total = await page.evaluate('WOZMReveal.getTotalSlides()')
+            total = await page.evaluate('SlidesReveal.getTotalSlides()')
             ok(f"{d['slug']}: all slides rendered", total == d['slides'], f'{total}/{d["slides"]}')
-            rtl = await page.evaluate('WOZMReveal.getConfig().rtl')
+            rtl = await page.evaluate('SlidesReveal.getConfig().rtl')
             ok(f"{d['slug']}: direction {d['dir']}", rtl == (d['dir'] == 'rtl'))
             overflow = await page.evaluate('''() => [...document.querySelectorAll('.reveal .slides > section')].map((s, i) => {
                 const inner = s.querySelector('.s-inner'); return inner && (inner.scrollHeight > 722 || inner.scrollWidth > 1282) ? i + 1 : 0 }).filter(Boolean)''')
@@ -76,36 +76,36 @@ async def main():
         await wait_ready(page)
         await page.keyboard.press('ArrowLeft')  # RTL: left = next
         await page.wait_for_timeout(300)
-        ok('keyboard navigation (RTL next = ←)', await page.evaluate('WOZMReveal.getIndices().h') == 1)
+        ok('keyboard navigation (RTL next = ←)', await page.evaluate('SlidesReveal.getIndices().h') == 1)
         await page.goto(BASE + 'decks/sample-ar/#/table')
         await page.reload(); await wait_ready(page)
-        cur = await page.evaluate('WOZMReveal.getCurrentSlide().id')
+        cur = await page.evaluate('SlidesReveal.getCurrentSlide().id')
         ok('direct slide link (#/slide-id)', cur == 'table', cur)
         await page.keyboard.press('t')
         await page.wait_for_selector('.toc-panel.open')
         n_toc = await page.locator('.toc-list > li').count()
-        ok('contents panel with thumbnails', n_toc == await page.evaluate('WOZMReveal.getTotalSlides()'), f'{n_toc} entries')
+        ok('contents panel with thumbnails', n_toc == await page.evaluate('SlidesReveal.getTotalSlides()'), f'{n_toc} entries')
         await page.locator('.toc-list > li').nth(2).click()
         await page.wait_for_timeout(300)
-        ok('contents panel jumps to slide', await page.evaluate('WOZMReveal.getIndices().h') == 2)
+        ok('contents panel jumps to slide', await page.evaluate('SlidesReveal.getIndices().h') == 2)
         await shot(page, '02-contents-panel')
         await page.keyboard.press('t')
-        await page.evaluate('WOZMReveal.slide(1)')
+        await page.evaluate('SlidesReveal.slide(1)')
         await page.locator('.agenda a').first.click()
         await page.wait_for_timeout(400)
-        ok('agenda boxes link to slides', await page.evaluate('WOZMReveal.getIndices().h') != 1)
+        ok('agenda boxes link to slides', await page.evaluate('SlidesReveal.getIndices().h') != 1)
         await page.keyboard.press('Escape')
         await page.wait_for_timeout(500)
-        ok('overview mode', await page.evaluate('WOZMReveal.isOverview()'))
+        ok('overview mode', await page.evaluate('SlidesReveal.isOverview()'))
         await shot(page, '03-overview')
         await page.keyboard.press('Escape')
-        notes = await page.evaluate("!!WOZMReveal.getPlugin('notes')")
+        notes = await page.evaluate("!!SlidesReveal.getPlugin('notes')")
         ok('speaker notes plugin loaded (S = presenter mode)', notes)
         await page.goto(BASE + 'decks/sample-en/')
         await wait_ready(page)
         await page.keyboard.press('ArrowRight')
         await page.wait_for_timeout(300)
-        ok('LTR deck: → goes forward', await page.evaluate('WOZMReveal.getIndices().h') == 1)
+        ok('LTR deck: → goes forward', await page.evaluate('SlidesReveal.getIndices().h') == 1)
         ok('LTR deck: document dir=ltr', await page.get_attribute('html', 'dir') == 'ltr')
 
         # ---------- touch / mobile ----------
@@ -126,10 +126,10 @@ async def main():
         pp = await ctx.new_page()
         await pp.goto(BASE + 'decks/sample-ar/?print-pdf'); await wait_ready(pp)
         await pp.wait_for_timeout(800)
-        pdf_path = os.path.join(tempfile.gettempdir(), 'wozm-test.pdf')
+        pdf_path = os.path.join(tempfile.gettempdir(), 'slides-test.pdf')
         await pp.pdf(path=pdf_path, prefer_css_page_size=True, print_background=True)
         pages = open(pdf_path, 'rb').read().count(b'/Type /Page') - open(pdf_path, 'rb').read().count(b'/Type /Pages')
-        total = await pp.evaluate('WOZMReveal.getTotalSlides()')
+        total = await pp.evaluate('SlidesReveal.getTotalSlides()')
         ok('PDF export: one page per slide', pages == total, f'{pages} pages / {total} slides')
         await pp.close()
 
@@ -148,14 +148,14 @@ async def main():
         failed = []
         op.on('requestfailed', lambda r: failed.append(r.url))
         await op.goto('file://' + off); await wait_ready(op)
-        ot = await op.evaluate('WOZMReveal.getTotalSlides()')
+        ot = await op.evaluate('SlidesReveal.getTotalSlides()')
         ok('offline file opens with no network', ot == 17, f'{ot} slides')
         imgs_ok = await op.evaluate("[...document.images].every(i => i.src.startsWith('data:'))")
         ok('offline file has every image inlined', imgs_ok)
         font_ok = await op.evaluate("document.fonts.check('20px \"Plex Arabic\"', 'عربي')")
         ok('offline file has the Arabic font embedded', font_ok)
         ok('offline file made no network requests', not [u for u in failed if not u.startswith('data:')], ', '.join(failed[:3]))
-        await op.evaluate('WOZMReveal.slide(4)'); await op.wait_for_timeout(600)
+        await op.evaluate('SlidesReveal.slide(4)'); await op.wait_for_timeout(600)
         if SHOTS: await op.screenshot(path=os.path.join(SHOTS, '06-offline-file.png'))
         await oc.close()
 
@@ -186,7 +186,7 @@ async def main():
         await title_input.fill('عنوان معدّل للاختبار')
         await ep.wait_for_timeout(700)
         ok('editor: live preview updates', 'عنوان معدّل للاختبار' in await ep.inner_text('#canvas'))
-        draft = await ep.evaluate("localStorage.getItem('wozm.draft.sample-ar')")
+        draft = await ep.evaluate("localStorage.getItem('slides.draft.sample-ar')")
         ok('editor: draft saved locally', draft and 'عنوان معدّل للاختبار' in draft)
         await ep.reload(); await ep.wait_for_selector('.ed-slides > li')
         ok('editor: draft survives reload', 'عنوان معدّل للاختبار' in await ep.inner_text('#canvas'))
@@ -207,7 +207,7 @@ async def main():
         ok('editor: present local draft', await pv.locator('.tb-badge').count() == 1)
         await pv.close()
         # clean up draft
-        await ep.evaluate("localStorage.removeItem('wozm.draft.sample-ar')")
+        await ep.evaluate("localStorage.removeItem('slides.draft.sample-ar')")
         # new deck
         await ep.goto(BASE + 'editor.html?new=1'); await ep.wait_for_selector('.ed-slides > li')
         ok('editor: start a new deck', await ep.locator('.ed-slides > li').count() == 1)
@@ -216,7 +216,7 @@ async def main():
 
     failed = [r for r in results if not r[1]]
     print(f'\n{len(results) - len(failed)}/{len(results)} checks passed')
-    json.dump([{'check': n, 'pass': p, 'detail': d} for n, p, d in results], open(os.path.join(tempfile.gettempdir(), 'wozm-results.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump([{'check': n, 'pass': p, 'detail': d} for n, p, d in results], open(os.path.join(tempfile.gettempdir(), 'slides-results.json'), 'w'), ensure_ascii=False, indent=1)
     sys.exit(1 if failed else 0)
 
 asyncio.run(main())

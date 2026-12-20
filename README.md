@@ -1,6 +1,6 @@
-# WOZM — static presentation platform
+# Slides — static presentation platform
 
-WOZM is a reusable, fully static presentation platform built on [Reveal.js](https://revealjs.com).
+Slides is a reusable, fully static presentation platform built on [Reveal.js](https://revealjs.com).
 No backend, no database, no server: plain HTML, CSS and JavaScript hosted on Cloudflare Pages.
 GitHub is the source of truth for every presentation.
 
@@ -26,7 +26,7 @@ assets/css/slides.css   slide layout + default "academic" theme
 assets/css/themes.css   other themes (midnight, minimal)
 assets/vendor/reveal/   Reveal.js 5.2.1 (MIT), vendored so offline works
 assets/fonts/           IBM Plex Sans Arabic (OFL), self-hosted
-tools/wozm.mjs          CLI: new deck, sync registry, validate
+tools/slides.mjs          CLI: new deck, sync registry, validate
 tests/e2e.py            end-to-end checks (Playwright)
 ```
 
@@ -35,9 +35,9 @@ tests/e2e.py            end-to-end checks (Playwright)
 **Option A — command line**
 
 ```bash
-node tools/wozm.mjs new my-talk --title "My talk" --lang en     # or --lang ar
+node tools/slides.mjs new my-talk --title "My talk" --lang en     # or --lang ar
 # edit decks/my-talk/deck.json (or open /editor.html?deck=my-talk)
-node tools/wozm.mjs sync        # refresh registry + player page (Cloudflare also runs this)
+node tools/slides.mjs sync        # refresh registry + player page (Cloudflare also runs this)
 git add decks/my-talk decks/registry.json && git commit -m "Add my-talk" && git push
 ```
 
@@ -127,14 +127,14 @@ Add a theme by copying a block in `assets/css/themes.css`, renaming `.theme-<nam
 
 | Setting | Value |
 |---|---|
-| Project name | `wozm` |
+| Project name | `slides` |
 | Production branch | `main` |
 | Framework preset | None |
-| Build command | `node tools/wozm.mjs sync` |
+| Build command | `node tools/slides.mjs sync` |
 | Build output directory | `/` |
 
 Preview deployments are enabled for all other branches. Custom domain: add it later in
-*Pages → wozm → Custom domains*.
+*Pages → slides → Custom domains*.
 
 ## Tests
 

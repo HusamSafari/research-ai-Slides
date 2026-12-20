@@ -1,9 +1,9 @@
 {
-  "generated": "node tools/wozm.mjs sync",
+  "generated": "node tools/slides.mjs sync",
   "decks": [
     {
       "slug": "sample-ar",
-      "title": "عرض تجريبي: معرض قوالب WOZM",
+      "title": "عرض تجريبي: معرض قوالب Slides",
       "description": "عرض بمحتوى افتراضي يستعرض كل قوالب الشرائح في المنصة باتجاه عربي من اليمين لليسار.",
       "subject": "عروض تجريبية",
       "category": "معرض القوالب",
@@ -18,7 +18,7 @@
     },
     {
       "slug": "sample-en",
-      "title": "Sample: WOZM template gallery",
+      "title": "Sample: Slides template gallery",
       "description": "Placeholder deck showing every slide template in English (left-to-right) with the Midnight theme.",
       "subject": "Samples",
       "category": "Template gallery",

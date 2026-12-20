@@ -1,15 +1,15 @@
-/* WOZM — library homepage: lists decks from decks/registry.json, grouped by
+/* Slides — library homepage: lists decks from decks/registry.json, grouped by
    subject, filterable by category and searchable. */
 (function () {
   'use strict';
-  var I = window.WOZMi18n, t = I.t, R = window.SlideRender;
+  var I = window.Slidesi18n, t = I.t, R = window.SlideRender;
   var all = [], cat = '';
 
   function applyLang() {
     document.documentElement.lang = I.lang; document.documentElement.dir = I.dir();
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
     document.getElementById('q').placeholder = t('search');
-    document.title = 'WOZM — ' + t('library');
+    document.title = 'Slides — ' + t('library');
   }
 
   function card(d) {

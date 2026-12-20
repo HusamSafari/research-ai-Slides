@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// WOZM command-line helper. Zero dependencies (Node 18+).
+// Slides command-line helper. Zero dependencies (Node 18+).
 //
-//   node tools/wozm.mjs new <slug> [--title "..."] [--lang ar|en] [--subject "..."] [--category "..."]
-//   node tools/wozm.mjs sync        rebuild decks/registry.json and every decks/<slug>/index.html
-//   node tools/wozm.mjs check       validate every deck.json (used by CI and the Pages build)
+//   node tools/slides.mjs new <slug> [--title "..."] [--lang ar|en] [--subject "..."] [--category "..."]
+//   node tools/slides.mjs sync        rebuild decks/registry.json and every decks/<slug>/index.html
+//   node tools/slides.mjs check       validate every deck.json (used by CI and the Pages build)
 //
-// The Cloudflare Pages build command runs `node tools/wozm.mjs sync`, so the
+// The Cloudflare Pages build command runs `node tools/slides.mjs sync`, so the
 // library always matches the decks in the repository.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -25,7 +25,7 @@ function writeJSON(p, o) { writeFileSync(p, JSON.stringify(o, null, 2) + '\n'); 
 
 function stub(slug) {
   const tpl = readFileSync(join(ROOT, 'tools', 'player-template.html'), 'utf8');
-  return tpl.replaceAll('{{ROOT}}', '../../').replace('{{DECK}}', ` window.WOZM_DECK = ${JSON.stringify(slug)};`);
+  return tpl.replaceAll('{{ROOT}}', '../../').replace('{{DECK}}', ` window.SLIDES_DECK = ${JSON.stringify(slug)};`);
 }
 
 function validate(slug, deck) {
@@ -72,7 +72,7 @@ function sync({ quiet } = {}) {
     });
   }
   entries.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
-  writeJSON(join(DECKS, 'registry.json'), { generated: 'node tools/wozm.mjs sync', decks: entries });
+  writeJSON(join(DECKS, 'registry.json'), { generated: 'node tools/slides.mjs sync', decks: entries });
   if (!quiet) console.log(`✓ registry: ${entries.length} deck(s)`);
   return bad;
 }
@@ -107,5 +107,5 @@ else if (cmd === 'check') {
   for (const slug of listDecks()) { const e = validate(slug, readJSON(join(DECKS, slug, 'deck.json'))); if (e.length) { bad++; console.error(`✗ ${slug}: ` + e.join('; ')); } else console.log(`✓ ${slug}`); }
   process.exit(bad ? 1 : 0);
 } else {
-  console.log('WOZM tools\n  new <slug> [--title ..] [--lang ar|en]\n  sync\n  check');
+  console.log('Slides tools\n  new <slug> [--title ..] [--lang ar|en]\n  sync\n  check');
 }

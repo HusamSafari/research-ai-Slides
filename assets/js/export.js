@@ -1,4 +1,4 @@
-/* WOZM — offline export.
+/* Slides — offline export.
    Builds ONE self-contained .html file: Reveal.js, the theme, fonts, the deck and
    every image are inlined, so the file opens from a USB stick with no network.
    Runs entirely in the browser; nothing is uploaded anywhere. */
@@ -65,7 +65,7 @@
         '<title>' + window.SlideRender.esc(window.SlideRender.plainTitle({ title: d.title })) + '</title>\n' +
         '<style>' + p[0] + '\n' + p[1] + '\n' + p[2] + '\n' + p[3] + '\n' + p[4] + '</style>\n</head>\n<body class="player">\n' +
         '<div class="reveal"><div class="slides"></div></div>\n' +
-        '<script>window.__WOZM_OFFLINE__ = ' + scriptSafe(JSON.stringify({ deck: d })) + ';<\/script>\n' +
+        '<script>window.__SLIDES_OFFLINE__ = ' + scriptSafe(JSON.stringify({ deck: d })) + ';<\/script>\n' +
         ['<script>' + scriptSafe(p[5]) + '<\/script>', '<script>' + scriptSafe(p[6]) + '<\/script>',
          '<script>' + scriptSafe(p[7]) + '<\/script>', '<script>' + scriptSafe(p[8]) + '<\/script>',
          '<script>' + scriptSafe(p[9]) + '<\/script>'].join('\n') + '\n</body>\n</html>\n';
@@ -79,10 +79,10 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 
-  window.WOZMExport = {
+  window.SlidesExport = {
     build: build, save: save,
     offline: function (deck, base, root) {
-      if (window.WOZMToast) window.WOZMToast(window.WOZMi18n.t('building'), 4000);
+      if (window.SlidesToast) window.SlidesToast(window.Slidesi18n.t('building'), 4000);
       return build(deck, base, root).then(function (html) {
         save((deck.slug || 'presentation') + '-offline.html', html);
         return html.length;

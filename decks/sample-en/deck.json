@@ -1,6 +1,6 @@
 {
   "slug": "sample-en",
-  "title": "Sample: WOZM template gallery",
+  "title": "Sample: Slides template gallery",
   "description": "Placeholder deck showing every slide template in English (left-to-right) with the Midnight theme.",
   "subject": "Samples",
   "category": "Template gallery",
@@ -8,7 +8,7 @@
   "dir": "ltr",
   "theme": "midnight",
   "transition": "fade",
-  "footer": "WOZM | Sample deck",
+  "footer": "Slides | Sample deck",
   "updated": "2026-12-20",
   "order": 2,
   "slides": [

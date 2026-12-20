@@ -1,4 +1,4 @@
-/* WOZM — player chrome (toolbar, contents panel, review panel, print). */
+/* Slides — player chrome (toolbar, contents panel, review panel, print). */
 html, body { height: 100%; margin: 0; }
 body.player { background: #0b1220; overflow: hidden; font-family: 'Plex Arabic', system-ui, sans-serif; }
 .reveal.sl { background: #0b1220; }
