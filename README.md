@@ -1,4 +1,6 @@
-# Slides — static presentation platform
+# Slides — static presentation platform   
+
+https://slides.ornev-tech.workers.dev/
 
 Slides is a reusable, fully static presentation platform built on [Reveal.js](https://revealjs.com).
 No backend, no database, no server: plain HTML, CSS and JavaScript hosted on Cloudflare Pages.
