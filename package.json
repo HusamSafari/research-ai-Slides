@@ -1,0 +1,13 @@
+{
+  "name": "wozm",
+  "private": true,
+  "description": "WOZM — static, reusable Reveal.js presentation platform",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node tools/wozm.mjs sync",
+    "check": "node tools/wozm.mjs check",
+    "new": "node tools/wozm.mjs new",
+    "serve": "python3 -m http.server 8787"
+  },
+  "engines": { "node": ">=18" }
+}

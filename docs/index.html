@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOZM — documentation</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/slides.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="app">
+<header class="app-head"><a class="brand" href="../"><img src="../assets/img/favicon.svg" alt="" width="34" height="34"><span>WOZM</span></a><p class="tagline">Documentation</p></header>
+<main class="docs" id="doc">Loading…</main>
+<script>
+// Renders ../README.md (single source for the docs) with a tiny Markdown subset.
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>')}
+function md(src){
+  var out=[],lines=src.split('\n'),i=0;
+  while(i<lines.length){
+    var l=lines[i];
+    if(/^```/.test(l)){var b=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))b.push(lines[i++]);i++;out.push('<pre><code>'+esc(b.join('\n'))+'</code></pre>');continue}
+    var h=l.match(/^(#{1,4}) (.*)/);if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');i++;continue}
+    if(/^\|/.test(l)){var rows=[];while(i<lines.length&&/^\|/.test(lines[i]))rows.push(lines[i++]);
+      var cells=function(r){return r.replace(/^\||\|$/g,'').split('|').map(function(c){return inline(c.trim())})};
+      out.push('<table><thead><tr><th>'+cells(rows[0]).join('</th><th>')+'</th></tr></thead><tbody>'+rows.slice(2).map(function(r){return '<tr><td>'+cells(r).join('</td><td>')+'</td></tr>'}).join('')+'</tbody></table>');continue}
+    if(/^(- |\d+\. )/.test(l)){var ol=/^\d/.test(l),it=[];while(i<lines.length&&(/^(- |\d+\. )/.test(lines[i])||/^   \S/.test(lines[i]))){if(/^   \S/.test(lines[i]))it[it.length-1]+=' '+lines[i].trim();else it.push(lines[i].replace(/^(- |\d+\. )/,''));i++}
+      out.push((ol?'<ol>':'<ul>')+it.map(function(x){return '<li>'+inline(x)+'</li>'}).join('')+(ol?'</ol>':'</ul>'));continue}
+    if(!l.trim()){i++;continue}
+    var p=[];while(i<lines.length&&lines[i].trim()&&!/^(#|```|\||- |\d+\. )/.test(lines[i]))p.push(lines[i++]);
+    out.push('<p>'+inline(p.join(' '))+'</p>');
+  }
+  return out.join('\n');
+}
+fetch('../README.md').then(function(r){return r.text()}).then(function(t){document.getElementById('doc').innerHTML=md(t)});
+</script>
+</body>
+</html>

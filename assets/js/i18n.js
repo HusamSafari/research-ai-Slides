@@ -1,0 +1,57 @@
+/* WOZM — UI strings (Arabic / English). The interface language follows the
+   user's choice (saved locally), else the browser language. Deck language is
+   independent and comes from each deck.json. */
+(function (g) {
+  'use strict';
+  var S = {
+    ar: {
+      library: 'مكتبة العروض', search: 'ابحث عن عرض…', all: 'الكل', slides: 'شريحة', open: 'عرض', edit: 'تعديل',
+      newDeck: 'عرض جديد', empty: 'لا توجد عروض مطابقة.', subject: 'الموضوع', category: 'التصنيف', updated: 'آخر تحديث',
+      tagline: 'منصة عروض تقديمية ثابتة وقابلة لإعادة الاستخدام — عربي وإنجليزي.',
+      home: 'المكتبة', toc: 'الفهرس', overview: 'نظرة عامة', fullscreen: 'ملء الشاشة', notes: 'وضع المقدم',
+      pdf: 'تصدير PDF', offline: 'تنزيل نسخة أوفلاين', review: 'ملاحظات المراجعة', copyLink: 'نسخ رابط الشريحة',
+      copied: 'تم نسخ الرابط', building: 'جارٍ تجهيز الملف…', close: 'إغلاق', loading: 'جارٍ التحميل…',
+      notFound: 'العرض غير موجود.', draftBadge: 'مسودة محلية', help: 'اختصارات',
+      keys: '← → تنقّل · Esc نظرة عامة · F ملء الشاشة · S وضع المقدم · T الفهرس · ? المساعدة',
+      langSwitch: 'English', docs: 'طريقة إضافة عرض',
+      settings: 'إعدادات العرض', importJson: 'استيراد JSON', exportJson: 'تصدير JSON', publish: 'النشر على GitHub', present: 'تشغيل العرض',
+      slidesTitle: 'الشرائح', add: 'شريحة', duplicate: 'تكرار', moveUp: 'لأعلى', moveDown: 'لأسفل', 'delete': 'حذف', content: 'المحتوى',
+      apply: 'تطبيق', chooseTemplate: 'اختر قالب الشريحة', cancel: 'إلغاء', fTitle: 'العنوان', fDesc: 'الوصف', fSubject: 'الموضوع',
+      fCategory: 'التصنيف', fLang: 'اللغة والاتجاه', fTheme: 'الثيم', fTransition: 'الانتقال', fFooter: 'تذييل الشرائح', discard: 'حذف المسودة المحلية',
+      save: 'حفظ', saved: 'تم الحفظ محليًا', confirmDelete: 'حذف هذه الشريحة؟', confirmDiscard: 'حذف المسودة المحلية والرجوع للنسخة المنشورة؟',
+      template: 'القالب', tone: 'لون الجزء', slideId: 'معرّف الشريحة (للروابط)', notes: 'ملاحظات المقدم', flags: 'ملاحظات المراجعة',
+      invalidJson: 'JSON غير صالح', imported: 'تم الاستيراد', draft: 'مسودة محلية', published: 'النسخة المنشورة',
+      uploadImg: 'رفع صورة', addItem: 'إضافة عنصر', remove: 'حذف', transitionSlide: 'انتقال الشريحة', defaultOpt: 'افتراضي',
+      newSlug: 'عرض-جديد', bigImage: 'الصورة كبيرة؛ الأفضل وضعها في مجلد img داخل العرض على GitHub.'
+    },
+    en: {
+      library: 'Presentation library', search: 'Search presentations…', all: 'All', slides: 'slides', open: 'Present', edit: 'Edit',
+      newDeck: 'New presentation', empty: 'No matching presentations.', subject: 'Subject', category: 'Category', updated: 'Updated',
+      tagline: 'A static, reusable presentation platform — Arabic and English.',
+      home: 'Library', toc: 'Contents', overview: 'Overview', fullscreen: 'Full screen', notes: 'Presenter mode',
+      pdf: 'Export PDF', offline: 'Download offline copy', review: 'Review notes', copyLink: 'Copy slide link',
+      copied: 'Link copied', building: 'Preparing file…', close: 'Close', loading: 'Loading…',
+      notFound: 'Presentation not found.', draftBadge: 'Local draft', help: 'Shortcuts',
+      keys: '← → navigate · Esc overview · F full screen · S presenter mode · T contents · ? help',
+      langSwitch: 'العربية', docs: 'How to add a presentation',
+      settings: 'Deck settings', importJson: 'Import JSON', exportJson: 'Export JSON', publish: 'Publish to GitHub', present: 'Present',
+      slidesTitle: 'Slides', add: 'Slide', duplicate: 'Duplicate', moveUp: 'Up', moveDown: 'Down', 'delete': 'Delete', content: 'Content',
+      apply: 'Apply', chooseTemplate: 'Choose a slide template', cancel: 'Cancel', fTitle: 'Title', fDesc: 'Description', fSubject: 'Subject',
+      fCategory: 'Category', fLang: 'Language & direction', fTheme: 'Theme', fTransition: 'Transition', fFooter: 'Slide footer', discard: 'Discard local draft',
+      save: 'Save', saved: 'Saved locally', confirmDelete: 'Delete this slide?', confirmDiscard: 'Discard the local draft and go back to the published version?',
+      template: 'Template', tone: 'Section colour', slideId: 'Slide id (for links)', notes: 'Speaker notes', flags: 'Review notes',
+      invalidJson: 'Invalid JSON', imported: 'Imported', draft: 'Local draft', published: 'Published version',
+      uploadImg: 'Upload image', addItem: 'Add item', remove: 'Remove', transitionSlide: 'Slide transition', defaultOpt: 'Default',
+      newSlug: 'new-deck', bigImage: 'Large image; better to put it in the deck img folder on GitHub.'
+    }
+  };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var lang = store('wozm.uiLang') || ((navigator.language || 'ar').slice(0, 2) === 'en' ? 'en' : 'ar');
+  g.WOZMi18n = {
+    get lang() { return lang; },
+    set: function (l) { lang = l === 'en' ? 'en' : 'ar'; store('wozm.uiLang', lang); },
+    t: function (k) { return (S[lang] && S[lang][k]) || S.en[k] || k; },
+    dir: function () { return lang === 'ar' ? 'rtl' : 'ltr'; },
+    store: store
+  };
+})(window);

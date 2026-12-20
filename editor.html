@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOZM — المحرر</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/slides.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/editor.css">
+</head>
+<body class="app editor">
+<header class="ed-head">
+  <a class="brand" href="./" title="Library"><img src="assets/img/favicon.svg" alt="" width="28" height="28"><span>WOZM</span></a>
+  <button type="button" class="ed-title" id="deck-title" title="Deck settings"></button>
+  <span class="ed-status" id="status" aria-live="polite"></span>
+  <nav class="ed-actions">
+    <button class="btn ghost sm" id="undo" type="button" title="Undo (Ctrl+Z)">↶</button>
+    <button class="btn ghost sm" id="redo" type="button" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <button class="btn ghost sm" id="settings" type="button" data-t="settings"></button>
+    <button class="btn ghost sm" id="import" type="button" data-t="importJson"></button>
+    <button class="btn ghost sm" id="export" type="button" data-t="exportJson"></button>
+    <button class="btn ghost sm" id="offline" type="button" data-t="offline"></button>
+    <button class="btn ghost sm" id="publish" type="button" data-t="publish"></button>
+    <button class="btn sm" id="present" type="button" data-t="present"></button>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+  </nav>
+</header>
+<div class="ed-body">
+  <aside class="ed-list" aria-label="Slides">
+    <div class="ed-list-head">
+      <strong data-t="slidesTitle"></strong>
+      <button class="btn sm" id="add" type="button">+ <span data-t="add"></span></button>
+    </div>
+    <ol id="slides" class="ed-slides"></ol>
+  </aside>
+  <main class="ed-stage">
+    <div class="ed-canvas-wrap" id="canvas-wrap"><div class="ed-canvas" id="canvas"></div></div>
+    <div class="ed-stage-bar">
+      <button class="btn ghost sm" id="prev" type="button">‹</button>
+      <span id="pos"></span>
+      <button class="btn ghost sm" id="next" type="button">›</button>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="dup" type="button" data-t="duplicate"></button>
+      <button class="btn ghost sm" id="up" type="button" data-t="moveUp"></button>
+      <button class="btn ghost sm" id="down" type="button" data-t="moveDown"></button>
+      <button class="btn danger sm" id="del" type="button" data-t="delete"></button>
+    </div>
+  </main>
+  <aside class="ed-props" aria-label="Slide properties">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="form" aria-selected="true" data-t="content"></button>
+      <button type="button" role="tab" data-tab="json" aria-selected="false">JSON</button>
+    </div>
+    <form id="form" class="ed-form" autocomplete="off" onsubmit="return false"></form>
+    <div id="json-pane" class="ed-json" hidden>
+      <textarea id="json" spellcheck="false" dir="ltr"></textarea>
+      <button class="btn sm" id="json-apply" type="button" data-t="apply"></button>
+      <p class="err" id="json-err"></p>
+    </div>
+  </aside>
+</div>
+
+<dialog id="picker" class="ed-dialog">
+  <form method="dialog">
+    <h2 data-t="chooseTemplate"></h2>
+    <div class="tpl-grid" id="tpl-grid"></div>
+    <div class="dlg-actions"><button class="btn ghost" value="cancel" data-t="cancel"></button></div>
+  </form>
+</dialog>
+
+<dialog id="deck-dlg" class="ed-dialog">
+  <form method="dialog" id="deck-form">
+    <h2 data-t="settings"></h2>
+    <div class="grid2">
+      <label><span data-t="fTitle"></span><input name="title" required></label>
+      <label><span>Slug (URL)</span><input name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr" required></label>
+      <label class="span2"><span data-t="fDesc"></span><textarea name="description" rows="2"></textarea></label>
+      <label><span data-t="fSubject"></span><input name="subject"></label>
+      <label><span data-t="fCategory"></span><input name="category"></label>
+      <label><span data-t="fLang"></span><select name="lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select></label>
+      <label><span data-t="fTheme"></span><select name="theme"><option>academic</option><option>midnight</option><option>minimal</option></select></label>
+      <label><span data-t="fTransition"></span><select name="transition"><option>slide</option><option>fade</option><option>convex</option><option>concave</option><option>zoom</option><option>none</option></select></label>
+      <label><span data-t="fFooter"></span><input name="footer"></label>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn ghost" value="cancel" formnovalidate data-t="cancel"></button>
+      <button class="btn danger" value="reset" formnovalidate id="reset-draft" data-t="discard"></button>
+      <button class="btn" value="ok" data-t="save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="publish-dlg" class="ed-dialog">
+  <form method="dialog">
+    <h2 data-t="publish"></h2>
+    <div id="publish-body" class="publish-body"></div>
+    <div class="dlg-actions"><button class="btn" value="ok" data-t="close"></button></div>
+  </form>
+</dialog>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/export.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/editor.js"></script>
+</body>
+</html>

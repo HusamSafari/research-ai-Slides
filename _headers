@@ -1,0 +1,16 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/vendor/*
+  Cache-Control: public, max-age=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/decks/*/deck.json
+  Cache-Control: no-cache
+/decks/registry.json
+  Cache-Control: no-cache
+/tests/*
+  X-Robots-Tag: noindex

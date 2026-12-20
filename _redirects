@@ -1,0 +1,2 @@
+/p/:slug  /decks/:slug/  301
+/edit/:slug  /editor.html?deck=:slug  302

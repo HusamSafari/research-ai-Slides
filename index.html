@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOZM — مكتبة العروض</title>
+<meta name="description" content="WOZM: a static, reusable presentation platform for Arabic and English decks.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/slides.css">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app library">
+<header class="app-head">
+  <a class="brand" href="./" aria-label="WOZM"><img src="assets/img/favicon.svg" alt="" width="34" height="34"><span>WOZM</span></a>
+  <p class="tagline" data-t="tagline"></p>
+  <nav class="head-actions">
+    <a class="btn ghost" href="docs/" data-t="docs"></a>
+    <a class="btn" href="editor.html?new=1" data-t="newDeck"></a>
+    <button class="btn ghost" type="button" id="lang-switch" data-t="langSwitch"></button>
+  </nav>
+</header>
+<main class="lib">
+  <div class="lib-tools">
+    <h1 data-t="library"></h1>
+    <input id="q" type="search" autocomplete="off">
+  </div>
+  <div class="chips" id="chips" role="tablist"></div>
+  <div id="groups" aria-live="polite"></div>
+</main>
+<footer class="app-foot">WOZM · <span dir="ltr">Reveal.js</span> · static</footer>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/library.js"></script>
+</body>
+</html>
