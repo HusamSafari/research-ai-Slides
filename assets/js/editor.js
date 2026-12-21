@@ -288,7 +288,15 @@
   $('#publish').onclick = publish;
   $('#undo').onclick = undo; $('#redo').onclick = redo;
   $('#present').onclick = function () { I.store(key(), JSON.stringify(deck)); window.open('present.html?draft=' + encodeURIComponent(deck.slug) + '#/' + encodeURIComponent(deck.slides[cur].id), '_blank'); };
-  $('#offline').onclick = function () { window.SlidesExport.offline(deck, base(), './'); };
+  // Download menu: PDF, PowerPoint, Google Slides (from the current draft), print, offline HTML
+  $('#offline').onclick = function (e) {
+    e.stopPropagation();
+    window.SlidesDownload.menu(e.currentTarget, {
+      deck: function () { return deck; }, base: base, root: '',
+      print: function () { I.store(key(), JSON.stringify(deck)); window.open('present.html?draft=' + encodeURIComponent(deck.slug) + '&print-pdf&autoprint', '_blank'); },
+      offline: function () { window.SlidesExport.offline(deck, base(), './'); }
+    });
+  };
   document.addEventListener('keydown', function (e) {
     var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); e.shiftKey ? redo() : undo(); }

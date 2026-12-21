@@ -140,5 +140,71 @@
     }).then(function (r) { if (!r.ok) throw new Error('drive ' + r.status); return r.json(); });
   }
 
-  g.SlidesDownload = { capture: capture, makePdf: makePdf, makePptx: makePptx, googleToken: googleToken, uploadToGoogle: uploadToGoogle, save: save, fileName: fileName };
+
+  // ---------- ready-made menu + progress (used by the editor; the player has its own toolbar copy) ----------
+  var STYLE = '.sd-menu{position:fixed;z-index:2147483000;width:300px;background:#FFFEFB;border:1px solid #DDD7CF;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:6px;display:flex;flex-direction:column;gap:2px}' +
+    '.sd-item{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:8px;font-size:14px;color:#2A2622}.sd-item b{font-weight:600}.sd-item span{font-size:12px;color:#857E77}.sd-item:hover,.sd-item:focus-visible{background:#ECE7E0}' +
+    '.sd-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(36,33,30,.96);display:grid;place-items:center}.sd-box{width:min(440px,90vw);background:#FFFEFB;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;color:#2A2622}' +
+    '.sd-box h3{margin:0;font-size:18px}.sd-step{margin:0;font-size:14px;color:#5A544E;line-height:1.6;min-height:22px}.sd-bar{height:6px;background:#ECE7E0;border-radius:3px;overflow:hidden}.sd-bar i{display:block;height:100%;width:0;background:#35596A;transition:width .3s}' +
+    '.sd-actions{display:flex;gap:8px;justify-content:flex-end}.sd-btn{all:unset;cursor:pointer;padding:7px 16px;border-radius:8px;background:#ECE7E0;font-size:14px}.sd-btn.sd-primary{background:#F0CC71;font-weight:600}';
+  function css() { if (document.getElementById('sd-style')) return; var st = document.createElement('style'); st.id = 'sd-style'; st.textContent = STYLE; document.head.appendChild(st); }
+  function T(k) { var I = g.Slidesi18n; return I ? I.t(k) : k; }
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  function run(kind, o) {
+    css();
+    var site = g.SLIDES_SITE || {}, dir = g.Slidesi18n ? g.Slidesi18n.dir() : 'rtl';
+    var ov = document.createElement('div'); ov.className = 'sd-ov'; ov.dir = dir;
+    ov.innerHTML = '<div class="sd-box"><h3>' + T('dlWorking') + '</h3><p class="sd-step"></p><div class="sd-bar"><i></i></div><div class="sd-actions"></div></div>';
+    document.body.appendChild(ov);
+    var h3 = ov.querySelector('h3'), step = ov.querySelector('.sd-step'), bar = ov.querySelector('.sd-bar i'), act = ov.querySelector('.sd-actions');
+    function btn(label, href, primary) {
+      var b = document.createElement(href ? 'a' : 'button'); b.className = 'sd-btn' + (primary ? ' sd-primary' : ''); b.textContent = label;
+      if (href) { b.href = href; b.target = '_blank'; b.rel = 'noopener'; } else b.onclick = function () { ov.remove(); };
+      act.appendChild(b);
+    }
+    function finish(msg, link) { h3.textContent = msg; bar.style.width = '100%'; if (link) btn(link[1], link[0], true); btn(T('close')); }
+    var token = (kind === 'gslides' && site.googleClientId) ? googleToken(site.googleClientId) : Promise.resolve(null);
+    token.then(function (tok) {
+      return capture(o.deck, o.base, o.root, function (i, n) { step.textContent = T('dlSlide') + ' ' + (i + 1) + ' / ' + n; bar.style.width = Math.round(i / n * 90) + '%'; })
+        .then(function (shots) {
+          step.textContent = T('dlBuilding');
+          if (kind === 'pdf') { save(makePdf(o.deck, shots), fileName(o.deck, 'pdf')); return finish(T('dlDone')); }
+          return makePptx(o.deck, shots, o.root).then(function (blob) {
+            if (kind === 'pptx') { save(blob, fileName(o.deck, 'pptx')); return finish(T('dlDone')); }
+            if (tok) { step.textContent = T('dlUploading'); return uploadToGoogle(tok, o.deck, blob).then(function (f) { step.textContent = ''; finish(T('dlGoogleDone'), [f.webViewLink, T('dlOpenGoogle')]); }); }
+            save(blob, fileName(o.deck, 'pptx')); step.textContent = T('dlGoogleSteps');
+            finish(T('dlDone'), ['https://docs.google.com/presentation/', T('dlOpenGoogle')]);
+          });
+        });
+    }).catch(function (err) { h3.textContent = T('dlFailed'); step.textContent = String(err && err.message || err); btn(T('close')); });
+  }
+  // o: { deck, base, root, print(), offline() } — deck may be a function returning the current deck
+  function menu(anchor, o) {
+    css();
+    if (openMenu) return closeMenu();
+    var site = g.SLIDES_SITE || {};
+    function opts() { return { deck: typeof o.deck === 'function' ? o.deck() : o.deck, base: typeof o.base === 'function' ? o.base() : o.base, root: o.root || '' }; }
+    var items = [
+      ['pdf', T('dlPdf'), T('dlPdfHint'), function () { run('pdf', opts()); }],
+      ['pptx', T('dlPptx'), T('dlPptxHint'), function () { run('pptx', opts()); }],
+      ['gslides', T('dlGoogle'), site.googleClientId ? T('dlGoogleHint') : T('dlGoogleHintFile'), function () { run('gslides', opts()); }]
+    ];
+    if (o.print) items.push(['print', T('dlPrint'), T('dlPrintHint'), o.print]);
+    if (o.offline) items.push(['html', T('offline'), T('dlHtmlHint'), o.offline]);
+    var m = document.createElement('div'); m.className = 'sd-menu'; m.setAttribute('role', 'menu'); m.dir = g.Slidesi18n ? g.Slidesi18n.dir() : 'rtl';
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sd-item'; b.setAttribute('role', 'menuitem');
+      b.innerHTML = '<b>' + it[1] + '</b><span>' + it[2] + '</span>';
+      b.onclick = function () { closeMenu(); it[3](); };
+      m.appendChild(b);
+    });
+    document.body.appendChild(m); openMenu = m;
+    var r = anchor.getBoundingClientRect();
+    m.style.top = (r.bottom + 6) + 'px';
+    m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left + r.width / 2 - m.offsetWidth / 2)) + 'px';
+    setTimeout(function () { document.addEventListener('click', function off(ev) { if (openMenu && !openMenu.contains(ev.target) && ev.target !== anchor) closeMenu(); document.removeEventListener('click', off); }); });
+  }
+
+  g.SlidesDownload = { capture: capture, makePdf: makePdf, makePptx: makePptx, googleToken: googleToken, uploadToGoogle: uploadToGoogle, save: save, fileName: fileName, menu: menu, run: run };
 })(window);
