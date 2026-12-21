@@ -109,8 +109,8 @@
     bar.appendChild(btn('full', t('fullscreen') + ' (F)', fullscreen));
     if (window.RevealNotes) bar.appendChild(btn('notes', t('notes') + ' (S)', function () { revealDeck.getPlugin('notes').open(); }));
     bar.appendChild(btn('link', t('copyLink'), copyLink));
-    bar.appendChild(btn('pdf', t('pdf'), exportPdf));
-    if (!OFFLINE) bar.appendChild(btn('dl', t('offline'), function () { window.SlidesExport.offline(deck, base, ROOT); }));
+    if (OFFLINE || !window.SlidesDownload) bar.appendChild(btn('pdf', t('pdf'), exportPdf));
+    else bar.appendChild(btn('dl', t('download'), toggleDl));
     if (!OFFLINE) bar.appendChild(btn('edit', t('edit'), function () { location.href = ROOT + 'editor.html?deck=' + encodeURIComponent(deck.slug || slug); }));
     var flags = countFlags();
     if (flags && !OFFLINE) {
@@ -122,6 +122,62 @@
     var timer;
     function wake() { bar.classList.add('show'); clearTimeout(timer); timer = setTimeout(function () { if (!bar.matches(':hover')) bar.classList.remove('show'); }, 2600); }
     document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, { passive: true }); wake();
+  }
+  // ---------- download menu: PDF, PowerPoint, Google Slides, print, offline HTML ----------
+  var dlMenu;
+  function toggleDl(e) {
+    if (dlMenu) { dlMenu.remove(); dlMenu = null; return; }
+    var site = window.SLIDES_SITE || {};
+    var items = [
+      ['pdf', t('dlPdf'), t('dlPdfHint'), function () { runDownload('pdf'); }],
+      ['pptx', t('dlPptx'), t('dlPptxHint'), function () { runDownload('pptx'); }],
+      ['gslides', t('dlGoogle'), site.googleClientId ? t('dlGoogleHint') : t('dlGoogleHintFile'), function () { runDownload('gslides'); }],
+      ['print', t('dlPrint'), t('dlPrintHint'), exportPdf],
+      ['html', t('offline'), t('dlHtmlHint'), function () { window.SlidesExport.offline(deck, base, ROOT); }]
+    ];
+    dlMenu = h('div', { class: 'dl-menu', dir: I.dir(), role: 'menu' });
+    items.forEach(function (it) {
+      var b = h('button', { type: 'button', role: 'menuitem', class: 'dl-item dl-' + it[0] }, '<b>' + it[1] + '</b><span>' + it[2] + '</span>');
+      b.addEventListener('click', function () { dlMenu.remove(); dlMenu = null; it[3](); });
+      dlMenu.appendChild(b);
+    });
+    document.body.appendChild(dlMenu);
+    var r = e.currentTarget.getBoundingClientRect();
+    dlMenu.style.top = (r.bottom + 8) + 'px';
+    dlMenu.style.left = Math.max(8, Math.min(innerWidth - dlMenu.offsetWidth - 8, r.left + r.width / 2 - dlMenu.offsetWidth / 2)) + 'px';
+    setTimeout(function () { document.addEventListener('click', function off(ev) { if (dlMenu && !dlMenu.contains(ev.target)) { dlMenu.remove(); dlMenu = null; } document.removeEventListener('click', off); }); });
+  }
+  function runDownload(kind) {
+    var D = window.SlidesDownload, site = window.SLIDES_SITE || {};
+    var ov = h('div', { class: 'dl-overlay', dir: I.dir() }, '<div class="dl-box"><h3>' + t('dlWorking') + '</h3><p class="dl-step"></p><div class="dl-bar"><i></i></div><div class="dl-actions"></div></div>');
+    document.body.appendChild(ov);
+    var step = $('.dl-step', ov), bar = $('.dl-bar i', ov), act = $('.dl-actions', ov);
+    function closeBtn() { var c = h('button', { type: 'button', class: 'dl-btn' }, t('close')); c.onclick = function () { ov.remove(); }; act.appendChild(c); }
+    function finish(msg, link) {
+      $('h3', ov).textContent = msg; bar.style.width = '100%';
+      if (link) act.appendChild(h('a', { class: 'dl-btn dl-primary', href: link[0], target: '_blank', rel: 'noopener' }, link[1]));
+      closeBtn();
+    }
+    var token = (kind === 'gslides' && site.googleClientId) ? D.googleToken(site.googleClientId) : Promise.resolve(null);
+    token.then(function (tok) {
+      return D.capture(deck, base, ROOT, function (i, n) { step.textContent = t('dlSlide') + ' ' + (i + 1) + ' / ' + n; bar.style.width = Math.round(i / n * 90) + '%'; })
+        .then(function (shots) {
+          step.textContent = t('dlBuilding');
+          if (kind === 'pdf') { D.save(D.makePdf(deck, shots), D.fileName(deck, 'pdf')); return finish(t('dlDone')); }
+          return D.makePptx(deck, shots, ROOT).then(function (blob) {
+            if (kind === 'pptx') { D.save(blob, D.fileName(deck, 'pptx')); return finish(t('dlDone')); }
+            if (tok) {
+              step.textContent = t('dlUploading');
+              return D.uploadToGoogle(tok, deck, blob).then(function (f) { step.textContent = ''; finish(t('dlGoogleDone'), [f.webViewLink, t('dlOpenGoogle')]); });
+            }
+            D.save(blob, D.fileName(deck, 'pptx'));
+            step.innerHTML = t('dlGoogleSteps');
+            finish(t('dlDone'), ['https://docs.google.com/presentation/', t('dlOpenGoogle')]);
+          });
+        });
+    }).catch(function (err) {
+      $('h3', ov).textContent = t('dlFailed'); step.textContent = String(err && err.message || err); closeBtn();
+    });
   }
   function fullscreen() {
     var el = document.documentElement;

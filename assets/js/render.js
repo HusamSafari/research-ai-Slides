@@ -45,7 +45,14 @@
     // and 'slide:enter' / 'slide:leave' events for slide scripts.
     "addEventListener('message',function(e){var d=e.data;if(!d||!d.slidesState)return;var h=document.documentElement,c=h.classList;" +
     "if(d.slidesState==='enter'){c.remove('is-active');void h.offsetWidth;c.add('is-active');document.dispatchEvent(new Event('slide:enter'))}" +
-    "else{c.remove('is-active');document.dispatchEvent(new Event('slide:leave'))}})})();";
+    "else{c.remove('is-active');document.dispatchEvent(new Event('slide:leave'))}});" +
+    // export: the player asks a hidden copy of the slide to draw itself as an image (PDF / PowerPoint / Google Slides).
+    "addEventListener('message',function(e){var d=e.data&&e.data.slidesCapture;if(!d)return;" +
+    "function done(m){parent.postMessage(Object.assign({slidesShot:d.id},m),'*')}" +
+    "function go(){var fr=document.fonts?document.fonts.ready:Promise.resolve();fr.then(function(){return new Promise(function(r){setTimeout(r,d.wait||700)})})" +
+    ".then(function(){document.documentElement.classList.remove('is-active');return modernScreenshot.domToJpeg(document.documentElement,{width:1280,height:720,scale:d.scale||1.5,quality:d.quality||0.9,backgroundColor:'#ffffff'})})" +
+    ".then(function(u){done({url:u})},function(err){done({error:String(err&&err.message||err)})})}" +
+    "if(window.modernScreenshot)go();else{var sc=document.createElement('script');sc.src=d.lib;sc.onload=go;sc.onerror=function(){done({error:'lib'})};document.head.appendChild(sc)}})})();";
 
   function isFullDoc(h) { return /^\s*(<!doctype|<html[\s>])/i.test(h || ''); }
 

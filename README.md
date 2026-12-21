@@ -91,6 +91,32 @@ Every push to `main` deploys to production; every other branch / pull request ge
 - Built-in CSS variables: `--font --ink --ink-2 --muted --bg --bg-2 --card --line --slate --brass --olive --night --gold --brand`.
 - Keys pressed inside a slide (outside form fields) still drive the presentation.
 
+## Download: PDF, PowerPoint, Google Slides
+
+The player's **Download** button offers:
+
+| Option | What you get |
+|---|---|
+| PDF | A `.pdf` file, one 16:9 page per slide |
+| PowerPoint (.pptx) | A `.pptx` that opens in PowerPoint and Keynote, with the speaker notes |
+| Google Slides | Uploaded to your Google Drive and converted to Google Slides — or, without a Google client ID, a `.pptx` to open in Google Slides (File → Open → Upload) |
+| Print / save PDF | The browser's print dialog, with real selectable text |
+| Offline copy | One HTML file that works without internet |
+
+How it works: every slide is loaded once more in a hidden sandboxed frame, draws itself as an image
+(`assets/vendor/modern-screenshot.js`), and the images become the PDF pages or the slides of the `.pptx`
+(`assets/vendor/pptxgen.bundle.js`). In the PDF, PowerPoint and Google Slides copies each slide is a picture,
+so its text cannot be edited there. Interactive slides are saved as they look when they open. Works best in Chrome or Edge.
+The frames load fonts from the site, so `_headers` allows `Access-Control-Allow-Origin: *` on `/assets/*` and `/decks/*`.
+
+### Google Slides directly in Drive (optional)
+
+1. In Google Cloud Console create a project, enable the **Google Drive API**, and set up the OAuth consent screen.
+2. Create an OAuth client ID of type **Web application**. Under *Authorized JavaScript origins* add your site, e.g. `https://slides.<account>.workers.dev`.
+3. Put the client ID in `assets/js/site.js` → `googleClientId: '…'` (a client ID is public; there is no secret).
+
+The viewer then signs in with Google, the deck is uploaded to their Drive (scope `drive.file`: the app sees only files it creates), and a link to the new Google Slides deck appears.
+
 ## Player shortcuts
 
 `→ ←` navigate (reversed automatically for RTL) · `Esc`/`O` overview · `F` full screen · `S` presenter mode

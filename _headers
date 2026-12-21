@@ -14,3 +14,7 @@
   Cache-Control: no-cache
 /tests/*
   X-Robots-Tag: noindex
+/assets/*
+  Access-Control-Allow-Origin: *
+/decks/*
+  Access-Control-Allow-Origin: *
