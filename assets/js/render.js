@@ -104,7 +104,7 @@
       var cs = getComputedStyle(sel);
       parent.postMessage({ slidesSelect: { i: sel.__ei, tag: sel.tagName, props: {
         fontSize: Math.round(parseFloat(cs.fontSize) * 10) / 10, color: hex(cs.color), bg: cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? '' : hex(cs.backgroundColor),
-        fontFamily: cs.fontFamily, bold: +cs.fontWeight >= 600, italic: cs.fontStyle === 'italic', align: cs.textAlign
+        width: Math.round(sel.getBoundingClientRect().width), fontFamily: cs.fontFamily, bold: +cs.fontWeight >= 600, italic: cs.fontStyle === 'italic', align: cs.textAlign
       } } }, '*');
     }
     function choose(el) {
@@ -113,7 +113,7 @@
     }
     window.__edSelect = choose;
     function emit(prop, value) { parent.postMessage({ slidesStyleEdit: { i: sel.__ei, tag: sel.tagName, prop: prop, value: value } }, '*'); }
-    var PROPS = ['fontSize', 'color', 'fontFamily', 'fontWeight', 'fontStyle', 'textAlign', 'backgroundColor', 'translate'];
+    var PROPS = ['width', 'height', 'fontSize', 'color', 'fontFamily', 'fontWeight', 'fontStyle', 'textAlign', 'backgroundColor', 'translate'];
     addEventListener('message', function (e) {
       var d = e.data; if (!d) return;
       if (d.slidesSelectParent && sel) { var p = sel.parentElement; while (p && p.__ei == null) p = p.parentElement; if (p && p !== document.body) choose(p); return; }
@@ -125,6 +125,35 @@
         place(); info();
       }
     });
+
+    function reindex() {
+      var a = document.getElementById('__edjs'), i = 0, k = 0;
+      Array.prototype.forEach.call(document.body.querySelectorAll('*'), function (x) { if (x.id === '__sel' || x.id === '__mv' || x.id === '__ed') return; if (a && (a.compareDocumentPosition(x) & 4)) return; x.__ei = i++; });
+      if (!window.__ED_NOTAG) {
+        var SK = { SCRIPT: 1, STYLE: 1, TEMPLATE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
+        var w = document.createTreeWalker(document.body, 4, { acceptNode: function (n) { if (!/\S/.test(n.data)) return 2; for (var p = n.parentNode; p && p !== document.body; p = p.parentNode) if (SK[p.nodeName]) return 2; return 1; } }), n;
+        while ((n = w.nextNode())) { if (n.parentNode.id === '__ed' || n.parentNode.id === '__mv') continue; n.__si = k++; }
+      }
+    }
+    addEventListener('message', function (e) {
+      var d = e.data; if (!d) return;
+      if (d.slidesInsert) {
+        var tp = document.createElement('template'); tp.innerHTML = d.slidesInsert; var ne = tp.content.firstElementChild; if (!ne) return;
+        var anchor = document.getElementById('__edjs'); document.body.insertBefore(ne, anchor); reindex(); choose(ne);
+        parent.postMessage({ slidesInserted: { html: ne.outerHTML } }, '*');
+      } else if (d.slidesRemove && sel) {
+        var gone = { i: sel.__ei, tag: sel.tagName }; sel.remove(); choose(null); reindex(); parent.postMessage({ slidesRemoved: gone }, '*');
+      }
+    });
+    addEventListener('click', function (e) {
+      if (!on) return; var t = e.target.closest ? e.target.closest('img,a') : null;
+      if (t && t.__ei != null) { e.preventDefault(); e.stopPropagation(); choose(t); }
+    }, true);
+    addEventListener('keydown', function (e) {
+      if (!sel || e.target.id === '__ed' || e.key !== 'Delete') return;
+      if (/INPUT|TEXTAREA/.test(e.target.tagName || '')) return;
+      e.preventDefault(); e.stopPropagation(); window.postMessage({ slidesRemove: 1 }, '*');
+    }, true);
     var drag = null;
     mv.addEventListener('mousedown', function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -169,7 +198,7 @@
       var d = String(s.html);
       var inject = baseHref + keys;
       if (ctx.editText) {
-        var ed = '<script>window.__ED_NOTAG=1;' + EDIT_JS + '<\/script>';
+        var ed = '<script id="__edjs">window.__ED_NOTAG=1;' + EDIT_JS + '<\/script>';
         d = /<\/body>/i.test(d) ? d.replace(/<\/body>/i, ed + '</body>') : d + ed;
       }
       return /<head[^>]*>/i.test(d) ? d.replace(/<head[^>]*>/i, function (m) { return m + inject; }) : inject + d;
@@ -180,7 +209,7 @@
       (s.css ? '<style>' + s.css + '</style>' : '') +
       keys + '</head><body class="slide-' + esc(s.id || '') + '">' +
       (s.html || '') +
-      (ctx.editText ? '<script>' + EDIT_JS + '<\/script>' : '') +
+      (ctx.editText ? '<script id="__edjs">' + EDIT_JS + '<\/script>' : '') +
       (s.js ? '<script>' + closeScript(s.js) + '<\/script>' : '') +
       '</body></html>';
   }

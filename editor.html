@@ -15,6 +15,7 @@
   <a class="brand" href="./" title="Library"><img src="assets/img/favicon.svg" alt="" width="28" height="28"><span>Slides</span></a>
   <button type="button" class="ed-title" id="deck-title" title="Deck settings"></button>
   <span class="ed-status" id="status" aria-live="polite"></span>
+  <button type="button" class="ib hd" id="savenow" data-tt="saveNow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5zM8 3v5h7M8 21v-7h8v7"/></svg></button>
   <span class="ed-lastsave" id="lastsave"></span>
   <button type="button" class="chip warn" id="unpub" hidden></button>
   <button type="button" class="chip" id="bk" hidden></button>
@@ -45,22 +46,51 @@
     <ol id="slides" class="ed-slides"></ol>
   </aside>
   <main class="ed-stage">
-    <div class="ed-fmt" id="fmt" hidden>
-      <span class="fmt-tag" id="fmt-tag"></span>
-      <span class="fmt-grp"><button type="button" id="fmt-minus" title="A−">A−</button><input id="fmt-size" type="number" min="6" max="400" step="1" aria-label="px"><button type="button" id="fmt-plus" title="A+">A+</button></span>
-      <select id="fmt-font" aria-label="Font">
-        <option value="'NSA',sans-serif">Noto Arabic</option>
-        <option value="'GSF','NSA',sans-serif">Google Sans</option>
-        <option value="Tahoma,sans-serif">Tahoma</option>
-        <option value="Arial,sans-serif">Arial</option>
-        <option value="Georgia,serif">Georgia</option>
-        <option value="'Courier New',monospace">Courier</option>
-      </select>
-      <span class="fmt-grp"><label class="fmt-col" title="Text color">A<input id="fmt-color" type="color"></label><label class="fmt-col bgc" title="Background">▮<input id="fmt-bg" type="color"></label></span>
-      <span class="fmt-grp"><button type="button" id="fmt-bold"><b>B</b></button><button type="button" id="fmt-italic"><i>I</i></button></span>
-      <span class="fmt-grp"><button type="button" data-al="right" title="Right">⇥</button><button type="button" data-al="center" title="Center">↔</button><button type="button" data-al="left" title="Left">⇤</button></span>
-      <span class="fmt-grp"><button type="button" id="fmt-parent" data-t="fmtParent"></button><button type="button" id="fmt-reset" data-t="fmtReset"></button><button type="button" id="fmt-close" title="Esc">✕</button></span>
+    <div class="ed-fmt" id="fmt">
+      <span class="fmt-grp ins">
+        <button type="button" class="ib" id="ins-text" data-tt="insText"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+        <button type="button" class="ib" id="ins-img" data-tt="insImage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>
+        <button type="button" class="ib" id="ins-file" data-tt="insFile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.6 8.6a1.8 1.8 0 01-2.6-2.6l7.9-7.9"/></svg></button>
+        <button type="button" class="ib" id="ins-num" data-tt="insNum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg></button>
+      </span>
+      <span class="fmt-grp sel">
+        <span class="fmt-tag" id="fmt-tag">—</span>
+        <button type="button" class="ib" id="fmt-minus" data-tt="fmtSmaller"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+        <input id="fmt-size" type="number" min="6" max="600" step="1" aria-label="size">
+        <button type="button" class="ib" id="fmt-plus" data-tt="fmtBigger"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </span>
+      <span class="fmt-grp sel">
+        <select id="fmt-font" aria-label="Font">
+          <option value="'NSA',sans-serif">Noto Arabic</option>
+          <option value="'GSF','NSA',sans-serif">Google Sans</option>
+          <option value="Tahoma,sans-serif">Tahoma</option>
+          <option value="Arial,sans-serif">Arial</option>
+          <option value="Georgia,serif">Georgia</option>
+          <option value="'Courier New',monospace">Courier</option>
+        </select>
+      </span>
+      <span class="fmt-grp sel">
+        <label class="ib col" data-tt="fmtColor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19L12 5l6 14M8.5 14h7"/></svg><i id="sw-color"></i><input id="fmt-color" type="color"></label>
+        <label class="ib col" data-tt="fmtBg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 8a7 7 0 11-14 0l7-8z"/></svg><i id="sw-bg"></i><input id="fmt-bg" type="color"></label>
+      </span>
+      <span class="fmt-grp sel">
+        <button type="button" class="ib" id="fmt-bold" data-tt="fmtBold"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/></svg></button>
+        <button type="button" class="ib" id="fmt-italic" data-tt="fmtItalic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h-4M14 19h-4M15 5l-6 14"/></svg></button>
+      </span>
+      <span class="fmt-grp sel">
+        <button type="button" class="ib" data-al="right" data-tt="fmtRight"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H4M20 10h-9M20 14H4M20 18h-9"/></svg></button>
+        <button type="button" class="ib" data-al="center" data-tt="fmtCenter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H4M17 10H7M20 14H4M17 18H7"/></svg></button>
+        <button type="button" class="ib" data-al="left" data-tt="fmtLeft"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h9M4 14h16M4 18h9"/></svg></button>
+      </span>
+      <span class="fmt-grp sel last">
+        <button type="button" class="ib" id="fmt-parent" data-tt="fmtParent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+        <button type="button" class="ib" id="fmt-reset" data-tt="fmtReset"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H7M7 4L4 7l3 3"/></svg></button>
+        <button type="button" class="ib danger" id="fmt-del" data-tt="fmtDelete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        <button type="button" class="ib" id="fmt-close" data-tt="fmtClose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </span>
       <span class="fmt-hint" data-t="fmtMoveHint"></span>
+      <input type="file" id="ins-img-file" accept="image/*" hidden>
+      <input type="file" id="ins-file-file" hidden>
     </div>
     <div class="ed-canvas-wrap" id="canvas-wrap"><div class="ed-canvas sl" id="canvas"></div></div>
     <div class="ed-stage-bar">
