@@ -257,7 +257,7 @@
       return /<head[^>]*>/i.test(d) ? d.replace(/<head[^>]*>/i, function (m) { return m + inject; }) : inject + d;
     }
     var railCss = '', railHtml = '', slideHtml = s.html || '';
-    var rl = railInfo(deck, s);
+    var rl = ctx.editText ? null : railInfo(deck, s); // the rail adds elements that are not in the slide source, so it stays out of the editor (element indices must match)
     if (rl) {
       railCss = RAIL_CSS; railHtml = rl.strip;
       slideHtml = slideHtml.replace(/<span class="dots">[\s\S]*?<\/span>/, rl.chip);
