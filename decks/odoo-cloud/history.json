@@ -1,9 +1,8 @@
 {
   "hashes": {
     "cover": "690bff04f53f",
-    "agenda": "ab28fa0c9107",
-    "nile": "84889b71f431",
-    "owner-wish": "d3d355b17c2b",
+    "agenda": "662a161423c2",
+    "nile": "3b7e61d27e07",
     "before": "df77fd0772f8",
     "need": "acd71f04a799",
     "options": "b0081c202700",
@@ -19,12 +18,12 @@
     "cloud-benefits-1": "f1badf5c0f22",
     "cloud-benefits-2": "f2a8da389f79",
     "cloud-benefits-3": "dd99589e3571",
-    "cloud-cons": "918e26d5e922",
+    "cloud-cons": "bc03830c13a5",
     "cloud-cons-2": "9e5dda54b5bd",
     "erp": "fef3869cfc1a",
     "compare": "7596edbbc0a6",
     "odoo-who": "9d6b5617fe1e",
-    "odoo-numbers": "4522c527b71a",
+    "odoo-numbers": "3b1867533fd4",
     "odoo-glossary": "6b151c56319f",
     "community": "0a697129c87c",
     "pricing": "40f6d96d1b91",
@@ -39,7 +38,7 @@
     "odoo-cons-2": "64c58bf9fbe4",
     "global": "bb346df6c133",
     "multi-cloud": "736ee32eb083",
-    "functions": "c89bb97fdfed",
+    "functions": "1768842343da",
     "compare-global": "525e42fcf197",
     "map": "ca54ce6f1643",
     "decide": "5c359654ac2d",
@@ -53,7 +52,6 @@
     "cover": "Odoo والمنصات السحابية",
     "agenda": "خريطة العرض: الرحلة في 6 محطات",
     "nile": "شركة النيل",
-    "owner-wish": "حلم المدير",
     "before": "قبل السحابة — داشبورد",
     "need": "لماذا بحثت النيل عن حل؟",
     "options": "الحلول المتاحة",
@@ -100,6 +98,84 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T16:13Z",
+      "note": "agenda total 47",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T16:13Z",
+      "note": "nile title",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T16:12Z",
+      "note": "nile merged layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T16:12Z",
+      "note": "merge nile + owner-wish; renumber refs",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 19,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 24,
+          "title": "Odoo بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 39,
+          "title": "خريطة الاستيراد العالمي"
+        },
+        {
+          "action": "removed",
+          "slide": "owner-wish",
+          "n": null,
+          "title": "حلم المدير"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T16:00Z",
       "note": "options aside wording",
