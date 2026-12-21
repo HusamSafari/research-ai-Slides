@@ -32,7 +32,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       deck.updated = new Date().toISOString().slice(0, 10);
-      I.store(key(), JSON.stringify(deck)); status(t('saved'));
+      I.store(key(), JSON.stringify(deck)); if (published) I.store('slides.base.' + deck.slug, sig(published)); status(t('saved'));
     }, 400);
   }
   function changed(full) { save(); if (full) renderAll(); else { schedulePreview(); renderListItem(cur); } }
@@ -47,6 +47,7 @@
     deck.slides.push(blankSlide('slide-1'));
     return deck;
   }
+  function sig(d) { var x = JSON.stringify(d), h = 5381; for (var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return String(h); }
   function load() {
     var slug = params.get('deck');
     if (params.get('new') || !slug) { newDeck(); save(); renderAll(); return Promise.resolve(); }
@@ -56,6 +57,11 @@
       .then(function () { return fetch('decks/' + encodeURIComponent(slug) + '/history.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) { history = h; }, function () {}); })
       .then(function () {
         var draft = I.store('slides.draft.' + slug);
+        // The published deck changed since this draft was started: the draft would hide the new version.
+        if (draft && published && I.store('slides.base.' + slug) !== sig(published)) {
+          if (confirm(t('draftStale'))) { I.store('slides.draft.bak.' + slug, draft); I.store('slides.draft.' + slug, ''); draft = ''; }
+          else I.store('slides.base.' + slug, sig(published));
+        }
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
         deck.slides = deck.slides && deck.slides.length ? deck.slides : [blankSlide('slide-1')];
         renderAll(); status(draft ? t('draft') : t('published'));
