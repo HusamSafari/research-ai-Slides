@@ -11,7 +11,7 @@
     "cloud-glossary": "ecc89c6436cc",
     "cloud-terms": "1bb2a4a3c30a",
     "cloud-types": "c00efbdc10a3",
-    "cloud-where": "a13af4a6910a",
+    "cloud-where": "47317f632b0e",
     "cloud-cost": "5212139e6e5c",
     "cloud-stats": "1dc833857e62",
     "cloud-cases": "b0d4322c1d9e",
@@ -100,6 +100,30 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:33Z",
+      "note": "cloud-where images larger",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T15:33Z",
+      "note": "cloud-where: Huawei Cairo + Microsoft Natick images",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:08Z",
       "note": "Gloss acronyms at first use",
