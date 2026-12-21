@@ -2,10 +2,10 @@
   "hashes": {
     "cover": "690bff04f53f",
     "agenda": "37bb15317684",
-    "nile": "61bacd43d650",
-    "owner-wish": "d30b7fd47913",
-    "before": "034b36543bb8",
-    "need": "62bdd46e8eff",
+    "nile": "0142079b0ccf",
+    "owner-wish": "b81a5c9c4041",
+    "before": "7b8e09615181",
+    "need": "76ccd9a003ac",
     "options": "aba69e658366",
     "cloud-what": "0658a23a2cbe",
     "cloud-glossary": "604602e2d3d5",
@@ -14,11 +14,11 @@
     "cloud-where": "a2e2243e0fe1",
     "cloud-cost": "d656ecf2ebc9",
     "cloud-stats": "1a1663f4f782",
-    "cloud-cases": "052e7e6eca93",
+    "cloud-cases": "ce1ab23d6ab8",
     "cloud-backup": "584a19874584",
-    "cloud-benefits-1": "528fd320ce75",
-    "cloud-benefits-2": "6d351782cb15",
-    "cloud-benefits-3": "10800e255be7",
+    "cloud-benefits-1": "1e0bef0f9b9d",
+    "cloud-benefits-2": "b1006a43ea47",
+    "cloud-benefits-3": "83c7d8d398a6",
     "cloud-cons": "d5fa24496044",
     "cloud-cons-2": "92ce30faafe8",
     "erp": "1024ab6be28c",
@@ -29,7 +29,7 @@
     "pricing": "e90442cd90ff",
     "local-scm": "27e38b1ca952",
     "code": "4a465515c826",
-    "after": "6122192da375",
+    "after": "5d5f969a1e16",
     "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
     "odoo-cons-2": "d5e815adb747",
@@ -40,14 +40,14 @@
     "compare-global": "525e42fcf197",
     "map": "64be5d0ec593",
     "decide": "5c359654ac2d",
-    "ai-supply": "3af8ebcf227f",
-    "ai-forecast": "0b514158086e",
+    "ai-supply": "57dc57f810f0",
+    "ai-forecast": "2db7bb6db021",
     "conclusion": "4186953e786d",
-    "shots-po": "c73f77920949",
-    "shots-transfer": "2ffe26c80798",
-    "shots-pos": "318f9db37c9e",
-    "refs": "ea574aaa8411",
-    "thanks": "8ea3f02b90e1"
+    "shots-po": "2a3c99d7da28",
+    "shots-transfer": "9132ddfe736b",
+    "shots-pos": "9325cf54837a",
+    "refs": "5fe235a63360",
+    "thanks": "5a5b2cc6a392"
   },
   "titles": {
     "cover": "Odoo والمنصات السحابية",
@@ -100,6 +100,108 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:41Z",
+      "note": "Remove fictional-data disclaimers",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "owner-wish",
+          "n": 4,
+          "title": "حلم المدير"
+        },
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 5,
+          "title": "قبل السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 30,
+          "title": "بعد السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "ai-supply",
+          "n": 41,
+          "title": "الذكاء الاصطناعي وسلسلة الإمداد"
+        },
+        {
+          "action": "edited",
+          "slide": "ai-forecast",
+          "n": 42,
+          "title": "تنبيهات وتوقعات الذكاء الاصطناعي"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-po",
+          "n": 44,
+          "title": "لقطات Odoo: الشراء والاستلام"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-transfer",
+          "n": 45,
+          "title": "لقطات Odoo: التحويل وإعادة الطلب"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-pos",
+          "n": 46,
+          "title": "لقطة الكاشير"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 47,
+          "title": "المراجع"
+        },
+        {
+          "action": "edited",
+          "slide": "thanks",
+          "n": 48,
+          "title": "شكرًا"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:40Z",
       "note": "Cover: supervisor title أ.د.",
