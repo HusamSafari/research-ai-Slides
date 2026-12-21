@@ -154,7 +154,9 @@
     if (dlMenu) { dlMenu.remove(); dlMenu = null; return; }
     var items = [
       ['docx', t('scriptDocx'), t('scriptDocxHint'), function () { runScript('docx'); }],
-      ['print', t('scriptPrint'), t('scriptPrintHint'), function () { runScript('print'); }]
+      ['print', t('scriptPrint'), t('scriptPrintHint'), function () { runScript('print'); }],
+      ['docx-blank', t('scriptBlankDocx'), t('scriptBlankHint'), function () { runScript('docx-blank'); }],
+      ['print-blank', t('scriptBlankPrint'), t('scriptBlankHint'), function () { runScript('print-blank'); }]
     ];
     dlMenu = h('div', { class: 'dl-menu', dir: I.dir(), role: 'menu' });
     items.forEach(function (it) {
@@ -178,7 +180,7 @@
     }
     window.SlidesScript.build(kind, deck, base, ROOT, function (i, n) { step.textContent = t('dlSlide') + ' ' + (i + 1) + ' / ' + n; bar.style.width = Math.round(i / n * 90) + '%'; })
       .then(function (r) {
-        if (kind === 'print') { if (r.printed) ov.remove(); else done(t('dlFailed'), t('popupBlocked')); }
+        if (/^print/.test(kind)) { if (r.printed) ov.remove(); else done(t('dlFailed'), t('popupBlocked')); }
         else done(t('dlDone'));
       }).catch(function (err) { done(t('dlFailed'), String(err && err.message || err)); });
   }

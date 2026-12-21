@@ -10,10 +10,10 @@
     return String(notes || '').replace(/[*_`#>]+/g, '')
       .split(/\n+|(?<=[.!؟?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
   }
-  function rows(deck, shots) {
+  function rows(deck, shots, blank) {
     var slides = (deck.slides || []).filter(function (s) { return !(s.flags && s.flags.hidden); });
     return slides.map(function (s, i) {
-      return { n: i + 1, title: R.plainTitle ? R.plainTitle(s) : (s.title || s.id), points: points(s.notes), img: shots && shots[i] ? shots[i].url : null };
+      return { n: i + 1, title: R.plainTitle ? R.plainTitle(s) : (s.title || s.id), points: blank ? [] : points(s.notes), img: shots && shots[i] ? shots[i].url : null };
     });
   }
   function today() {
@@ -45,7 +45,7 @@
       '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
       '</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
   }
-  function makeDocx(deck, list, root) {
+  function makeDocx(deck, list, root, blank) {
     var load = g.JSZip ? Promise.resolve() : new Promise(function (ok, no) {
       var s = document.createElement('script'); s.src = root + 'assets/vendor/jszip.min.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
     });
@@ -59,7 +59,7 @@
         '<w:tr><w:trPr><w:tblHeader/></w:trPr>' +
         cell(W[0], para(run('#', { b: true, sz: 20 }), { jc: 'center', after: 0 }), 'F1F3F4') +
         cell(W[1], para(run(T('scriptSlide'), { b: true, sz: 20 }), { after: 0 }), 'F1F3F4') +
-        cell(W[2], para(run(T('scriptSay'), { b: true, sz: 20 }), { after: 0 }), 'F1F3F4') + '</w:tr>';
+        cell(W[2], para(run(blank ? T('scriptMine') : T('scriptSay'), { b: true, sz: 20 }), { after: 0 }), 'F1F3F4') + '</w:tr>';
       list.forEach(function (r, i) {
         var pic = '';
         if (r.img) {
@@ -68,8 +68,8 @@
           rels.push('<Relationship Id="' + rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/slide' + (i + 1) + '.jpeg"/>');
           pic = para(picture(rid, i + 1, cx, cy), { after: 60 });
         }
-        var pts = (r.points.length ? r.points : ['—']).map(function (p) { return para(run('• ', { b: true, color: '1A73E8' }) + run(p), { after: 100 }); }).join('');
-        tbl += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+        var pts = blank ? para('', { after: 0 }) : (r.points.length ? r.points : ['—']).map(function (p) { return para(run('• ', { b: true, color: '1A73E8' }) + run(p), { after: 100 }); }).join('');
+        tbl += '<w:tr><w:trPr><w:cantSplit/>' + (blank ? '<w:trHeight w:val="3000" w:hRule="atLeast"/>' : '') + '</w:trPr>' +
           cell(W[0], para(run(String(r.n), { b: true, sz: 32, color: '1A73E8' }), { jc: 'center', after: 0 })) +
           cell(W[1], pic + para(run(r.title, { b: true, sz: 20 }), { after: 0 })) +
           cell(W[2], pts) + '</w:tr>';
@@ -96,7 +96,7 @@
   }
 
   // ---------- page to print / save as PDF ----------
-  function printPage(deck, list, w) {
+  function printPage(deck, list, w, blank) {
     var e = R.esc;
     w = w || window.open('', '_blank');
     if (!w) return false;
@@ -106,12 +106,12 @@
       'table{width:100%;border-collapse:collapse}th{background:#F1F3F4;text-align:start;font-size:12px;padding:6px 8px;border:1px solid #DADCE0}' +
       'td{border:1px solid #DADCE0;padding:8px;vertical-align:top}tr{break-inside:avoid}thead{display:table-header-group}' +
       '.n{width:34px;text-align:center;font-size:20px;font-weight:600;color:#1A73E8}.s{width:200px}.s img{width:200px;border:1px solid #DADCE0;border-radius:4px;display:block;margin-bottom:4px}.s b{font-size:12px}' +
-      'ul{margin:0;padding-inline-start:16px}li{margin:0 0 4px}li::marker{color:#1A73E8}</style></head><body>' +
+      '.bl{height:34mm;background-image:repeating-linear-gradient(transparent,transparent 8.5mm,#E3E5E8 8.5mm,#E3E5E8 8.9mm)}ul{margin:0;padding-inline-start:16px}li{margin:0 0 4px}li::marker{color:#1A73E8}</style></head><body>' +
       '<h1>' + e(deck.title || '') + '</h1><p class="sub">' + e(T('scriptTitle')) + ' • ' + e(today()) + ' • ' + list.length + ' ' + e(T('slides')) + '</p>' +
-      '<table><thead><tr><th>#</th><th>' + e(T('scriptSlide')) + '</th><th>' + e(T('scriptSay')) + '</th></tr></thead><tbody>' +
+      '<table><thead><tr><th>#</th><th>' + e(T('scriptSlide')) + '</th><th>' + e(blank ? T('scriptMine') : T('scriptSay')) + '</th></tr></thead><tbody>' +
       list.map(function (r) {
-        return '<tr><td class="n">' + r.n + '</td><td class="s">' + (r.img ? '<img src="' + r.img + '" alt="">' : '') + '<b>' + e(r.title) + '</b></td><td><ul>' +
-          (r.points.length ? r.points : ['—']).map(function (p) { return '<li>' + e(p) + '</li>'; }).join('') + '</ul></td></tr>';
+        return '<tr><td class="n">' + r.n + '</td><td class="s">' + (r.img ? '<img src="' + r.img + '" alt="">' : '') + '<b>' + e(r.title) + '</b></td>' + (blank ? '<td class="bl"></td></tr>' : '<td><ul>' +
+          (r.points.length ? r.points : ['—']).map(function (p) { return '<li>' + e(p) + '</li>'; }).join('') + '</ul></td></tr>');
       }).join('') + '</tbody></table><script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>';
     w.document.open(); w.document.write(html); w.document.close();
     return true;
@@ -119,14 +119,15 @@
 
   // kind: 'docx' | 'print'. Calls back with progress like SlidesDownload.capture.
   function build(kind, deck, base, root, onProgress) {
+    var blank = /-blank$/.test(kind); kind = kind.replace(/-blank$/, '');
     var D = g.SlidesDownload, win = null;
     if (kind === 'print') { win = window.open('', '_blank'); if (win) win.document.write('<p dir="rtl" style="font-family:sans-serif;padding:24px">' + T('dlWorking') + '</p>'); }
     var shots = D ? D.capture(deck, base, root, onProgress, { scale: 0.6 }).catch(function () { return null; }) : Promise.resolve(null);
     return shots.then(function (s) {
-      var list = rows(deck, s);
-      if (kind === 'print') return { printed: printPage(deck, list, win) };
-      return makeDocx(deck, list, root).then(function (blob) {
-        D.save(blob, D.fileName(deck, 'docx').replace(/\.docx$/, '-script.docx'));
+      var list = rows(deck, s, blank);
+      if (kind === 'print') return { printed: printPage(deck, list, win, blank) };
+      return makeDocx(deck, list, root, blank).then(function (blob) {
+        D.save(blob, D.fileName(deck, 'docx').replace(/\.docx$/, blank ? '-notes-blank.docx' : '-script.docx'));
         return { saved: true };
       });
     });
