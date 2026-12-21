@@ -1,21 +1,24 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "551c943a32a1",
+    "agenda": "1b8b7962eac9",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
     "options": "aba69e658366",
-    "cloud-what": "e9f0883f4e68",
-    "cloud-glossary": "e30ceec461a2",
-    "cloud-backup": "fb9c4c710957",
-    "cloud-terms": "cb67badac2cf",
-    "cloud-types": "91c8435a4b08",
-    "cloud-where": "14f85111278c",
-    "cloud-cost": "7381fbebdb24",
-    "cloud-stats": "311850ca6121",
-    "cloud-cases": "8cd0910524ca",
+    "cloud-what": "cb43de51cde6",
+    "cloud-glossary": "6b440f4fcbcf",
+    "cloud-backup": "27e7bfcc7dce",
+    "cloud-terms": "dfdc538889c3",
+    "cloud-types": "ad5c5cd99237",
+    "cloud-where": "e665f9f37e54",
+    "cloud-cost": "1ce7b38125c4",
+    "cloud-stats": "fbad8186d0fe",
+    "cloud-cases": "5ea9cc02882b",
+    "cloud-benefits-1": "6bae50885c70",
+    "cloud-benefits-2": "1be610d868f4",
+    "cloud-benefits-3": "e5f697ac7fb8",
     "cloud-cons": "a7ae6329a4fd",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
@@ -59,6 +62,9 @@
     "cloud-cost": "السحابة بالأرقام",
     "cloud-stats": "السحابة عالميًا بالأرقام",
     "cloud-cases": "هل وفّرت السحابة؟",
+    "cloud-benefits-1": "مزايا السحابة 1",
+    "cloud-benefits-2": "مزايا السحابة 2",
+    "cloud-benefits-3": "مزايا السحابة 3",
     "cloud-cons": "عيوب السحابة",
     "erp": "ما نظام ERP؟",
     "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
@@ -86,6 +92,180 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:16Z",
+      "note": "benefits-3 layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:16Z",
+      "note": "Add cloud-benefits-3",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 8,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 10,
+          "title": "النسخ الاحتياطي"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 11,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 12,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 13,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 14,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 15,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 16,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:15Z",
+      "note": "Add two cloud-benefits slides",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 8,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 10,
+          "title": "النسخ الاحتياطي"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 11,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 12,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 13,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 14,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 15,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 16,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:13Z",
       "note": "Add cloud backup slide",

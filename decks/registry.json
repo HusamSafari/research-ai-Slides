@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 41,
+      "slides": 44,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 224,
+      "changes": 250,
       "lastChange": {
-        "date": "2026-12-21T14:13Z",
-        "count": 10,
-        "slide": "agenda",
-        "n": 2,
-        "title": "خريطة العرض: الرحلة في 6 محطات",
+        "date": "2026-12-21T14:16Z",
+        "count": 1,
+        "slide": "cloud-benefits-3",
+        "n": 19,
+        "title": "مزايا السحابة 3",
         "action": "edited"
       }
     }
