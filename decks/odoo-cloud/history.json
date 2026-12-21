@@ -1,6 +1,6 @@
 {
   "hashes": {
-    "cover": "c7fb09bb27b9",
+    "cover": "690bff04f53f",
     "agenda": "37bb15317684",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
@@ -100,6 +100,18 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:40Z",
+      "note": "Cover: supervisor title أ.د.",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:31Z",
       "note": "cases AWS redesign; cons slides: white Nile card + red circle",
