@@ -92,9 +92,19 @@
     mv.style.cssText = 'position:fixed;z-index:2147483647;width:28px;height:28px;border-radius:50%;background:#1a73e8;color:#fff;font:17px/28px sans-serif;text-align:center;cursor:move;display:none;box-shadow:0 2px 8px rgba(0,0,0,.3);user-select:none';
     document.body.appendChild(box); document.body.appendChild(mv);
     function hex(c) { var m = String(c).match(/[\d.]+/g); if (!m || m.length < 3) return '#000000'; return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(+m[i]).toString(16)).slice(-2); }).join(''); }
+    function fitRect(el) {
+      var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none' || parseFloat(cs.borderTopWidth) > 0) return r;
+      var simple = !!el.textContent.trim() && !el.querySelector('img,svg,canvas,video,iframe,table,ul,ol,div,p,section,h1,h2,h3,h4,button,input');
+      if (!simple) return r;
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var t = rg.getBoundingClientRect();
+      if (!t.width || !t.height) return r;
+      return { left: Math.max(r.left, t.left), top: Math.max(r.top, t.top), width: Math.min(r.width, t.width), height: Math.min(r.height, t.height) };
+    }
     function place() {
       if (!sel || !sel.isConnected) { box.style.display = mv.style.display = 'none'; return; }
-      var r = sel.getBoundingClientRect();
+      var r = fitRect(sel);
       box.style.display = mv.style.display = 'block';
       box.style.left = r.left - 2 + 'px'; box.style.top = r.top - 2 + 'px'; box.style.width = r.width + 4 + 'px'; box.style.height = r.height + 4 + 'px';
       mv.style.left = Math.min(innerWidth - 30, Math.max(2, r.left - 14)) + 'px'; mv.style.top = Math.max(2, r.top - 32) + 'px';
