@@ -1,8 +1,8 @@
 {
   "hashes": {
     "cover": "690bff04f53f",
-    "agenda": "0cea21242edb",
-    "nile": "b285e2cee234",
+    "agenda": "ab28fa0c9107",
+    "nile": "84889b71f431",
     "owner-wish": "d3d355b17c2b",
     "before": "df77fd0772f8",
     "need": "4ba3408a3577",
@@ -14,39 +14,39 @@
     "cloud-where": "a13af4a6910a",
     "cloud-cost": "26ccbefef964",
     "cloud-stats": "1dc833857e62",
-    "cloud-cases": "1b5055cf02f7",
-    "cloud-backup": "5af4ab5d486d",
-    "cloud-benefits-1": "4b114d26e3d1",
-    "cloud-benefits-2": "02f8daacafc9",
-    "cloud-benefits-3": "2a8f3f38ea28",
-    "cloud-cons": "781b1567cdb7",
-    "cloud-cons-2": "e818b3608c5c",
-    "erp": "1024ab6be28c",
-    "compare": "db6109064c2c",
-    "odoo-who": "25e1127649c0",
-    "odoo-numbers": "c32260eadf46",
-    "odoo-glossary": "3aa9a1895176",
-    "pricing": "e90442cd90ff",
-    "local-scm": "27e38b1ca952",
-    "code": "4a465515c826",
-    "after": "5d5f969a1e16",
-    "dashboard": "eebca5aa98ea",
-    "odoo-cons": "772546d6af2f",
-    "odoo-cons-2": "d5e815adb747",
-    "community": "fde1e2174196",
+    "cloud-cases": "c3c3851d994f",
+    "cloud-backup": "90286f389a54",
+    "cloud-benefits-1": "a16e91304310",
+    "cloud-benefits-2": "f2a8da389f79",
+    "cloud-benefits-3": "dd99589e3571",
+    "cloud-cons": "918e26d5e922",
+    "cloud-cons-2": "9e5dda54b5bd",
+    "erp": "fef3869cfc1a",
+    "compare": "b9e7685eaeca",
+    "odoo-who": "8f1b84362265",
+    "odoo-numbers": "4522c527b71a",
+    "odoo-glossary": "6b151c56319f",
+    "community": "b38324196336",
+    "pricing": "df7d80d4ea97",
+    "local-scm": "5ba9628ed97a",
+    "code": "d5b510c19ca0",
+    "after": "77795d31ffd7",
+    "dashboard": "a7375086b389",
+    "shots-po": "0463b1d23245",
+    "shots-transfer": "47f9ce0f73a1",
+    "shots-pos": "82f74f23bc10",
+    "odoo-cons": "3d8c01d0caa2",
+    "odoo-cons-2": "64c58bf9fbe4",
     "global": "05af25f25e24",
     "multi-cloud": "736ee32eb083",
-    "functions": "ed3f6b243ec9",
+    "functions": "c89bb97fdfed",
     "compare-global": "525e42fcf197",
-    "map": "64be5d0ec593",
+    "map": "ca54ce6f1643",
     "decide": "5c359654ac2d",
     "ai-supply": "57dc57f810f0",
     "ai-forecast": "2db7bb6db021",
-    "conclusion": "4186953e786d",
-    "shots-po": "2a3c99d7da28",
-    "shots-transfer": "9132ddfe736b",
-    "shots-pos": "9325cf54837a",
-    "refs": "5fe235a63360",
+    "conclusion": "92da53e29a80",
+    "refs": "a8bc3a791db5",
     "thanks": "5a5b2cc6a392"
   },
   "titles": {
@@ -76,14 +76,17 @@
     "odoo-who": "من هي Odoo؟",
     "odoo-numbers": "Odoo بالأرقام",
     "odoo-glossary": "مصطلحات Odoo",
+    "community": "المجتمع",
     "pricing": "لماذا Odoo؟",
     "local-scm": "Odoo في سلسلة الإمداد المحلية",
     "code": "الحركة داخل النظام",
     "after": "بعد السحابة — داشبورد",
     "dashboard": "داشبورد صاحب الشركة",
+    "shots-po": "لقطات Odoo: الشراء والاستلام",
+    "shots-transfer": "لقطات Odoo: التحويل وإعادة الطلب",
+    "shots-pos": "لقطة الكاشير",
     "odoo-cons": "عيوب Odoo على النيل",
     "odoo-cons-2": "مخاطر إضافية في Odoo",
-    "community": "المجتمع",
     "global": "إذا قررت النيل الاستيراد",
     "multi-cloud": "أكثر من سحابة",
     "functions": "خريطة الاستيراد العالمي",
@@ -93,13 +96,334 @@
     "ai-supply": "الذكاء الاصطناعي وسلسلة الإمداد",
     "ai-forecast": "تنبيهات وتوقعات الذكاء الاصطناعي",
     "conclusion": "الخلاصة",
-    "shots-po": "لقطات Odoo: الشراء والاستلام",
-    "shots-transfer": "لقطات Odoo: التحويل وإعادة الطلب",
-    "shots-pos": "لقطة الكاشير",
     "refs": "المراجع",
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:53Z",
+      "note": "Reorder: sections, rail, agenda; AWS before/after; units; compare; community AR; gov wording; small Nile notes",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 20,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:53Z",
+      "note": "numbers css",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:52Z",
+      "note": "compare rebuilt, community AR, gov wording",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 23,
+          "title": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP"
+        },
+        {
+          "action": "edited",
+          "slide": "community",
+          "n": 27,
+          "title": "المجتمع"
+        },
+        {
+          "action": "edited",
+          "slide": "local-scm",
+          "n": 29,
+          "title": "Odoo في سلسلة الإمداد المحلية"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:51Z",
+      "note": "agenda trim",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:51Z",
+      "note": "fix ref",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 40,
+          "title": "خريطة الاستيراد العالمي"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:51Z",
+      "note": "rail, reorder, agenda",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "erp",
+          "n": 22,
+          "title": "ما نظام ERP؟"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 23,
+          "title": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-who",
+          "n": 24,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-glossary",
+          "n": 26,
+          "title": "مصطلحات Odoo"
+        },
+        {
+          "action": "edited",
+          "slide": "community",
+          "n": 27,
+          "title": "المجتمع"
+        },
+        {
+          "action": "edited",
+          "slide": "pricing",
+          "n": 28,
+          "title": "لماذا Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "local-scm",
+          "n": 29,
+          "title": "Odoo في سلسلة الإمداد المحلية"
+        },
+        {
+          "action": "edited",
+          "slide": "code",
+          "n": 30,
+          "title": "الحركة داخل النظام"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 31,
+          "title": "بعد السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "dashboard",
+          "n": 32,
+          "title": "داشبورد صاحب الشركة"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-po",
+          "n": 33,
+          "title": "لقطات Odoo: الشراء والاستلام"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-transfer",
+          "n": 34,
+          "title": "لقطات Odoo: التحويل وإعادة الطلب"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-pos",
+          "n": 35,
+          "title": "لقطة الكاشير"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-cons",
+          "n": 36,
+          "title": "عيوب Odoo على النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-cons-2",
+          "n": 37,
+          "title": "مخاطر إضافية في Odoo"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 46,
+          "title": "الخلاصة"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 47,
+          "title": "المراجع"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:49Z",
+      "note": "units fix",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:48Z",
+      "note": "units next to numbers",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-who",
+          "n": 24,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "dashboard",
+          "n": 31,
+          "title": "داشبورد صاحب الشركة"
+        },
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 39,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-pos",
+          "n": 46,
+          "title": "لقطة الكاشير"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:47Z",
+      "note": "small Nile notes on benefits/cons",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 20,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons-2",
+          "n": 21,
+          "title": "مصطلحات عيوب السحابة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:47Z",
+      "note": "cloud-cases before/after",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:46Z",
       "note": "terms layout",

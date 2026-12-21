@@ -188,6 +188,32 @@
 
   function isFullDoc(h) { return /^\s*(<!doctype|<html[\s>])/i.test(h || ''); }
 
+
+  // ---- "where am I" rail: deck.rail = [{id,name,color,ids:[slide ids]}] ----
+  var RAIL_CSS =
+    ".rail{position:fixed;left:0;right:0;bottom:0;height:9px;display:flex;gap:3px;padding:0 6px 3px;direction:rtl;z-index:50;pointer-events:none}" +
+    ".rail i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--rc) 22%,#fff);position:relative;overflow:hidden}" +
+    ".rail i.done{background:var(--rc)}.rail i.cur b{position:absolute;inset:0 auto 0 0;right:0;width:var(--w);background:var(--rc);border-radius:3px;margin-inline-start:auto}" +
+    ".rail i.cur{box-shadow:0 0 0 1.5px var(--rc);height:6px}" +
+    ".whr{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#3c4043;direction:rtl;white-space:nowrap}" +
+    ".whr u{width:10px;height:10px;border-radius:50%;background:var(--rc);display:inline-block}.whr b{font-weight:700;color:var(--rc)}.whr s{text-decoration:none;color:#5f6368}";
+  function railInfo(deck, s) {
+    var rail = deck && deck.rail, slides = deck && deck.slides;
+    if (!rail || !slides || !s || !s.id || s.id === 'cover') return null;
+    var si = -1, k = 0, total = slides.length, gi = 0;
+    slides.forEach(function (x, n) { if (x.id === s.id) gi = n + 1; });
+    rail.forEach(function (r, n) { var p = r.ids.indexOf(s.id); if (p >= 0) { si = n; k = p + 1; } });
+    if (si < 0) return null;
+    var cur = rail[si];
+    var strip = '<div class="rail" aria-hidden="true">' + rail.map(function (r, n) {
+      var cls = n < si ? 'done' : n === si ? 'cur' : '';
+      var w = n === si ? Math.round(100 * k / r.ids.length) + '%' : '100%';
+      return '<i class="' + cls + '" style="--rc:' + r.color + ';flex:' + r.ids.length + '" title="' + esc(r.name) + '">' + (n === si ? '<b style="--w:' + w + '"></b>' : '') + '</i>';
+    }).join('') + '</div>';
+    var chip = '<span class="whr" style="--rc:' + cur.color + '"><u></u><span>' + esc(cur.name) + ' <b>' + k + ' من ' + cur.ids.length + '</b></span><s>• الشريحة ' + gi + ' من ' + total + '</s></span>';
+    return { strip: strip, chip: chip };
+  }
+
   // Build the iframe document for one slide.
   function slideDoc(s, ctx) {
     ctx = ctx || {};
@@ -213,12 +239,18 @@
       }
       return /<head[^>]*>/i.test(d) ? d.replace(/<head[^>]*>/i, function (m) { return m + inject; }) : inject + d;
     }
+    var railCss = '', railHtml = '', slideHtml = s.html || '';
+    var rl = railInfo(deck, s);
+    if (rl) {
+      railCss = RAIL_CSS; railHtml = rl.strip;
+      slideHtml = slideHtml.replace(/<span class="dots">[\s\S]*?<\/span>/, rl.chip);
+    }
     return '<!DOCTYPE html><html lang="' + esc(lang) + '" dir="' + esc(dir) + '"><head><meta charset="utf-8">' + baseHref +
       '<style>' + base + '</style>' +
       (deck.head || '') +
-      (s.css ? '<style>' + s.css + '</style>' : '') +
+      (s.css ? '<style>' + s.css + '</style>' : '') + (railCss ? '<style>' + railCss + '</style>' : '') +
       keys + '</head><body class="slide-' + esc(s.id || '') + '">' +
-      (s.html || '') +
+      slideHtml + railHtml +
       (ctx.editText ? '<script id="__edjs">' + EDIT_JS + '<\/script>' : '') +
       (s.js ? '<script>' + closeScript(s.js) + '<\/script>' : '') +
       '</body></html>';

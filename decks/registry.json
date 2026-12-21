@@ -14,13 +14,13 @@
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 336,
+      "changes": 380,
       "lastChange": {
-        "date": "2026-12-21T14:46Z",
-        "count": 1,
-        "slide": "cloud-terms",
-        "n": 10,
-        "title": "IaaS وPaaS وSaaS",
+        "date": "2026-12-21T14:53Z",
+        "count": 2,
+        "slide": "cloud-cons",
+        "n": 20,
+        "title": "عيوب السحابة",
         "action": "edited"
       }
     }
