@@ -1,7 +1,7 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "1b8b7962eac9",
+    "agenda": "1c4e2a8c0385",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
@@ -38,6 +38,8 @@
     "compare-global": "525e42fcf197",
     "map": "64be5d0ec593",
     "decide": "5c359654ac2d",
+    "ai-supply": "3af8ebcf227f",
+    "ai-forecast": "0b514158086e",
     "conclusion": "4186953e786d",
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
@@ -84,6 +86,8 @@
     "compare-global": "Odoo أمام الأنظمة العالمية",
     "map": "خريطة 50 منصة",
     "decide": "متى أغيّر النظام؟",
+    "ai-supply": "الذكاء الاصطناعي وسلسلة الإمداد",
+    "ai-forecast": "تنبيهات وتوقعات الذكاء الاصطناعي",
     "conclusion": "الخلاصة",
     "shots-po": "لقطات Odoo: الشراء والاستلام",
     "shots-transfer": "لقطات Odoo: التحويل وإعادة الطلب",
@@ -92,6 +96,42 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:18Z",
+      "note": "AI chart fix",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "ai-forecast",
+          "n": 40,
+          "title": "تنبيهات وتوقعات الذكاء الاصطناعي"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:18Z",
+      "note": "Add AI slides",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "ai-supply",
+          "n": 39,
+          "title": "الذكاء الاصطناعي وسلسلة الإمداد"
+        },
+        {
+          "action": "added",
+          "slide": "ai-forecast",
+          "n": 40,
+          "title": "تنبيهات وتوقعات الذكاء الاصطناعي"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:16Z",
       "note": "benefits-3 layout",

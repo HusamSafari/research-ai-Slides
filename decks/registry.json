@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 44,
+      "slides": 46,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 250,
+      "changes": 254,
       "lastChange": {
-        "date": "2026-12-21T14:16Z",
+        "date": "2026-12-21T14:18Z",
         "count": 1,
-        "slide": "cloud-benefits-3",
-        "n": 19,
-        "title": "مزايا السحابة 3",
+        "slide": "ai-forecast",
+        "n": 40,
+        "title": "تنبيهات وتوقعات الذكاء الاصطناعي",
         "action": "edited"
       }
     }
