@@ -146,8 +146,9 @@
   var lastSavedAt = null;
   var lastVerTime = null;
   function updLast(n) {
-    var e = $('#lastsave'); if (!e) return; if (n != null) updLast.n = n; n = updLast.n;
-    e.innerHTML = lastSavedAt ? t('savedAt') + ': <b>' + fmtTime(lastSavedAt) + '</b><span class="lv"> · ' + t('lastVer') + ': <b>' + fmtTime(lastVerTime || lastSavedAt) + '</b>' + (n ? ' (' + t('verNo') + ' ' + n + ')' : '') + '</span>' : t('notSaved');
+    var e = $('#lastsave'), v = $('#lastver'); if (!e) return; if (n != null) updLast.n = n; n = updLast.n;
+    e.innerHTML = lastSavedAt ? t('savedAt') + ': <b>' + fmtTime(lastSavedAt) + '</b>' : t('notSaved');
+    if (v) v.innerHTML = lastSavedAt ? t('lastVer') + ': <b>' + fmtTime(lastVerTime || lastSavedAt) + '</b>' + (n ? ' (' + t('verNo') + ' ' + n + ')' : '') : '';
   }
   function openVersions() {
     vlist(deck.slug).then(function (list) {
