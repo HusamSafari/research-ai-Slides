@@ -14,13 +14,13 @@
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 401,
+      "changes": 405,
       "lastChange": {
-        "date": "2026-12-21T15:33Z",
+        "date": "2026-12-21T15:35Z",
         "count": 1,
-        "slide": "cloud-where",
-        "n": 12,
-        "title": "أنواع السحابة ومكان البيانات",
+        "slide": "cloud-backup",
+        "n": 16,
+        "title": "النسخ الاحتياطي",
         "action": "edited"
       }
     }

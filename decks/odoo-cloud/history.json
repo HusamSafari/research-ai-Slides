@@ -11,11 +11,11 @@
     "cloud-glossary": "ecc89c6436cc",
     "cloud-terms": "1bb2a4a3c30a",
     "cloud-types": "c00efbdc10a3",
-    "cloud-where": "47317f632b0e",
+    "cloud-where": "b9c538ccd692",
     "cloud-cost": "5212139e6e5c",
     "cloud-stats": "1dc833857e62",
     "cloud-cases": "b0d4322c1d9e",
-    "cloud-backup": "90286f389a54",
+    "cloud-backup": "a0aead792520",
     "cloud-benefits-1": "f1badf5c0f22",
     "cloud-benefits-2": "f2a8da389f79",
     "cloud-benefits-3": "dd99589e3571",
@@ -100,6 +100,48 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:35Z",
+      "note": "cloud-backup image fit",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T15:34Z",
+      "note": "cloud-backup image height",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T15:34Z",
+      "note": "Natick image moved to cloud-backup",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:33Z",
       "note": "cloud-where images larger",
