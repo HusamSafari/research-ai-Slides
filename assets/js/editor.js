@@ -32,9 +32,86 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       deck.updated = new Date().toISOString().slice(0, 10);
-      lastSavedAt = Date.now(); updLast(); vadd(deck, '', forceVer);
+      lastSavedAt = Date.now(); updLast(); vadd(deck, '', forceVer); updChips(); bkWrite();
       I.store(key(), JSON.stringify(deck)); if (published) I.store('slides.base.' + deck.slug, sig(published)); status(t('saved'));
     }, 400);
+  }
+
+
+  // ---------- unpublished-changes chip ----------
+  function strip(d) { var c = clone(d); delete c.updated; return c; }
+  function isUnpub() { return !!published && sig(strip(deck)) !== sig(strip(published)); }
+  function updChips() {
+    var u = $('#unpub'); if (!u) return;
+    u.hidden = !published; var dirty = isUnpub();
+    u.className = 'chip ' + (dirty ? 'warn' : 'ok'); u.textContent = dirty ? t('unpub') : t('unpubOk'); u.title = dirty ? t('unpubTip') : '';
+  }
+  $('#unpub').onclick = function () { if (isUnpub()) publish(); };
+
+  // ---------- backup folder on the computer (File System Access API; Chrome / Edge) ----------
+  var bkHandle = null, bkLast = 0, BKMS = 5 * 60 * 1000;
+  function bdb() { return new Promise(function (ok, no) { var r = indexedDB.open('slides-backup', 1); r.onupgradeneeded = function () { r.result.createObjectStore('h'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = no; }); }
+  function bget() { return bdb().then(function (db) { return new Promise(function (ok) { var q = db.transaction('h').objectStore('h').get('dir'); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); }, function () { return null; }); }
+  function bput(h) { return bdb().then(function (db) { db.transaction('h', 'readwrite').objectStore('h').put(h, 'dir'); }); }
+  function bkChip(state) { var b = $('#bk'); if (!window.showDirectoryPicker) { b.hidden = true; return; } b.hidden = false; b.className = 'chip' + (state === 'on' ? ' ok' : ' warn'); b.textContent = state === 'on' ? t('bkOn') : t('bkNeed'); }
+  function bkWrite(force) {
+    if (!bkHandle || (!force && Date.now() - bkLast < BKMS)) return Promise.resolve();
+    bkLast = Date.now(); var d = new Date(), z = function (n) { return ('0' + n).slice(-2); };
+    var name = deck.slug + '-' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + '.json';
+    return bkHandle.getFileHandle(name, { create: true }).then(function (fh) { return fh.createWritable(); })
+      .then(function (w) { return w.write(JSON.stringify(deck, null, 2) + '\n').then(function () { return w.close(); }); })
+      .then(function () { status(t('bkSaved') + ': ' + name); }, function () { bkChip('need'); bkHandle = null; });
+  }
+  function bkInit() {
+    bkChip('need'); if (!window.showDirectoryPicker) return;
+    bget().then(function (h) { if (!h) return; h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') { bkHandle = h; bkChip('on'); } }); });
+  }
+  $('#bk').onclick = function () {
+    var go = function (h) { bkHandle = h; bkChip('on'); bkWrite(true); };
+    bget().then(function (h) {
+      if (h) return h.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') go(h); else return pick(); });
+      return pick();
+    });
+    function pick() { return window.showDirectoryPicker({ mode: 'readwrite' }).then(function (h) { bput(h); go(h); }, function () {}); }
+  };
+
+  // ---------- data table: one value, every slide that shows it ----------
+  function applyData(k) {
+    var v = R.esc(String((deck.data[k] || {}).value || '')), re = new RegExp('(<span[^>]*data-k="' + k + '"[^>]*>)[^<]*(</span>)', 'g'), n = 0;
+    deck.slides.forEach(function (s) { if (s.html && s.html.indexOf('data-k="' + k + '"') >= 0) s.html = s.html.replace(re, function (m, a, b) { n++; return a + v + b; }); });
+    return n;
+  }
+  function countData(k) { var n = 0; deck.slides.forEach(function (s) { n += (String(s.html || '').split('data-k="' + k + '"').length - 1); }); return n; }
+  function openData() {
+    var box = $('#data-list'); box.innerHTML = '';
+    var keys = Object.keys(deck.data || {});
+    if (!keys.length) box.textContent = t('verEmpty');
+    keys.forEach(function (k) {
+      var row = el('div', { class: 'data-row' }), inp = el('input', { type: 'text', value: String(deck.data[k].value) });
+      var info = el('small', { text: t('dataIn') + ' ' + countData(k) + ' ' + t('dataPlaces') });
+      inp.addEventListener('focus', snapshot);
+      inp.addEventListener('input', function () { deck.data[k].value = inp.value; applyData(k); changed(true); });
+      row.appendChild(el('div', {}, [el('b', { text: deck.data[k].label || k }), el('br'), info])); row.appendChild(inp); row.appendChild(el('code', { text: k }));
+      box.appendChild(row);
+    });
+    $('#data-dlg').showModal();
+  }
+  $('#datab').onclick = openData;
+
+  // ---------- save straight to the GitHub repository (token typed by you, kept in this tab only) ----------
+  function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function unb64(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
+  function ghSave(token) {
+    var path = 'decks/' + deck.slug + '/deck.json', api = 'https://api.github.com/repos/' + SITE.repo + '/contents/' + path, H = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+    return fetch(api + '?ref=' + SITE.branch, { headers: H, cache: 'no-store' }).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error('GitHub ' + r.status); return r.json(); }).then(function (cur) {
+      if (cur && published && sig(strip(JSON.parse(unb64(cur.content)))) !== sig(strip(published))) { alert(t('ghChanged')); return null; }
+      var body = { message: 'Edit "' + deck.title + '" from the editor (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ')', branch: SITE.branch, content: b64(JSON.stringify(deck, null, 2) + '\n') };
+      if (cur) body.sha = cur.sha;
+      return fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify(body) }).then(function (r) {
+        if (!r.ok) return r.text().then(function (x) { throw new Error('GitHub ' + r.status + ' ' + x.slice(0, 120)); });
+        published = clone(deck); I.store('slides.base.' + deck.slug, sig(published)); updChips(); status(t('ghSaved')); alert(t('ghSaved')); return true;
+      });
+    }).catch(function (e) { alert(t('ghFail') + ': ' + e.message); });
   }
 
   // ---------- saved versions (IndexedDB, this browser) ----------
@@ -118,6 +195,7 @@
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
         deck.slides = deck.slides && deck.slides.length ? deck.slides : [blankSlide('slide-1')];
         renderAll(); status(draft ? t('draft') : t('published'));
+        updChips(); bkInit();
         vlist(deck.slug).then(function (l) {
           if (l.length) { lastSavedAt = l[0].at; lastVerId = l[0].id; lastVerAt = 0; updLast(l.length); }
           else if (draft) vadd(deck, t('verStart'), true).then(function () { lastSavedAt = Date.now(); updLast(1); });
@@ -380,6 +458,11 @@
       ? '<ol><li>انسخ محتوى العرض (الزر بالأسفل) أو نزّل ملف JSON.</li><li>افتح الملف على GitHub والصق المحتوى مكان القديم، ثم اضغط <b>Commit changes</b>.</li><li>Cloudflare يعيد النشر تلقائيًا خلال دقيقة أو اثنتين.</li></ol><p class="muted">المحرر لا يحفظ أي كلمة مرور أو مفتاح؛ تسجيل الدخول يتم على GitHub نفسه.</p>'
       : '<ol><li>Copy the deck (button below) or download the JSON file.</li><li>Open the file on GitHub, paste over the old content and press <b>Commit changes</b>.</li><li>Cloudflare redeploys automatically within a minute or two.</li></ol><p class="muted">The editor stores no password or token; you sign in on GitHub itself.</p>') +
       '<p><code dir="ltr">' + R.esc(path) + '</code></p>';
+    if (SITE.repo) {
+      var tok = el('input', { type: 'password', placeholder: t('ghToken'), autocomplete: 'off', value: sessionStorage.getItem('slides.ghtoken') || '' });
+      $('#publish-body').appendChild(el('div', { class: 'publish-acts' }, [el('p', { class: 'muted', text: t('ghHelp') }), tok,
+        el('button', { type: 'button', class: 'btn', text: t('ghSave'), onclick: function () { if (!tok.value.trim()) { tok.focus(); return; } sessionStorage.setItem('slides.ghtoken', tok.value.trim()); ghSave(tok.value.trim()); } })]));
+    }
     $('#publish-body').appendChild(el('div', { class: 'publish-acts' }, [
       el('button', { type: 'button', class: 'btn', text: ar ? 'نسخ JSON' : 'Copy JSON', onclick: function () { navigator.clipboard.writeText(JSON.stringify(deck, null, 2) + '\n').then(function () { status(ar ? 'تم النسخ' : 'Copied'); }); } }),
       el('button', { type: 'button', class: 'btn ghost', text: t('exportJson'), onclick: exportJson }),

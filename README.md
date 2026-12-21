@@ -194,3 +194,10 @@ Reveal.js — MIT (`assets/vendor/reveal/LICENSE`). IBM Plex Sans Arabic — SIL
 
 ## Format bar (editor)
 Click any text in the editor preview: a bar appears above the slide with font size, font, text/background colour, bold/italic, alignment, "parent element" and reset. Drag the blue ✥ handle (or Alt + arrow keys) to move the element. Every change is written into the slide's HTML as an inline style (`font-size`, `color`, `translate`, …), so it survives export and is visible in the HTML tab. Note: regenerating a deck from a generator script overwrites such edits.
+
+## Editing workflow (single source of truth)
+- `decks/<slug>/deck.json` is the only source. The old generator is frozen in `tools/legacy-generator/` and refuses to overwrite it.
+- Header chips in the editor: last save time + version number, **Unpublished changes** (draft differs from GitHub), and the backup-folder switch.
+- **Publish → Save to repository** commits `deck.json` through the GitHub API with a token you paste (fine-grained, Contents read/write on this repo only). It is kept in `sessionStorage` (cleared when the tab closes), never in a file. It refuses to save if the file on GitHub changed after you opened the editor.
+- **Backup folder** (Chrome/Edge): pick a folder once; a timestamped JSON copy is written at most every 5 minutes while you edit.
+- **Data**: key figures live in `deck.data`; their values in slide HTML are wrapped as `<span data-k="key">…</span>` and update everywhere when changed from the Data dialog.

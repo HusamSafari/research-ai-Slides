@@ -132,3 +132,12 @@ textarea.code:focus { outline: 2px solid var(--ui-brass); outline-offset: 0; }
 .ver-list li { display: flex; gap: 10px; align-items: center; border: 1px solid var(--ui-line); border-radius: 8px; padding: 8px 10px; }
 .ver-list li.cur { border-color: #1a73e8; background: #f1f6ff; }
 .ver-list .vi { flex: 1; font-size: 13px; } .ver-list .vi small { display: block; color: var(--ui-muted); }
+
+.chip { font: 600 12px var(--ui-font); border: 1px solid var(--ui-line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+.chip.warn { background: #fff4e0; border-color: #f0b44c; color: #9a5b00; }
+.chip.ok { background: #e6f4ea; border-color: #81c995; color: #137333; }
+.data-list { display: grid; gap: 8px; margin: 10px 0; max-height: 52vh; overflow: auto; }
+.data-row { display: grid; grid-template-columns: 1fr 120px 70px; gap: 8px; align-items: center; font-size: 13px; }
+.data-row input { font: 500 14px var(--ui-font); border: 1px solid var(--ui-line); border-radius: 6px; padding: 5px 8px; direction: ltr; text-align: center; }
+.data-row small { color: var(--ui-muted); }
+.publish-acts input[type=password], .publish-acts input[type=text] { font: 13px monospace; direction: ltr; border: 1px solid var(--ui-line); border-radius: 6px; padding: 5px 8px; min-width: 260px; }

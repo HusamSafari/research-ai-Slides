@@ -1,0 +1,190 @@
+<style>
+/* ===== «Odoo والمنصات السحابية» — v2 design, in the spirit of Google Cloud's own decks =====
+   Fonts: Noto Sans Arabic (light) + Google Sans Flex for Latin and numbers — both SIL OFL, files in fonts/.
+   Each part of the talk has its own tinted background:
+   .p-nile (blue) • .p-before (amber) • .p-cloud (sky) • .p-choice (green) • .p-after (violet) • .p-global (rose) */
+@font-face{font-family:'GSF';font-weight:300;src:url(fonts/google-sans-flex-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:'GSF';font-weight:400;src:url(fonts/google-sans-flex-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:'GSF';font-weight:500;src:url(fonts/google-sans-flex-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:'NSA';font-weight:300;src:url(fonts/noto-sans-arabic-arabic-300-normal.woff2) format('woff2')}
+@font-face{font-family:'NSA';font-weight:400;src:url(fonts/noto-sans-arabic-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'NSA';font-weight:500;src:url(fonts/noto-sans-arabic-arabic-500-normal.woff2) format('woff2')}
+:root{--font:'GSF','NSA',-apple-system,'Segoe UI',Tahoma,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --blue:#1A73E8;--blue-d:#174EA6;--blue-l:#E8F0FE;--red:#D93025;--red-l:#FCE8E6;--yellow:#F9AB00;--yellow-d:#B06000;--yellow-l:#FEF7E0;
+  --green:#1E8E3E;--green-l:#E6F4EA;--violet:#9334E6;--violet-l:#F3E8FD;--odoo:#714B67;--odoo-l:#F2EAF0;
+  --g9:#202124;--g7:#5F6368;--g5:#9AA0A6;--g3:#DADCE0;--g2:#E8EAED;--g1:#F1F3F4;--g0:#F8F9FA;
+  --sh1:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);--sh2:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15)}
+body{font-family:var(--font);font-weight:400;font-size:20px;line-height:1.6;color:var(--g9);background:var(--g0)}
+b,strong{font-weight:500}
+.s{position:absolute;inset:0;padding:40px 60px 52px;display:flex;flex-direction:column;gap:16px;background:var(--bg);overflow:hidden}
+.p-nile{--bg:#EEF3FD;--ac:var(--blue);--acl:var(--blue-l);--acd:var(--blue-d)}
+.p-before{--bg:#FEF8E7;--ac:#E37400;--acl:var(--yellow-l);--acd:var(--yellow-d)}
+.p-cloud{--bg:#EDF5FE;--ac:var(--blue);--acl:var(--blue-l);--acd:var(--blue-d)}
+.p-choice{--bg:#EAF6EE;--ac:var(--green);--acl:var(--green-l);--acd:#137333}
+.p-after{--bg:#F5EFFC;--ac:var(--violet);--acl:var(--violet-l);--acd:#681DA8}
+.p-global{--bg:#FDF0EE;--ac:var(--red);--acl:var(--red-l);--acd:#A50E0E}
+.s::before{content:'';position:absolute;inset-inline-start:-140px;top:-160px;width:420px;height:420px;border-radius:50%;background:var(--ac);opacity:.06;pointer-events:none}
+
+/* header */
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--g7)}
+.crumb i{font-style:normal;color:var(--g5)}
+.crumb .pill{background:var(--ac);color:#fff;border-radius:12px;padding:1px 10px;font-weight:500}
+h1{margin:0;font-size:34px;line-height:1.3;font-weight:500;letter-spacing:0}
+h2{margin:0;font-size:24px;line-height:1.35;font-weight:500}
+h3{margin:0;font-size:19px;line-height:1.4;font-weight:500}
+p{margin:0}
+.lead{font-size:20px;font-weight:300;color:var(--g7)}
+.small{font-size:16px;color:var(--g7)}.tiny{font-size:13px;color:var(--g7)}
+.ac{color:var(--ac)}.en{direction:ltr;unicode-bidi:isolate}
+.num{font-family:var(--font);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.ft{position:absolute;bottom:16px;inset-inline:60px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--g7)}
+.ft .dots{display:flex;gap:5px}.ft .dots i{width:6px;height:6px;border-radius:50%;background:var(--g3)}
+.ft .dots i.on{background:var(--ac);width:18px;border-radius:3px}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:16px}.col{display:flex;flex-direction:column;gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+
+/* material cards */
+.card{background:#fff;border-radius:12px;box-shadow:var(--sh1);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card p{font-size:16px;color:var(--g7);line-height:1.55}
+.card.top{border-top:4px solid var(--c,var(--ac))}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acl);color:var(--ac);flex:none}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kpi{background:#fff;border-radius:12px;box-shadow:var(--sh1);padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:13px;color:var(--g7)}.kpi b{font-size:28px;line-height:1.2;font-weight:500;unicode-bidi:plaintext;text-align:right}
+.kpi small{font-size:12px;color:var(--g7)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:16px;padding:3px 12px;font-size:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--g3);color:var(--g9);white-space:nowrap}
+.chip.f{background:var(--ac);color:#fff;box-shadow:none}
+.chip.ok{background:var(--green-l);color:#137333;box-shadow:none}.chip.mid{background:var(--yellow-l);color:var(--yellow-d);box-shadow:none}
+.chip.ext{background:#FEEFE3;color:#B3541E;box-shadow:none}.chip.no{background:var(--red-l);color:#A50E0E;box-shadow:none}.chip.na{background:var(--g1);color:var(--g7);box-shadow:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g5)}
+.dot.ok{background:var(--green)}.dot.mid{background:var(--yellow)}.dot.ext{background:#E8710A}.dot.no{background:var(--red)}
+
+/* the side card that every explanation slide ends with: what it means for Al Nile */
+.nc{width:330px;flex:none;background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 100%);color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh2)}
+.nc .h{display:flex;align-items:center;gap:8px;font-size:14px;opacity:.9}
+.nc .h::before{content:'';width:10px;height:10px;border-radius:3px;background:#FBBC04}
+.nc h3{font-size:21px}
+.nc p,.nc li{font-size:16px;line-height:1.6;opacity:.95}
+.nc ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+.nc .m{background:rgba(255,255,255,.13);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.nc .m span{font-size:14px;opacity:.9}.nc .m b{font-size:22px;unicode-bidi:plaintext}
+.nc.amber{background:linear-gradient(160deg,#E37400,#B06000)}.nc.green{background:linear-gradient(160deg,#1E8E3E,#137333)}
+.nc.violet{background:linear-gradient(160deg,#9334E6,#681DA8)}.nc.red{background:linear-gradient(160deg,#D93025,#A50E0E)}
+
+/* tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;border-radius:12px;box-shadow:var(--sh1);overflow:hidden}
+.tbl th{background:var(--g1);text-align:start;font-weight:500;padding:9px 12px;font-size:14px;color:var(--g7)}
+.tbl td{padding:8px 12px;border-top:1px solid var(--g2);vertical-align:middle}
+.tbl td:first-child{font-weight:500}
+.tbl tr.hl td{background:var(--acl)}
+
+/* flow canvas — a React-Flow-like board with a dotted grid, node cards, handles and animated edges */
+.board{position:relative;border-radius:14px;background:#fff radial-gradient(#D5D9DE 1.1px,transparent 1.2px) 0 0/18px 18px;box-shadow:var(--sh1);overflow:hidden}
+.fn{position:relative;z-index:2;background:#fff;border:1px solid var(--g3);border-radius:10px;padding:7px 12px;box-shadow:0 1px 2px rgba(60,64,67,.15);font-size:15px;line-height:1.35;display:flex;align-items:center;gap:8px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.fn::before,.fn::after{content:'';position:absolute;top:50%;width:7px;height:7px;margin-top:-4.5px;border-radius:50%;background:#fff;border:1.5px solid var(--g5)}
+.fn::before{right:-5px}.fn::after{left:-5px}
+.fn .t{display:flex;flex-direction:column}.fn .t small{font-size:12px;color:var(--g7)}
+.fn .em{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--g1);flex:none}
+.fn .em svg{width:17px;height:17px;stroke:var(--g7);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fn.sel,.fn:hover{border-color:var(--ac);box-shadow:0 0 0 3px var(--acl)}
+.fn .nb{position:absolute;top:-9px;inset-inline-start:8px;font-size:11px;background:var(--ac);color:#fff;border-radius:8px;padding:0 7px;line-height:17px;white-space:nowrap}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+svg.wires path{fill:none;stroke:var(--g5);stroke-width:1.8;stroke-linecap:round;transition:opacity .4s}
+svg.wires path.goods{stroke:#BDC1C6;stroke-width:2.4}
+svg.wires path.paper{stroke:#F9AB00;stroke-dasharray:2 7;stroke-width:2.4}
+svg.wires path.usb{stroke:#E8710A;stroke-dasharray:9 7;stroke-width:2.2}
+svg.wires path.cloud{stroke:#1A73E8;stroke-width:2.4}
+svg.wires path.dash{stroke-dasharray:4 6}
+html.is-active svg.wires path.cloud,html.is-active svg.wires path.goods{stroke-dasharray:7 7;animation:flowdash 1s linear infinite}
+html.is-active svg.wires path.goods{animation-duration:2.4s}
+@keyframes flowdash{to{stroke-dashoffset:-28}}
+svg.wires circle.tk{fill:#1A73E8;stroke:#fff;stroke-width:2}
+svg.wires circle.tk.paper{fill:#F9AB00}svg.wires circle.tk.usb{fill:#E8710A}svg.wires circle.tk.goods{fill:#9AA0A6}
+svg.wires .off{opacity:0}
+
+/* bars */
+.bar{height:10px;border-radius:5px;background:var(--g2);overflow:hidden;direction:rtl}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--ac);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+
+/* tabs / segmented buttons */
+.seg{display:inline-flex;background:#fff;border-radius:22px;box-shadow:var(--sh1);padding:4px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:6px 16px;border-radius:18px;font-size:15px;color:var(--g7);display:flex;gap:6px;align-items:center}
+.seg button.on{background:var(--ac);color:#fff}
+.seg button .n{font-family:var(--font);font-size:12px;opacity:.8}
+
+/* code */
+.code{direction:ltr;text-align:left;font-family:var(--mono);font-size:16px;line-height:1.65;background:#202124;color:#E8EAED;border-radius:12px;padding:16px 20px;white-space:pre;overflow:hidden;box-shadow:var(--sh2)}
+.code .ck{color:#F28B82}.code .cs{color:#81C995}.code .cn{color:#FDD663}.code .cc{color:#9AA0A6}.code .cp{color:#8AB4F8}
+
+/* motion — plays only while the slide is on screen (the player sends 'enter'); thumbnails and PDF show the end state */
+html.is-active .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+html.is-active .pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.is-active *{animation:none!important}}
+button{font-family:inherit}
+</style>
+<script>
+/* Official logos: add files under img/logos/ and list them, e.g. window.LOGOS = { odoo: path-in-quotes } with the file in the deck img/logos folder.
+   Any element with data-logo="<id>" then shows the image instead of the name. */
+window.LOGOS = {};
+(function(){
+  var TK = [], raf = 0;
+  var DUR = { cloud: 1500, usb: 4200, paper: 7000, goods: 3600 };
+  function wires(){
+    TK = [];
+    document.querySelectorAll('svg.wires').forEach(function(svg){
+      var host = svg.parentElement, hb = host.getBoundingClientRect();
+      if (!hb.width) return;
+      svg.setAttribute('viewBox','0 0 '+hb.width+' '+hb.height); svg.innerHTML='';
+      (svg.dataset.pairs||'').split(',').forEach(function(pr,idx){
+        pr = pr.trim(); if(!pr) return;
+        var cls = '', m = pr.match(/^(.*?)\s*\[(.*)\]$/); if (m) { pr = m[1]; cls = m[2]; }
+        var ab = pr.split('>'), A = document.getElementById(ab[0]), B = document.getElementById(ab[1]); if(!A||!B) return;
+        var a = A.getBoundingClientRect(), b = B.getBoundingClientRect(), d;
+        var ax=a.left+a.width/2-hb.left, ay=a.top+a.height/2-hb.top, bx=b.left+b.width/2-hb.left, by=b.top+b.height/2-hb.top;
+        if (Math.abs(ax-bx) < Math.abs(ay-by)*0.5) {
+          var y1 = by>ay ? a.bottom-hb.top : a.top-hb.top, y2 = by>ay ? b.top-hb.top : b.bottom-hb.top, my=(y1+y2)/2;
+          d='M'+ax+' '+y1+' C'+ax+' '+my+' '+bx+' '+my+' '+bx+' '+y2;
+        } else {
+          var x1 = bx<ax ? a.left-hb.left : a.right-hb.left, x2 = bx<ax ? b.right-hb.left : b.left-hb.left, mx=(x1+x2)/2;
+          d='M'+x1+' '+ay+' C'+mx+' '+ay+' '+mx+' '+by+' '+x2+' '+by;
+        }
+        var NS='http://www.w3.org/2000/svg', p=document.createElementNS(NS,'path');
+        p.setAttribute('d',d); p.setAttribute('class',cls); svg.appendChild(p);
+        if (/\btok\b/.test(cls)) {
+          var c=document.createElementNS(NS,'circle'); c.setAttribute('r', /usb|paper/.test(cls)?6:5);
+          c.setAttribute('class','tk '+cls); svg.appendChild(c);
+          var kind = (cls.match(/cloud|usb|paper|goods/)||['cloud'])[0];
+          TK.push({p:p,c:c,len:p.getTotalLength(),dur:DUR[kind],off:(idx*0.37)%1});
+        }
+      });
+    });
+    place(performance.now());
+  }
+  function place(now){
+    TK.forEach(function(t){
+      var hidden = getComputedStyle(t.p).display==='none' || getComputedStyle(t.p).opacity==='0';
+      t.c.style.display = hidden ? 'none' : '';
+      if (hidden) return;
+      var k = ((now/t.dur)+t.off)%1, pt = t.p.getPointAtLength(k*t.len);
+      t.c.setAttribute('cx',pt.x); t.c.setAttribute('cy',pt.y);
+    });
+  }
+  function loop(now){ place(now); raf = requestAnimationFrame(loop); }
+  document.addEventListener('slide:enter', function(){ cancelAnimationFrame(raf); wires(); raf=requestAnimationFrame(loop); });
+  document.addEventListener('slide:leave', function(){ cancelAnimationFrame(raf); });
+  function logos(){
+    document.querySelectorAll('[data-logo]').forEach(function(el){
+      var src = window.LOGOS[el.dataset.logo]; if(!src) return;
+      var img=new Image(); img.alt=el.textContent.trim(); img.src=src; img.style.maxHeight='24px'; el.innerHTML=''; el.appendChild(img);
+    });
+  }
+  window.redrawWires = wires;
+  function ready(){ logos(); wires(); if (document.fonts) document.fonts.ready.then(wires); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  addEventListener('resize', wires);
+})();
+</script>
