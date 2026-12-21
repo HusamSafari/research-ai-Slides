@@ -1,7 +1,7 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "7825600c8c99",
+    "agenda": "9b4aa3fd5227",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
@@ -28,12 +28,13 @@
     "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
     "community": "fde1e2174196",
-    "global": "a69c4d694884",
-    "functions": "927b36694a2c",
+    "global": "05af25f25e24",
+    "multi-cloud": "736ee32eb083",
+    "functions": "ed3f6b243ec9",
     "compare-global": "525e42fcf197",
-    "map": "7d9f7949625e",
+    "map": "64be5d0ec593",
     "decide": "5c359654ac2d",
-    "conclusion": "19d3bd365a11",
+    "conclusion": "4186953e786d",
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
     "shots-pos": "318f9db37c9e",
@@ -70,7 +71,8 @@
     "odoo-cons": "عيوب Odoo على النيل",
     "community": "المجتمع",
     "global": "إذا قررت النيل الاستيراد",
-    "functions": "15 وظيفة",
+    "multi-cloud": "أكثر من سحابة",
+    "functions": "خريطة الاستيراد العالمي",
     "compare-global": "Odoo أمام الأنظمة العالمية",
     "map": "خريطة 50 منصة",
     "decide": "متى أغيّر النظام؟",
@@ -82,6 +84,90 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:10Z",
+      "note": "map badge position",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 33,
+          "title": "خريطة 50 منصة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:10Z",
+      "note": "fix map links class, tree connector on conclusion",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 33,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 35,
+          "title": "الخلاصة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:09Z",
+      "note": "Add multi-cloud slide, expand conclusion with multi-system model, links and check marks on platform map",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "multi-cloud",
+          "n": 30,
+          "title": "أكثر من سحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 33,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 35,
+          "title": "الخلاصة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:06Z",
+      "note": "Replace 15-functions slide with interactive 3D import map (GSCM)",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "global",
+          "n": 29,
+          "title": "إذا قررت النيل الاستيراد"
+        },
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 30,
+          "title": "خريطة الاستيراد العالمي"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:57Z",
       "note": "Add cloud and Odoo glossary slides, renumber agenda",
