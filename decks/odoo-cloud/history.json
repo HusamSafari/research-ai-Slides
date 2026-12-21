@@ -1,17 +1,20 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "b6687103ee77",
+    "agenda": "89a7264e0e6f",
     "nile": "61bacd43d650",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
     "options": "aba69e658366",
-    "cloud-what": "84d7c895b1a2",
-    "cloud-terms": "412b6cca4824",
-    "cloud-cost": "9351d69b8c04",
-    "cloud-where": "1f81f5442882",
+    "cloud-what": "26430fe6079d",
+    "cloud-terms": "2683768baba4",
+    "cloud-types": "171acfa7db53",
+    "cloud-where": "72b9ddbe44d5",
+    "cloud-cost": "c39759c5497d",
+    "cloud-stats": "9e69d631b2a3",
+    "cloud-cases": "3b115a41d1bb",
     "cloud-cons": "a7ae6329a4fd",
-    "erp": "0e6c9a854f90",
+    "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
     "pricing": "e90442cd90ff",
     "local-scm": "aa8e993e0679",
@@ -29,7 +32,7 @@
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
     "shots-pos": "318f9db37c9e",
-    "refs": "daa907fde2b2",
+    "refs": "e91eaa234cd0",
     "thanks": "8ea3f02b90e1"
   },
   "titles": {
@@ -41,8 +44,11 @@
     "options": "الحلول المتاحة",
     "cloud-what": "ما السحابة؟",
     "cloud-terms": "IaaS وPaaS وSaaS",
-    "cloud-cost": "السحابة بالأرقام",
+    "cloud-types": "أنواع السحابة",
     "cloud-where": "أنواع السحابة ومكان البيانات",
+    "cloud-cost": "السحابة بالأرقام",
+    "cloud-stats": "السحابة عالميًا بالأرقام",
+    "cloud-cases": "هل وفّرت السحابة؟",
     "cloud-cons": "عيوب السحابة",
     "erp": "ما نظام ERP؟",
     "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
@@ -66,6 +72,90 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:43Z",
+      "note": "Agenda numbering, refs layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 33,
+          "title": "المراجع"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:43Z",
+      "note": "Cloud types, global spend stats, savings cases; ERP history strip; more references",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 7,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 8,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-types",
+          "n": 9,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 10,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 11,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-stats",
+          "n": 12,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-cases",
+          "n": 13,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "erp",
+          "n": 15,
+          "title": "ما نظام ERP؟"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 33,
+          "title": "المراجع"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:37Z",
       "note": "Terms slide wording",
