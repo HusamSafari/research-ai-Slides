@@ -1,10 +1,9 @@
 {
   "hashes": {
     "cover": "690bff04f53f",
-    "agenda": "8c4955847efe",
+    "agenda": "4078624a94bd",
     "nile": "3b7e61d27e07",
-    "before": "df77fd0772f8",
-    "need": "acd71f04a799",
+    "before": "fa565ef4f791",
     "options": "b0081c202700",
     "cloud-what": "9e9e9876f9c8",
     "cloud-terms": "e097e178ac1b",
@@ -15,7 +14,7 @@
     "cloud-benefits-2": "fb2248e12483",
     "cloud-cons": "b9a8399398a9",
     "erp": "fef3869cfc1a",
-    "compare": "7596edbbc0a6",
+    "compare": "95518e1a4120",
     "odoo-who": "58ad01cd19c2",
     "community": "6ad360d37f2c",
     "pricing": "40f6d96d1b91",
@@ -24,11 +23,9 @@
     "after": "77795d31ffd7",
     "dashboard": "c6b8c634368d",
     "shots-po": "efacb22a4ead",
-    "odoo-cons": "53c91f503ef0",
-    "odoo-cons-2": "64c58bf9fbe4",
+    "odoo-cons": "b7afb6f240dd",
     "multi-cloud": "736ee32eb083",
-    "functions": "822e231f1148",
-    "compare-global": "e1efeca70e03",
+    "functions": "84ec1e514437",
     "map": "ca54ce6f1643",
     "ai-forecast": "54b11ff0704e",
     "conclusion": "92da53e29a80",
@@ -39,8 +36,7 @@
     "cover": "Odoo والمنصات السحابية",
     "agenda": "خريطة العرض: الرحلة في 6 محطات",
     "nile": "شركة النيل",
-    "before": "قبل السحابة — داشبورد",
-    "need": "لماذا بحثت النيل عن حل؟",
+    "before": "قبل السحابة (Cloud) ولماذا بحثنا عن حل",
     "options": "الحلول المتاحة",
     "cloud-what": "ما السحابة؟",
     "cloud-terms": "مصطلحات السحابة",
@@ -51,7 +47,7 @@
     "cloud-benefits-2": "مزايا السحابة 2",
     "cloud-cons": "عيوب السحابة",
     "erp": "ما نظام ERP؟",
-    "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
+    "compare": "مقارنة أنظمة ERP: الآن وعند التوسع",
     "odoo-who": "من هي Odoo وأرقامها",
     "community": "مصطلحات Odoo ومجتمع المطورين",
     "pricing": "لماذا Odoo؟",
@@ -60,11 +56,9 @@
     "after": "بعد السحابة — داشبورد",
     "dashboard": "داشبورد صاحب الشركة",
     "shots-po": "لقطات Odoo",
-    "odoo-cons": "عيوب Odoo على النيل",
-    "odoo-cons-2": "مخاطر إضافية في Odoo",
+    "odoo-cons": "عيوب Odoo ومخاطره",
     "multi-cloud": "أكثر من سحابة",
     "functions": "الاستيراد من الصين: هل يكفي Odoo؟",
-    "compare-global": "الأنظمة العالمية ومتى نحتاج أكثر من Odoo",
     "map": "خريطة 50 منصة",
     "ai-forecast": "الذكاء الاصطناعي",
     "conclusion": "الخلاصة",
@@ -72,6 +66,66 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T16:31Z",
+      "note": "agenda 31 slides",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 26,
+          "title": "الاستيراد من الصين: هل يكفي Odoo؟"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T16:27Z",
+      "note": "tab merges",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة (Cloud) ولماذا بحثنا عن حل"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 15,
+          "title": "مقارنة أنظمة ERP: الآن وعند التوسع"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-cons",
+          "n": 24,
+          "title": "عيوب Odoo ومخاطره"
+        },
+        {
+          "action": "removed",
+          "slide": "need",
+          "n": null,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "removed",
+          "slide": "odoo-cons-2",
+          "n": null,
+          "title": "مخاطر إضافية في Odoo"
+        },
+        {
+          "action": "removed",
+          "slide": "compare-global",
+          "n": null,
+          "title": "الأنظمة العالمية ومتى نحتاج أكثر من Odoo"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T16:21Z",
       "note": "agenda labels",
