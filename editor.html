@@ -40,6 +40,23 @@
     <ol id="slides" class="ed-slides"></ol>
   </aside>
   <main class="ed-stage">
+    <div class="ed-fmt" id="fmt" hidden>
+      <span class="fmt-tag" id="fmt-tag"></span>
+      <span class="fmt-grp"><button type="button" id="fmt-minus" title="A−">A−</button><input id="fmt-size" type="number" min="6" max="400" step="1" aria-label="px"><button type="button" id="fmt-plus" title="A+">A+</button></span>
+      <select id="fmt-font" aria-label="Font">
+        <option value="'NSA',sans-serif">Noto Arabic</option>
+        <option value="'GSF','NSA',sans-serif">Google Sans</option>
+        <option value="Tahoma,sans-serif">Tahoma</option>
+        <option value="Arial,sans-serif">Arial</option>
+        <option value="Georgia,serif">Georgia</option>
+        <option value="'Courier New',monospace">Courier</option>
+      </select>
+      <span class="fmt-grp"><label class="fmt-col" title="Text color">A<input id="fmt-color" type="color"></label><label class="fmt-col bgc" title="Background">▮<input id="fmt-bg" type="color"></label></span>
+      <span class="fmt-grp"><button type="button" id="fmt-bold"><b>B</b></button><button type="button" id="fmt-italic"><i>I</i></button></span>
+      <span class="fmt-grp"><button type="button" data-al="right" title="Right">⇥</button><button type="button" data-al="center" title="Center">↔</button><button type="button" data-al="left" title="Left">⇤</button></span>
+      <span class="fmt-grp"><button type="button" id="fmt-parent" data-t="fmtParent"></button><button type="button" id="fmt-reset" data-t="fmtReset"></button><button type="button" id="fmt-close" title="Esc">✕</button></span>
+      <span class="fmt-hint" data-t="fmtMoveHint"></span>
+    </div>
     <div class="ed-canvas-wrap" id="canvas-wrap"><div class="ed-canvas sl" id="canvas"></div></div>
     <div class="ed-stage-bar">
       <button class="btn ghost sm" id="prev" type="button">‹</button>

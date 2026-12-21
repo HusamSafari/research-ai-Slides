@@ -190,3 +190,7 @@ python3 tests/e2e.py http://localhost:8787/ --shots tests/screenshots
 ## Licences
 
 Reveal.js — MIT (`assets/vendor/reveal/LICENSE`). IBM Plex Sans Arabic — SIL OFL 1.1 (`assets/fonts/OFL.txt`).
+
+
+## Format bar (editor)
+Click any text in the editor preview: a bar appears above the slide with font size, font, text/background colour, bold/italic, alignment, "parent element" and reset. Drag the blue ✥ handle (or Alt + arrow keys) to move the element. Every change is written into the slide's HTML as an inline style (`font-size`, `color`, `translate`, …), so it survives export and is visible in the HTML tab. Note: regenerating a deck from a generator script overwrites such edits.

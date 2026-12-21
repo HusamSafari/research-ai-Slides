@@ -67,7 +67,7 @@
     "addEventListener('message',function(e){if(e.data&&'slidesEditMode' in e.data){on=!!e.data.slidesEditMode;H.classList.toggle('ed-on',on);if(!on&&hl){hl.classList.remove('__ed-hl');hl=null}}});" +
     "function textAt(x,y){var n=null;if(document.caretRangeFromPoint){var r=document.caretRangeFromPoint(x,y);n=r&&r.startContainer}else if(document.caretPositionFromPoint){var p=document.caretPositionFromPoint(x,y);n=p&&p.offsetNode}" +
     "if(!n||n.nodeType!==3||!/\\S/.test(n.data))return null;var rg=document.createRange();rg.selectNodeContents(n);var b=rg.getBoundingClientRect();if(x<b.left-4||x>b.right+4||y<b.top-4||y>b.bottom+4)return null;return n}" +
-    "addEventListener('mousemove',function(e){if(!on||ta)return;var n=textAt(e.clientX,e.clientY),el=n&&n.parentElement;if(el===hl)return;if(hl)hl.classList.remove('__ed-hl');hl=el;if(el)el.classList.add('__ed-hl')},true);" +
+    "addEventListener('mousemove',function(e){if(!on||ta||e.target.id==='__mv')return;var n=textAt(e.clientX,e.clientY),el=n&&n.parentElement;if(el===hl)return;if(hl)hl.classList.remove('__ed-hl');hl=el;if(el)el.classList.add('__ed-hl')},true);" +
     "function open(n){var rg=document.createRange();rg.selectNodeContents(n);var b=rg.getBoundingClientRect(),cs=getComputedStyle(n.parentElement),old=n.data.trim();" +
     "ta=document.createElement('textarea');ta.id='__ed';ta.value=old;ta.dir=cs.direction;" +
     "ta.style.cssText+=';left:'+Math.max(2,b.left-8)+'px;top:'+Math.max(2,b.top-4)+'px;width:'+Math.min(innerWidth-8,Math.max(180,b.width+40))+'px;font:'+cs.fontWeight+' '+cs.fontSize+'/'+cs.lineHeight+' '+cs.fontFamily;" +
@@ -75,8 +75,77 @@
     "var done=false;function close(save){if(done)return;done=true;var v=ta.value.replace(/\\s+$/,'');ta.remove();ta=null;if(!save||v===old)return;" +
     "var lead=n.data.match(/^\\s*/)[0],trail=n.data.match(/\\s*$/)[0];n.data=lead+v+trail;parent.postMessage({slidesTextEdit:{i:n.__si==null?null:n.__si,old:old,text:v}},'*')}" +
     "ta.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();close(true)}else if(e.key==='Escape'){e.preventDefault();close(false)}};ta.onblur=function(){close(true)}}" +
-    "function grab(e){if(!on||(e.target&&e.target.id==='__ed'))return;if(ta&&e.type==='mousedown')ta.blur();var n=textAt(e.clientX,e.clientY);if(!n)return;e.preventDefault();e.stopPropagation();if(e.type==='click'&&!ta){if(hl){hl.classList.remove('__ed-hl');hl=null}open(n)}}" +
-    "addEventListener('click',grab,true);addEventListener('mousedown',grab,true)})();";
+    "function grab(e){if(window.__edSkip&&e.type==='click'){window.__edSkip=0;e.stopPropagation();return}if(!on||(e.target&&(e.target.id==='__ed'||e.target.id==='__mv')))return;if(ta&&e.type==='mousedown')ta.blur();var n=textAt(e.clientX,e.clientY);if(!n){if(e.type==='click'&&window.__edSelect)window.__edSelect(null);return}e.preventDefault();e.stopPropagation();if(e.type==='click'&&!ta){if(hl){hl.classList.remove('__ed-hl');hl=null}open(n);if(window.__edSelect)window.__edSelect(n.parentElement)}}" +
+    "addEventListener('click',grab,true);addEventListener('mousedown',grab,true)})();" +
+    '(' + fmtMain.toString() + ')();';
+
+
+  // Editor only (runs inside the slide iframe): select an element, then change its look from the format bar
+  // in the editor — size, font, colour, weight, alignment, position. Changes go to the slide's HTML as inline styles.
+  function fmtMain() {
+    var all = document.body.querySelectorAll('*');
+    for (var k = 0; k < all.length; k++) all[k].__ei = k;
+    var sel = null, on = true;
+    var box = document.createElement('div'), mv = document.createElement('div');
+    box.id = '__sel'; mv.id = '__mv'; mv.textContent = '\u2725';
+    box.style.cssText = 'position:fixed;pointer-events:none;border:2px solid #1a73e8;z-index:2147483646;display:none;border-radius:3px;box-sizing:border-box';
+    mv.style.cssText = 'position:fixed;z-index:2147483647;width:28px;height:28px;border-radius:50%;background:#1a73e8;color:#fff;font:17px/28px sans-serif;text-align:center;cursor:move;display:none;box-shadow:0 2px 8px rgba(0,0,0,.3);user-select:none';
+    document.body.appendChild(box); document.body.appendChild(mv);
+    function hex(c) { var m = String(c).match(/[\d.]+/g); if (!m || m.length < 3) return '#000000'; return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(+m[i]).toString(16)).slice(-2); }).join(''); }
+    function place() {
+      if (!sel || !sel.isConnected) { box.style.display = mv.style.display = 'none'; return; }
+      var r = sel.getBoundingClientRect();
+      box.style.display = mv.style.display = 'block';
+      box.style.left = r.left - 2 + 'px'; box.style.top = r.top - 2 + 'px'; box.style.width = r.width + 4 + 'px'; box.style.height = r.height + 4 + 'px';
+      mv.style.left = Math.min(innerWidth - 30, Math.max(2, r.left - 14)) + 'px'; mv.style.top = Math.max(2, r.top - 32) + 'px';
+    }
+    function info() {
+      if (!sel) { parent.postMessage({ slidesSelect: null }, '*'); return; }
+      var cs = getComputedStyle(sel);
+      parent.postMessage({ slidesSelect: { i: sel.__ei, tag: sel.tagName, props: {
+        fontSize: Math.round(parseFloat(cs.fontSize) * 10) / 10, color: hex(cs.color), bg: cs.backgroundColor === 'rgba(0, 0, 0, 0)' ? '' : hex(cs.backgroundColor),
+        fontFamily: cs.fontFamily, bold: +cs.fontWeight >= 600, italic: cs.fontStyle === 'italic', align: cs.textAlign
+      } } }, '*');
+    }
+    function choose(el) {
+      sel = el && el.__ei != null && el !== document.body ? el : null;
+      place(); info();
+    }
+    window.__edSelect = choose;
+    function emit(prop, value) { parent.postMessage({ slidesStyleEdit: { i: sel.__ei, tag: sel.tagName, prop: prop, value: value } }, '*'); }
+    var PROPS = ['fontSize', 'color', 'fontFamily', 'fontWeight', 'fontStyle', 'textAlign', 'backgroundColor', 'translate'];
+    addEventListener('message', function (e) {
+      var d = e.data; if (!d) return;
+      if (d.slidesSelectParent && sel) { var p = sel.parentElement; while (p && p.__ei == null) p = p.parentElement; if (p && p !== document.body) choose(p); return; }
+      if (d.slidesDeselect) { choose(null); return; }
+      if (d.slidesFmt && sel) {
+        var f = d.slidesFmt;
+        if (f.prop === '__reset') { PROPS.forEach(function (q) { if (sel.style[q]) { sel.style[q] = ''; emit(q, ''); } }); }
+        else { sel.style[f.prop] = f.value; emit(f.prop, f.value); }
+        place(); info();
+      }
+    });
+    var drag = null;
+    mv.addEventListener('mousedown', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      var m = (sel.style.translate || '').match(/(-?[\d.]+)px\s+(-?[\d.]+)px/);
+      drag = { x: e.clientX, y: e.clientY, ox: m ? +m[1] : 0, oy: m ? +m[2] : 0 };
+    }, true);
+    addEventListener('mousemove', function (e) {
+      if (!drag || !sel) return;
+      sel.style.translate = Math.round(drag.ox + e.clientX - drag.x) + 'px ' + Math.round(drag.oy + e.clientY - drag.y) + 'px'; place();
+    }, true);
+    addEventListener('mouseup', function () { if (drag && sel) { emit('translate', sel.style.translate); drag = null; window.__edSkip = 1; setTimeout(function () { window.__edSkip = 0; }, 80); } }, true);
+    addEventListener('keydown', function (e) {
+      if (!sel || e.target.id === '__ed' || !/^Arrow/.test(e.key) || !e.altKey) return;
+      var st = e.shiftKey ? 10 : 1, m = (sel.style.translate || '').match(/(-?[\d.]+)px\s+(-?[\d.]+)px/), x = m ? +m[1] : 0, y = m ? +m[2] : 0;
+      if (e.key === 'ArrowLeft') x -= st; if (e.key === 'ArrowRight') x += st; if (e.key === 'ArrowUp') y -= st; if (e.key === 'ArrowDown') y += st;
+      e.preventDefault(); e.stopPropagation(); sel.style.translate = x + 'px ' + y + 'px'; emit('translate', sel.style.translate); place();
+    }, true);
+    addEventListener('message', function (e) { if (e.data && 'slidesEditMode' in e.data) { on = !!e.data.slidesEditMode; if (!on) choose(null); } });
+    setInterval(place, 250);
+  }
 
   function isFullDoc(h) { return /^\s*(<!doctype|<html[\s>])/i.test(h || ''); }
 
