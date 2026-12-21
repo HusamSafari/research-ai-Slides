@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 46,
+      "slides": 48,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 254,
+      "changes": 258,
       "lastChange": {
-        "date": "2026-12-21T14:18Z",
+        "date": "2026-12-21T14:20Z",
         "count": 1,
-        "slide": "ai-forecast",
-        "n": 40,
-        "title": "تنبيهات وتوقعات الذكاء الاصطناعي",
+        "slide": "agenda",
+        "n": 2,
+        "title": "خريطة العرض: الرحلة في 6 محطات",
         "action": "edited"
       }
     }

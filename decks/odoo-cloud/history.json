@@ -1,7 +1,7 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "1c4e2a8c0385",
+    "agenda": "60ed3f9e098b",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
@@ -20,6 +20,7 @@
     "cloud-benefits-2": "1be610d868f4",
     "cloud-benefits-3": "e5f697ac7fb8",
     "cloud-cons": "a7ae6329a4fd",
+    "cloud-cons-2": "57064055c4a1",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
     "odoo-who": "8862cbcc53d7",
@@ -31,6 +32,7 @@
     "after": "6122192da375",
     "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
+    "odoo-cons-2": "d5e815adb747",
     "community": "fde1e2174196",
     "global": "05af25f25e24",
     "multi-cloud": "736ee32eb083",
@@ -68,6 +70,7 @@
     "cloud-benefits-2": "مزايا السحابة 2",
     "cloud-benefits-3": "مزايا السحابة 3",
     "cloud-cons": "عيوب السحابة",
+    "cloud-cons-2": "مصطلحات عيوب السحابة",
     "erp": "ما نظام ERP؟",
     "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
     "odoo-who": "من هي Odoo؟",
@@ -79,6 +82,7 @@
     "after": "بعد السحابة — داشبورد",
     "dashboard": "داشبورد صاحب الشركة",
     "odoo-cons": "عيوب Odoo على النيل",
+    "odoo-cons-2": "مخاطر إضافية في Odoo",
     "community": "المجتمع",
     "global": "إذا قررت النيل الاستيراد",
     "multi-cloud": "أكثر من سحابة",
@@ -96,6 +100,42 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:20Z",
+      "note": "agenda fix",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:20Z",
+      "note": "Add cons slides",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-cons-2",
+          "n": 21,
+          "title": "مصطلحات عيوب السحابة"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-cons-2",
+          "n": 33,
+          "title": "مخاطر إضافية في Odoo"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:18Z",
       "note": "AI chart fix",
