@@ -5,8 +5,8 @@
     "nile": "84889b71f431",
     "owner-wish": "d3d355b17c2b",
     "before": "df77fd0772f8",
-    "need": "f1342f6af1a3",
-    "options": "d725e19ff522",
+    "need": "acd71f04a799",
+    "options": "b0081c202700",
     "cloud-what": "e34273c1d968",
     "cloud-glossary": "ecc89c6436cc",
     "cloud-terms": "1bb2a4a3c30a",
@@ -100,6 +100,36 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T16:00Z",
+      "note": "options aside wording",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 7,
+          "title": "الحلول المتاحة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T16:00Z",
+      "note": "options wording as user; drop numbered requirements",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 7,
+          "title": "الحلول المتاحة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:59Z",
       "note": "cloud-cost layout",
