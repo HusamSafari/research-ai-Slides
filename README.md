@@ -91,6 +91,12 @@ Every push to `main` deploys to production; every other branch / pull request ge
 - Built-in CSS variables: `--font --ink --ink-2 --muted --bg --bg-2 --card --line --slate --brass --olive --night --gold --brand`.
 - Keys pressed inside a slide (outside form fields) still drive the presentation.
 
+## Presenter script
+
+The speaker icon in the player's toolbar downloads the **presenter script**: a table with one row per slide —
+number, a picture of the slide with its title, and the points to say (each sentence of the slide's *notes*
+becomes one bullet). Choose **Word (.docx)** or **print / PDF**. Write the notes in the editor (Slide info → Notes).
+
 ## Change log
 
 `node tools/slides.mjs sync` keeps `decks/<slug>/history.json`: every time it runs it compares each slide with the

@@ -95,6 +95,7 @@
     dl: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+    speaker: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 6c1.2 1.1 1.8 2.4 1.8 4s-.6 2.9-1.8 4M19.8 3.5C21.6 5.3 22.5 7.5 22.5 10s-.9 4.7-2.7 6.5"/>',
     link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'
   };
   function btn(name, label, fn) {
@@ -111,6 +112,7 @@
     bar.appendChild(btn('link', t('copyLink'), copyLink));
     if (OFFLINE || !window.SlidesDownload) bar.appendChild(btn('pdf', t('pdf'), exportPdf));
     else bar.appendChild(btn('dl', t('download'), toggleDl));
+    if (!OFFLINE && window.SlidesScript) bar.appendChild(btn('speaker', t('script'), toggleScript));
     if (!OFFLINE) bar.appendChild(btn('edit', t('edit'), function () { location.href = ROOT + 'editor.html?deck=' + encodeURIComponent(deck.slug || slug); }));
     var flags = countFlags();
     if (flags && !OFFLINE) {
@@ -146,6 +148,39 @@
     dlMenu.style.top = (r.bottom + 8) + 'px';
     dlMenu.style.left = Math.max(8, Math.min(innerWidth - dlMenu.offsetWidth - 8, r.left + r.width / 2 - dlMenu.offsetWidth / 2)) + 'px';
     setTimeout(function () { document.addEventListener('click', function off(ev) { if (dlMenu && !dlMenu.contains(ev.target)) { dlMenu.remove(); dlMenu = null; } document.removeEventListener('click', off); }); });
+  }
+  // ---------- presenter script: speaker notes of every slide as Word or a printable page ----------
+  function toggleScript(e) {
+    if (dlMenu) { dlMenu.remove(); dlMenu = null; return; }
+    var items = [
+      ['docx', t('scriptDocx'), t('scriptDocxHint'), function () { runScript('docx'); }],
+      ['print', t('scriptPrint'), t('scriptPrintHint'), function () { runScript('print'); }]
+    ];
+    dlMenu = h('div', { class: 'dl-menu', dir: I.dir(), role: 'menu' });
+    items.forEach(function (it) {
+      var b = h('button', { type: 'button', role: 'menuitem', class: 'dl-item sc-' + it[0] }, '<b>' + it[1] + '</b><span>' + it[2] + '</span>');
+      b.addEventListener('click', function () { dlMenu.remove(); dlMenu = null; it[3](); });
+      dlMenu.appendChild(b);
+    });
+    document.body.appendChild(dlMenu);
+    var r = e.currentTarget.getBoundingClientRect();
+    dlMenu.style.top = (r.bottom + 8) + 'px';
+    dlMenu.style.left = Math.max(8, Math.min(innerWidth - dlMenu.offsetWidth - 8, r.left + r.width / 2 - dlMenu.offsetWidth / 2)) + 'px';
+    setTimeout(function () { document.addEventListener('click', function off(ev) { if (dlMenu && !dlMenu.contains(ev.target)) { dlMenu.remove(); dlMenu = null; } document.removeEventListener('click', off); }); });
+  }
+  function runScript(kind) {
+    var ov = h('div', { class: 'dl-overlay', dir: I.dir() }, '<div class="dl-box"><h3>' + t('dlWorking') + '</h3><p class="dl-step"></p><div class="dl-bar"><i></i></div><div class="dl-actions"></div></div>');
+    document.body.appendChild(ov);
+    var step = $('.dl-step', ov), bar = $('.dl-bar i', ov), act = $('.dl-actions', ov);
+    function done(msg, detail) {
+      $('h3', ov).textContent = msg; step.textContent = detail || ''; bar.style.width = '100%';
+      var c = h('button', { type: 'button', class: 'dl-btn' }, t('close')); c.onclick = function () { ov.remove(); }; act.appendChild(c);
+    }
+    window.SlidesScript.build(kind, deck, base, ROOT, function (i, n) { step.textContent = t('dlSlide') + ' ' + (i + 1) + ' / ' + n; bar.style.width = Math.round(i / n * 90) + '%'; })
+      .then(function (r) {
+        if (kind === 'print') { if (r.printed) ov.remove(); else done(t('dlFailed'), t('popupBlocked')); }
+        else done(t('dlDone'));
+      }).catch(function (err) { done(t('dlFailed'), String(err && err.message || err)); });
   }
   function runDownload(kind) {
     var D = window.SlidesDownload, site = window.SLIDES_SITE || {};
