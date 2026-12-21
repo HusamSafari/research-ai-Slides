@@ -1,13 +1,13 @@
 {
   "hashes": {
-    "cover": "41c38d11c98e",
+    "cover": "c7fb09bb27b9",
     "agenda": "b6687103ee77",
     "nile": "61bacd43d650",
-    "before": "55910486a608",
-    "need": "a64f779dc17f",
-    "options": "dd919f7b3a7a",
-    "cloud-what": "fda93ffda6c9",
-    "cloud-terms": "1ed60c844fc0",
+    "before": "034b36543bb8",
+    "need": "62bdd46e8eff",
+    "options": "aba69e658366",
+    "cloud-what": "84d7c895b1a2",
+    "cloud-terms": "412b6cca4824",
     "cloud-cost": "9351d69b8c04",
     "cloud-where": "1f81f5442882",
     "cloud-cons": "a7ae6329a4fd",
@@ -16,7 +16,7 @@
     "pricing": "e90442cd90ff",
     "local-scm": "aa8e993e0679",
     "code": "4a465515c826",
-    "after": "57f24d471086",
+    "after": "075f64527095",
     "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
     "community": "fde1e2174196",
@@ -25,7 +25,7 @@
     "compare-global": "525e42fcf197",
     "map": "7d9f7949625e",
     "decide": "5c359654ac2d",
-    "conclusion": "982ede2f3bcb",
+    "conclusion": "19d3bd365a11",
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
     "shots-pos": "318f9db37c9e",
@@ -66,6 +66,114 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:37Z",
+      "note": "Terms slide wording",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 8,
+          "title": "IaaS وPaaS وSaaS"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:37Z",
+      "note": "Cloud terms slide: full names, year and first provider",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 8,
+          "title": "IaaS وPaaS وSaaS"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:37Z",
+      "note": "Trim stage-3 panel",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة — داشبورد"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:36Z",
+      "note": "Compact side panels for 3-stage dashboards",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 17,
+          "title": "بعد السحابة — داشبورد"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:36Z",
+      "note": "Stage 3 (Google Drive) across the story: before/after dashboards, cover, need, options, cloud-what, conclusion",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        },
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 5,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 6,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 7,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 17,
+          "title": "بعد السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 26,
+          "title": "الخلاصة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:35Z",
+      "note": "Before-cloud dashboard: stage 3 (Google Drive), owner dashboard timings, calmer stage 2",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة — داشبورد"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:29Z",
       "note": "Screenshot slides layout",
