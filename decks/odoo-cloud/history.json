@@ -6,38 +6,38 @@
     "owner-wish": "d3d355b17c2b",
     "before": "df77fd0772f8",
     "need": "f1342f6af1a3",
-    "options": "5811f7877b4f",
+    "options": "d725e19ff522",
     "cloud-what": "e34273c1d968",
-    "cloud-glossary": "d19bcc1372d1",
-    "cloud-terms": "8878654f55e8",
-    "cloud-types": "3103a36b2e09",
+    "cloud-glossary": "ecc89c6436cc",
+    "cloud-terms": "1bb2a4a3c30a",
+    "cloud-types": "c00efbdc10a3",
     "cloud-where": "a13af4a6910a",
     "cloud-cost": "5212139e6e5c",
     "cloud-stats": "1dc833857e62",
-    "cloud-cases": "c3c3851d994f",
+    "cloud-cases": "b0d4322c1d9e",
     "cloud-backup": "90286f389a54",
-    "cloud-benefits-1": "a16e91304310",
+    "cloud-benefits-1": "f1badf5c0f22",
     "cloud-benefits-2": "f2a8da389f79",
     "cloud-benefits-3": "dd99589e3571",
     "cloud-cons": "918e26d5e922",
     "cloud-cons-2": "9e5dda54b5bd",
     "erp": "fef3869cfc1a",
-    "compare": "b9e7685eaeca",
-    "odoo-who": "8f1b84362265",
+    "compare": "7596edbbc0a6",
+    "odoo-who": "9d6b5617fe1e",
     "odoo-numbers": "4522c527b71a",
     "odoo-glossary": "6b151c56319f",
-    "community": "b38324196336",
-    "pricing": "df7d80d4ea97",
+    "community": "0a697129c87c",
+    "pricing": "40f6d96d1b91",
     "local-scm": "5ba9628ed97a",
     "code": "d5b510c19ca0",
     "after": "77795d31ffd7",
     "dashboard": "c6b8c634368d",
-    "shots-po": "0463b1d23245",
-    "shots-transfer": "47f9ce0f73a1",
+    "shots-po": "48cc3d5127e8",
+    "shots-transfer": "93638ad35e39",
     "shots-pos": "82f74f23bc10",
-    "odoo-cons": "3d8c01d0caa2",
+    "odoo-cons": "53c91f503ef0",
     "odoo-cons-2": "64c58bf9fbe4",
-    "global": "05af25f25e24",
+    "global": "bb346df6c133",
     "multi-cloud": "736ee32eb083",
     "functions": "c89bb97fdfed",
     "compare-global": "525e42fcf197",
@@ -100,6 +100,96 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:08Z",
+      "note": "Gloss acronyms at first use",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 7,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 10,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 11,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 23,
+          "title": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-who",
+          "n": 24,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "community",
+          "n": 27,
+          "title": "المجتمع"
+        },
+        {
+          "action": "edited",
+          "slide": "pricing",
+          "n": 28,
+          "title": "لماذا Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-po",
+          "n": 33,
+          "title": "لقطات Odoo: الشراء والاستلام"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-transfer",
+          "n": 34,
+          "title": "لقطات Odoo: التحويل وإعادة الطلب"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-cons",
+          "n": 36,
+          "title": "عيوب Odoo على النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "global",
+          "n": 38,
+          "title": "إذا قررت النيل الاستيراد"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:07Z",
       "note": "need notes",
