@@ -172,3 +172,14 @@ textarea.code:focus { outline: 2px solid var(--ui-brass); outline-offset: 0; }
 @media (max-width: 1280px) { .ed-lastsave { display: none; } }
 @media (max-width: 1560px) { .ed-title { max-width: 110px; } .ed-head .btn.ghost, .ed-head .btn.sm { padding: 4px 6px; font-size: 12px; } .ed-actions { gap: 3px; } .ed-head { gap: 6px; } }
 .ed-lastver { font-size: 12px; color: #5f6368; white-space: nowrap; margin-inline-start: 6px; } .ed-lastver b { color: #202124; font-weight: 500; }
+
+/* header colour: deep teal-green (#294245) instead of charcoal */
+.ed-head { background: #294245; }
+.ed-title { border-color: #5b7b7e; }
+.ed-head .ib.hd:hover, .ed-head .btn.ghost:hover { background: #365558; }
+.ed-head .btn.ghost { border-color: #5b7b7e; }
+.ed-head .btn.ghost:hover { border-color: #8aa9ac; }
+.ed-lastsave { color: #bcd0d2; }
+.ed-head .chip { background: #365558; border-color: #5b7b7e; color: #e6f0f1; }
+.ed-head .chip.warn { background: #5a4420; border-color: #c98c2b; color: #ffd28a; }
+.ed-head .chip.ok { background: #2c5a47; border-color: #5fae82; color: #b6ecc8; }
