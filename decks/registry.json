@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 40,
+      "slides": 41,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 214,
+      "changes": 224,
       "lastChange": {
-        "date": "2026-12-21T14:10Z",
-        "count": 1,
-        "slide": "map",
-        "n": 33,
-        "title": "خريطة 50 منصة",
+        "date": "2026-12-21T14:13Z",
+        "count": 10,
+        "slide": "agenda",
+        "n": 2,
+        "title": "خريطة العرض: الرحلة في 6 محطات",
         "action": "edited"
       }
     }
