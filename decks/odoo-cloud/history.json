@@ -1,8 +1,9 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "10ee8b76f3bd",
+    "agenda": "aca13a25abe8",
     "nile": "61bacd43d650",
+    "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
     "options": "aba69e658366",
@@ -21,7 +22,7 @@
     "pricing": "e90442cd90ff",
     "local-scm": "27e38b1ca952",
     "code": "4a465515c826",
-    "after": "075f64527095",
+    "after": "6122192da375",
     "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
     "community": "fde1e2174196",
@@ -41,6 +42,7 @@
     "cover": "Odoo والمنصات السحابية",
     "agenda": "خريطة العرض: الرحلة في 6 محطات",
     "nile": "شركة النيل",
+    "owner-wish": "حلم المدير",
     "before": "قبل السحابة — داشبورد",
     "need": "لماذا بحثت النيل عن حل؟",
     "options": "الحلول المتاحة",
@@ -76,6 +78,54 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:51Z",
+      "note": "owner-wish polish",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "owner-wish",
+          "n": 4,
+          "title": "حلم المدير"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:51Z",
+      "note": "Add owner-wish slide (manager's dream dashboard, incomplete), shift agenda",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "owner-wish",
+          "n": 4,
+          "title": "حلم المدير"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 23,
+          "title": "بعد السحابة — داشبورد"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:50Z",
+      "note": "after dashboard: mention Drive best case (1-2 hours) in before stage",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 22,
+          "title": "بعد السحابة — داشبورد"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:48Z",
       "note": "Supply-chain slide: grey 'before' row, bigger text, next-step hint",

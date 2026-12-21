@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 36,
+      "slides": 37,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 189,
+      "changes": 194,
       "lastChange": {
-        "date": "2026-12-21T13:48Z",
+        "date": "2026-12-21T13:51Z",
         "count": 1,
-        "slide": "local-scm",
-        "n": 20,
-        "title": "Odoo في سلسلة الإمداد المحلية",
+        "slide": "owner-wish",
+        "n": 4,
+        "title": "حلم المدير",
         "action": "edited"
       }
     }
