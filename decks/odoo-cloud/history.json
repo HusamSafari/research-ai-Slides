@@ -31,7 +31,7 @@
     "local-scm": "5ba9628ed97a",
     "code": "d5b510c19ca0",
     "after": "77795d31ffd7",
-    "dashboard": "a7375086b389",
+    "dashboard": "c6b8c634368d",
     "shots-po": "0463b1d23245",
     "shots-transfer": "47f9ce0f73a1",
     "shots-pos": "82f74f23bc10",
@@ -100,6 +100,18 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:02Z",
+      "note": "remove disclaimer from dashboard speaker notes",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "dashboard",
+          "n": 32,
+          "title": "داشبورد صاحب الشركة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:53Z",
       "note": "Reorder: sections, rail, agenda; AWS before/after; units; compare; community AR; gov wording; small Nile notes",
