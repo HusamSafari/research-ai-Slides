@@ -1,26 +1,26 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "60ed3f9e098b",
+    "agenda": "37bb15317684",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
     "options": "aba69e658366",
-    "cloud-what": "cb43de51cde6",
-    "cloud-glossary": "6b440f4fcbcf",
-    "cloud-backup": "27e7bfcc7dce",
-    "cloud-terms": "dfdc538889c3",
-    "cloud-types": "ad5c5cd99237",
-    "cloud-where": "e665f9f37e54",
-    "cloud-cost": "1ce7b38125c4",
-    "cloud-stats": "13fd93cbaacd",
-    "cloud-cases": "5ea9cc02882b",
-    "cloud-benefits-1": "6bae50885c70",
-    "cloud-benefits-2": "1be610d868f4",
-    "cloud-benefits-3": "e5f697ac7fb8",
-    "cloud-cons": "a7ae6329a4fd",
-    "cloud-cons-2": "57064055c4a1",
+    "cloud-what": "0658a23a2cbe",
+    "cloud-glossary": "604602e2d3d5",
+    "cloud-terms": "d1621a0009c4",
+    "cloud-types": "b5af879c3cb1",
+    "cloud-where": "a2e2243e0fe1",
+    "cloud-cost": "d656ecf2ebc9",
+    "cloud-stats": "1a1663f4f782",
+    "cloud-cases": "7649ad6f9ba0",
+    "cloud-backup": "584a19874584",
+    "cloud-benefits-1": "528fd320ce75",
+    "cloud-benefits-2": "6d351782cb15",
+    "cloud-benefits-3": "10800e255be7",
+    "cloud-cons": "741fb518e8eb",
+    "cloud-cons-2": "5843b216f206",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
     "odoo-who": "8862cbcc53d7",
@@ -59,13 +59,13 @@
     "options": "الحلول المتاحة",
     "cloud-what": "ما السحابة؟",
     "cloud-glossary": "مصطلحات السحابة",
-    "cloud-backup": "النسخ الاحتياطي",
     "cloud-terms": "IaaS وPaaS وSaaS",
     "cloud-types": "أنواع السحابة",
     "cloud-where": "أنواع السحابة ومكان البيانات",
     "cloud-cost": "السحابة بالأرقام",
     "cloud-stats": "السحابة عالميًا بالأرقام",
     "cloud-cases": "هل وفّرت السحابة؟",
+    "cloud-backup": "النسخ الاحتياطي",
     "cloud-benefits-1": "مزايا السحابة 1",
     "cloud-benefits-2": "مزايا السحابة 2",
     "cloud-benefits-3": "مزايا السحابة 3",
@@ -100,6 +100,114 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:29Z",
+      "note": "agenda cloud list",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:29Z",
+      "note": "Reorder cloud section; remove flash comparisons",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 8,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 10,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 11,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 14,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 20,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons-2",
+          "n": 21,
+          "title": "مصطلحات عيوب السحابة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:28Z",
       "note": "refs spacing",
