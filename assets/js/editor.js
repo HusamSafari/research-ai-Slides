@@ -28,13 +28,66 @@
 
   // ---------- persistence & history ----------
   function snapshot() { undoStack.push(JSON.stringify(deck)); if (undoStack.length > 150) undoStack.shift(); redoStack = []; }
-  function save() {
+  function save(forceVer) {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       deck.updated = new Date().toISOString().slice(0, 10);
+      lastSavedAt = Date.now(); updLast(); vadd(deck, '', forceVer);
       I.store(key(), JSON.stringify(deck)); if (published) I.store('slides.base.' + deck.slug, sig(published)); status(t('saved'));
     }, 400);
   }
+
+  // ---------- saved versions (IndexedDB, this browser) ----------
+  var VMAX = 40, verSeq = 0, lastVerAt = 0, lastVerId = null;
+  function vdb() {
+    return new Promise(function (ok, no) {
+      if (!window.indexedDB) return no();
+      var r = indexedDB.open('slides-versions', 1);
+      r.onupgradeneeded = function () { var st = r.result.createObjectStore('v', { keyPath: 'id', autoIncrement: true }); st.createIndex('slug', 'slug'); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = no;
+    });
+  }
+  function vlist(slug) {
+    return vdb().then(function (db) { return new Promise(function (ok) {
+      var out = [], q = db.transaction('v').objectStore('v').index('slug').openCursor(IDBKeyRange.only(slug));
+      q.onsuccess = function () { var c = q.result; if (c) { out.push(c.value); c.continue(); } else ok(out.sort(function (a, b) { return b.id - a.id; })); };
+      q.onerror = function () { ok([]); };
+    }); }, function () { return []; });
+  }
+  // add a version; "soon" saves within 20 s of the previous one replace it, so typing doesn't flood the list
+  function vadd(data, label, force) {
+    var slug = deck.slug, now = Date.now(), replace = !force && lastVerId && now - lastVerAt < 20000;
+    return vdb().then(function (db) {
+      var rec = { slug: slug, at: now, label: label || '', slides: (data.slides || []).length, json: JSON.stringify(data) };
+      if (replace) rec.id = lastVerId;
+      var tx = db.transaction('v', 'readwrite'), st = tx.objectStore('v'), rq = st.put(rec);
+      rq.onsuccess = function () { lastVerId = rq.result; if (!replace) lastVerAt = now; };
+      tx.oncomplete = function () { vlist(slug).then(function (l) { l.slice(VMAX).forEach(function (o) { var t2 = db.transaction('v', 'readwrite'); t2.objectStore('v').delete(o.id); }); updLast(l.length); }); };
+    }, function () {});
+  }
+  function fmtTime(ms) { var d = new Date(ms); return d.toLocaleDateString(I.lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString(I.lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+  var lastSavedAt = null;
+  function updLast(n) { var e = $('#lastsave'); if (!e) return; e.innerHTML = lastSavedAt ? t('lastSave') + ': <b>' + fmtTime(lastSavedAt) + '</b>' + (n ? ' · ' + t('verNo') + ' ' + n : '') : ''; }
+  function openVersions() {
+    vlist(deck.slug).then(function (list) {
+      var ol = $('#ver-list'); ol.innerHTML = '';
+      if (!list.length) ol.innerHTML = '<li>' + t('verEmpty') + '</li>';
+      list.forEach(function (v, i) {
+        var li = el('li', { class: i === 0 ? 'cur' : '' }, [
+          el('div', { class: 'vi' }, [el('b', { text: t('verNo') + ' ' + (list.length - i) + (i === 0 ? ' — ' + t('verCurrent') : '') }), el('small', { text: fmtTime(v.at) + ' · ' + v.slides + ' ' + t('verSlides') + (v.label ? ' · ' + v.label : '') })]),
+          i === 0 ? null : el('button', { class: 'btn sm', type: 'button', text: t('verRestore'), onclick: function () { restoreVersion(v); $('#ver-dlg').close(); } })
+        ]);
+        ol.appendChild(li);
+      });
+      $('#ver-dlg').showModal();
+    });
+  }
+  function restoreVersion(v) {
+    vadd(deck, t('verBeforeRestore'), true);
+    snapshot(); deck = JSON.parse(v.json); cur = Math.min(cur, deck.slides.length - 1);
+    renderAll(); save(true); status(t('verRestored'));
+  }
+  $('#versions').onclick = openVersions;
   function changed(full) { save(); if (full) renderAll(); else { schedulePreview(); renderListItem(cur); } }
   function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(deck)); deck = JSON.parse(undoStack.pop()); cur = Math.min(cur, deck.slides.length - 1); save(); renderAll(); }
   function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(deck)); deck = JSON.parse(redoStack.pop()); save(); renderAll(); }
@@ -59,12 +112,16 @@
         var draft = I.store('slides.draft.' + slug);
         // The published deck changed since this draft was started: the draft would hide the new version.
         if (draft && published && I.store('slides.base.' + slug) !== sig(published)) {
-          if (confirm(t('draftStale'))) { I.store('slides.draft.bak.' + slug, draft); I.store('slides.draft.' + slug, ''); draft = ''; }
+          if (confirm(t('draftStale'))) { I.store('slides.draft.bak.' + slug, draft); deck = JSON.parse(draft); vadd(deck, t('verBefore'), true); I.store('slides.draft.' + slug, ''); draft = ''; }
           else I.store('slides.base.' + slug, sig(published));
         }
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
         deck.slides = deck.slides && deck.slides.length ? deck.slides : [blankSlide('slide-1')];
         renderAll(); status(draft ? t('draft') : t('published'));
+        vlist(deck.slug).then(function (l) {
+          if (l.length) { lastSavedAt = l[0].at; lastVerId = l[0].id; lastVerAt = 0; updLast(l.length); }
+          else if (draft) vadd(deck, t('verStart'), true).then(function () { lastSavedAt = Date.now(); updLast(1); });
+        });
       });
   }
 

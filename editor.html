@@ -15,9 +15,11 @@
   <a class="brand" href="./" title="Library"><img src="assets/img/favicon.svg" alt="" width="28" height="28"><span>Slides</span></a>
   <button type="button" class="ed-title" id="deck-title" title="Deck settings"></button>
   <span class="ed-status" id="status" aria-live="polite"></span>
+  <span class="ed-lastsave" id="lastsave"></span>
   <nav class="ed-actions">
     <button class="btn ghost sm" id="undo" type="button" title="Undo (Ctrl+Z)">↶</button>
     <button class="btn ghost sm" id="redo" type="button" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <button class="btn ghost sm" id="versions" type="button" data-t="versions"></button>
     <button class="btn ghost sm" id="settings" type="button" data-t="settings"></button>
     <button class="btn ghost sm" id="import" type="button" data-t="importJson"></button>
     <button class="btn ghost sm" id="export" type="button" data-t="exportJson"></button>
@@ -92,6 +94,14 @@
   </aside>
 </div>
 
+<dialog id="ver-dlg" class="ed-dialog">
+  <form method="dialog">
+    <h2 data-t="versions"></h2>
+    <p class="ed-cap" data-t="versionsHelp"></p>
+    <ol id="ver-list" class="ver-list"></ol>
+    <div class="dlg-actions"><button class="btn" value="close" data-t="close"></button></div>
+  </form>
+</dialog>
 <dialog id="deck-dlg" class="ed-dialog">
   <form method="dialog" id="deck-form">
     <h2 data-t="settings"></h2>
