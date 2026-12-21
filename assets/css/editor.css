@@ -151,3 +151,23 @@ textarea.code:focus { outline: 2px solid var(--ui-brass); outline-offset: 0; }
 .ed-lastsave { white-space: nowrap; font-size: 12px; } .ed-lastsave b { font-weight: 500; }
 .ed-fmt .fmt-hint { display: none; }
 @media (min-width: 1700px) { .ed-fmt .fmt-hint { display: inline; } }
+
+/* header: one row, dark charcoal (Oracle-style) */
+.ed-head { background: #312D2A; color: #fff; border-bottom: 0; flex-wrap: nowrap; gap: 8px; padding: 6px 12px; overflow-x: auto; overflow-y: hidden; }
+.ed-head > * { flex: 0 0 auto; }
+.ed-head .brand { color: #fff; font-size: 16px; gap: 6px; }
+.ed-head .brand span { background: transparent; color: #fff; }
+.ed-title { color: #fff; border-color: #6b655f; max-width: 230px; padding: 4px 8px; font-size: 13px; }
+.ed-status { color: #f5b95f; min-width: 0; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.ed-head .ib.hd { color: #d8d3cd; } .ed-head .ib.hd:hover { background: #46413d; color: #fff; }
+.ed-lastsave { color: #c9c4be; font-size: 11.5px; } .ed-lastsave b { color: #fff; font-weight: 500; }
+.ed-head .chip { background: #46413d; border-color: #6b655f; color: #e8e5e1; padding: 2px 9px; font-size: 11.5px; }
+.ed-head .chip.warn { background: #5a4420; border-color: #c98c2b; color: #ffd28a; }
+.ed-head .chip.ok { background: #274433; border-color: #4f9a6c; color: #a8e0bc; }
+.ed-actions { flex-wrap: nowrap; gap: 4px; margin-inline-start: auto; }
+.ed-head .btn.ghost { color: #f1efec; border-color: #6b655f; background: transparent; padding: 4px 9px; font-size: 12.5px; }
+.ed-head .btn.ghost:hover { background: #46413d; border-color: #8a837b; }
+.ed-head .btn.sm { padding: 4px 9px; font-size: 12.5px; }
+@media (max-width: 1560px) { .ed-lastsave .lv { display: none; } .ed-title { max-width: 150px; } }
+@media (max-width: 1280px) { .ed-lastsave { display: none; } }
+@media (max-width: 1560px) { .ed-title { max-width: 110px; } .ed-head .btn.ghost, .ed-head .btn.sm { padding: 4px 6px; font-size: 12px; } .ed-actions { gap: 3px; } .ed-head { gap: 6px; } }

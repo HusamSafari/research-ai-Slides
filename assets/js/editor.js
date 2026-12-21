@@ -147,7 +147,7 @@
   var lastVerTime = null;
   function updLast(n) {
     var e = $('#lastsave'); if (!e) return; if (n != null) updLast.n = n; n = updLast.n;
-    e.innerHTML = lastSavedAt ? t('savedAt') + ': <b>' + fmtTime(lastSavedAt) + '</b> · ' + t('lastVer') + ': <b>' + fmtTime(lastVerTime || lastSavedAt) + '</b>' + (n ? ' (' + t('verNo') + ' ' + n + ')' : '') : t('notSaved');
+    e.innerHTML = lastSavedAt ? t('savedAt') + ': <b>' + fmtTime(lastSavedAt) + '</b><span class="lv"> · ' + t('lastVer') + ': <b>' + fmtTime(lastVerTime || lastSavedAt) + '</b>' + (n ? ' (' + t('verNo') + ' ' + n + ')' : '') + '</span>' : t('notSaved');
   }
   function openVersions() {
     vlist(deck.slug).then(function (list) {
@@ -199,7 +199,7 @@
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
         deck.slides = deck.slides && deck.slides.length ? deck.slides : [blankSlide('slide-1')];
         renderAll(); status(draft ? t('draft') : t('published'));
-        updChips(); bkInit();
+        updChips(); bkInit(); updLast(0);
         vlist(deck.slug).then(function (l) {
           if (l.length) { lastSavedAt = l[0].at; lastVerTime = l[0].at; lastVerId = l[0].id; lastVerAt = 0; updLast(l.length); }
           else if (draft) vadd(deck, t('verStart'), true).then(function () { lastSavedAt = Date.now(); updLast(1); });
