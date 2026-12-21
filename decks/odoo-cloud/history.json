@@ -1,24 +1,26 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "aca13a25abe8",
+    "agenda": "7825600c8c99",
     "nile": "61bacd43d650",
     "owner-wish": "d30b7fd47913",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
     "options": "aba69e658366",
-    "cloud-what": "26430fe6079d",
-    "cloud-terms": "2683768baba4",
-    "cloud-types": "171acfa7db53",
-    "cloud-where": "72b9ddbe44d5",
-    "cloud-cost": "c39759c5497d",
-    "cloud-stats": "9e69d631b2a3",
-    "cloud-cases": "3b115a41d1bb",
+    "cloud-what": "6b6300103bdb",
+    "cloud-glossary": "7f289f81faee",
+    "cloud-terms": "cc3e57defbed",
+    "cloud-types": "532bb3b97006",
+    "cloud-where": "ce24366b9b42",
+    "cloud-cost": "f7b4c453aeb0",
+    "cloud-stats": "c2f1e6d0b0f1",
+    "cloud-cases": "0cc5b6724084",
     "cloud-cons": "a7ae6329a4fd",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
     "odoo-who": "8862cbcc53d7",
     "odoo-numbers": "4fe99ee7c304",
+    "odoo-glossary": "2de59d8bf670",
     "pricing": "e90442cd90ff",
     "local-scm": "27e38b1ca952",
     "code": "4a465515c826",
@@ -47,6 +49,7 @@
     "need": "لماذا بحثت النيل عن حل؟",
     "options": "الحلول المتاحة",
     "cloud-what": "ما السحابة؟",
+    "cloud-glossary": "مصطلحات السحابة",
     "cloud-terms": "IaaS وPaaS وSaaS",
     "cloud-types": "أنواع السحابة",
     "cloud-where": "أنواع السحابة ومكان البيانات",
@@ -58,6 +61,7 @@
     "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
     "odoo-who": "من هي Odoo؟",
     "odoo-numbers": "Odoo بالأرقام",
+    "odoo-glossary": "مصطلحات Odoo",
     "pricing": "لماذا Odoo؟",
     "local-scm": "Odoo في سلسلة الإمداد المحلية",
     "code": "الحركة داخل النظام",
@@ -78,6 +82,72 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:57Z",
+      "note": "Add cloud and Odoo glossary slides, renumber agenda",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 8,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 10,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 11,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 14,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-glossary",
+          "n": 21,
+          "title": "مصطلحات Odoo"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:51Z",
       "note": "owner-wish polish",

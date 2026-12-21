@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 37,
+      "slides": 39,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 194,
+      "changes": 204,
       "lastChange": {
-        "date": "2026-12-21T13:51Z",
-        "count": 1,
-        "slide": "owner-wish",
-        "n": 4,
-        "title": "حلم المدير",
+        "date": "2026-12-21T13:57Z",
+        "count": 10,
+        "slide": "agenda",
+        "n": 2,
+        "title": "خريطة العرض: الرحلة في 6 محطات",
         "action": "edited"
       }
     }
