@@ -14,13 +14,13 @@
     "cloud-where": "a2e2243e0fe1",
     "cloud-cost": "d656ecf2ebc9",
     "cloud-stats": "1a1663f4f782",
-    "cloud-cases": "7649ad6f9ba0",
+    "cloud-cases": "052e7e6eca93",
     "cloud-backup": "584a19874584",
     "cloud-benefits-1": "528fd320ce75",
     "cloud-benefits-2": "6d351782cb15",
     "cloud-benefits-3": "10800e255be7",
-    "cloud-cons": "741fb518e8eb",
-    "cloud-cons-2": "5843b216f206",
+    "cloud-cons": "d5fa24496044",
+    "cloud-cons-2": "92ce30faafe8",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
     "odoo-who": "8862cbcc53d7",
@@ -100,6 +100,30 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:31Z",
+      "note": "cases AWS redesign; cons slides: white Nile card + red circle",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 20,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons-2",
+          "n": 21,
+          "title": "مصطلحات عيوب السحابة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:29Z",
       "note": "agenda cloud list",
