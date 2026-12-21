@@ -14,13 +14,13 @@
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 143,
+      "changes": 145,
       "lastChange": {
-        "date": "2026-12-21T12:18Z",
+        "date": "2026-12-21T12:27Z",
         "count": 1,
-        "slide": "agenda",
-        "n": 2,
-        "title": "خريطة العرض: الرحلة في 6 محطات",
+        "slide": "cover",
+        "n": 1,
+        "title": "Odoo والمنصات السحابية",
         "action": "edited"
       }
     }
