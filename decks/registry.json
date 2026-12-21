@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 27,
+      "slides": 31,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 149,
+      "changes": 158,
       "lastChange": {
-        "date": "2026-12-21T13:21Z",
-        "count": 3,
-        "slide": "nile",
-        "n": 3,
-        "title": "شركة النيل",
+        "date": "2026-12-21T13:29Z",
+        "count": 4,
+        "slide": "shots-po",
+        "n": 27,
+        "title": "لقطات Odoo: الشراء والاستلام",
         "action": "edited"
       }
     }

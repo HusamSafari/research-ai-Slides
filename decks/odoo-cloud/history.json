@@ -1,7 +1,7 @@
 {
   "hashes": {
     "cover": "41c38d11c98e",
-    "agenda": "bd2e0acfb780",
+    "agenda": "b6687103ee77",
     "nile": "61bacd43d650",
     "before": "55910486a608",
     "need": "a64f779dc17f",
@@ -26,6 +26,10 @@
     "map": "7d9f7949625e",
     "decide": "5c359654ac2d",
     "conclusion": "982ede2f3bcb",
+    "shots-po": "c73f77920949",
+    "shots-transfer": "2ffe26c80798",
+    "shots-pos": "318f9db37c9e",
+    "refs": "daa907fde2b2",
     "thanks": "8ea3f02b90e1"
   },
   "titles": {
@@ -55,9 +59,79 @@
     "map": "خريطة 50 منصة",
     "decide": "متى أغيّر النظام؟",
     "conclusion": "الخلاصة",
+    "shots-po": "لقطات Odoo: الشراء والاستلام",
+    "shots-transfer": "لقطات Odoo: التحويل وإعادة الطلب",
+    "shots-pos": "لقطة الكاشير",
+    "refs": "المراجع",
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:29Z",
+      "note": "Screenshot slides layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "shots-po",
+          "n": 27,
+          "title": "لقطات Odoo: الشراء والاستلام"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-transfer",
+          "n": 28,
+          "title": "لقطات Odoo: التحويل وإعادة الطلب"
+        },
+        {
+          "action": "edited",
+          "slide": "shots-pos",
+          "n": 29,
+          "title": "لقطة الكاشير"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 30,
+          "title": "المراجع"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:28Z",
+      "note": "Added Odoo screenshots (3 slides) and references slide",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "shots-po",
+          "n": 27,
+          "title": "لقطات Odoo: الشراء والاستلام"
+        },
+        {
+          "action": "added",
+          "slide": "shots-transfer",
+          "n": 28,
+          "title": "لقطات Odoo: التحويل وإعادة الطلب"
+        },
+        {
+          "action": "added",
+          "slide": "shots-pos",
+          "n": 29,
+          "title": "لقطة الكاشير"
+        },
+        {
+          "action": "added",
+          "slide": "refs",
+          "n": 30,
+          "title": "المراجع"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:21Z",
       "note": "Brand renamed to MBA Slides",
