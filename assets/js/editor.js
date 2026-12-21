@@ -445,6 +445,16 @@
   function saveNow() { save(true, true); }
   $('#savenow').onclick = saveNow;
   fmtShow(null);
+  // show / hide the side panels (remembered)
+  function panels() {
+    var b = document.querySelector('.ed-body'), hl = I.store('slides.hideList') === '1', hp = I.store('slides.hideProps') === '1';
+    b.classList.toggle('hide-list', hl); b.classList.toggle('hide-props', hp);
+    $('#tg-list').classList.toggle('on', !hl); $('#tg-props').classList.toggle('on', !hp);
+    fit();
+  }
+  $('#tg-list').onclick = function () { I.store('slides.hideList', I.store('slides.hideList') === '1' ? '0' : '1'); panels(); };
+  $('#tg-props').onclick = function () { I.store('slides.hideProps', I.store('slides.hideProps') === '1' ? '0' : '1'); panels(); };
+  panels();
 
   function setEditMode(v) {
     editMode = v; I.store('slides.editMode', v ? '1' : '0');

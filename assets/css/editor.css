@@ -183,3 +183,13 @@ textarea.code:focus { outline: 2px solid var(--ui-brass); outline-offset: 0; }
 .ed-head .chip { background: #365558; border-color: #5b7b7e; color: #e6f0f1; }
 .ed-head .chip.warn { background: #5a4420; border-color: #c98c2b; color: #ffd28a; }
 .ed-head .chip.ok { background: #2c5a47; border-color: #5fae82; color: #b6ecc8; }
+
+/* collapsible side panels */
+.ed-body { grid-template-columns: var(--cl, 230px) 1fr var(--cp, 360px); }
+.ed-body.hide-list { --cl: 0px; } .ed-body.hide-props { --cp: 0px; }
+.ed-body.hide-list .ed-list, .ed-body.hide-props .ed-props { visibility: hidden; overflow: hidden; border: 0; }
+.ed-fmt .panels { margin-inline-start: auto; padding: 0; }
+.ed-fmt .fmt-hint { margin-inline-start: 0; }
+.ib.on.pl, .ib.on.pr { background: transparent; }
+html[dir=rtl] .ib.pl svg, html[dir=rtl] .ib.pr svg { transform: scaleX(-1); }
+@media (max-width: 1100px) { .ed-body { --cl: 170px; --cp: 300px; } .ed-body.hide-list { --cl: 0px; } .ed-body.hide-props { --cp: 0px; } }
