@@ -12,7 +12,7 @@
     "cloud-terms": "1bb2a4a3c30a",
     "cloud-types": "c00efbdc10a3",
     "cloud-where": "b9c538ccd692",
-    "cloud-cost": "5212139e6e5c",
+    "cloud-cost": "084fea6b302d",
     "cloud-stats": "1dc833857e62",
     "cloud-cases": "b0d4322c1d9e",
     "cloud-backup": "a0aead792520",
@@ -100,6 +100,30 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:59Z",
+      "note": "cloud-cost layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T15:59Z",
+      "note": "cloud-cost: LTR time axis, scale-aware costs up to 1000 users, 3 options",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:35Z",
       "note": "cloud-backup image fit",
