@@ -1,63 +1,237 @@
 {
   "hashes": {
-    "cover": "6a466caa4f00",
-    "agenda": "7a65c9efa005",
-    "nile": "bbcd25214347",
-    "before": "264b0ef1969e",
-    "need": "619efec8402f",
-    "options": "925596a37657",
-    "cloud-what": "b56e4814eaa2",
-    "cloud-terms": "5483a756d9e0",
-    "cloud-cost": "00eab6db1574",
-    "cloud-where": "02f185b5d3ba",
-    "cloud-cons": "423a8abf6e93",
-    "erp": "aa062926010f",
-    "compare": "06d3fb3d0ea4",
-    "pricing": "be6e021932d4",
-    "local-scm": "8aead69602e6",
-    "code": "bc2ef3d6d7cc",
-    "after": "6e29fd71f8ec",
-    "dashboard": "e086b3d32b33",
-    "odoo-cons": "06112b6e958e",
-    "community": "d5fc45a64dc5",
-    "global": "9178558dec34",
-    "functions": "b7f273999095",
-    "compare-global": "c888a60d594e",
-    "map": "0bb631ec8b1b",
-    "decide": "3fece059aa7a",
-    "conclusion": "1c4d2bdc0c36",
+    "cover": "8d5a2f824cb3",
+    "agenda": "ce796671dc00",
+    "nile": "11d6b7057846",
+    "before": "55910486a608",
+    "need": "7494a844373c",
+    "options": "dd919f7b3a7a",
+    "cloud-what": "fda93ffda6c9",
+    "cloud-terms": "1ed60c844fc0",
+    "cloud-cost": "9351d69b8c04",
+    "cloud-where": "1f81f5442882",
+    "cloud-cons": "a7ae6329a4fd",
+    "erp": "0e6c9a854f90",
+    "compare": "db6109064c2c",
+    "pricing": "e90442cd90ff",
+    "local-scm": "aa8e993e0679",
+    "code": "4a465515c826",
+    "after": "57f24d471086",
+    "dashboard": "ee6017862df8",
+    "odoo-cons": "772546d6af2f",
+    "community": "fde1e2174196",
+    "global": "a69c4d694884",
+    "functions": "927b36694a2c",
+    "compare-global": "525e42fcf197",
+    "map": "7d9f7949625e",
+    "decide": "5c359654ac2d",
+    "conclusion": "982ede2f3bcb",
     "thanks": "8ea3f02b90e1"
   },
   "titles": {
     "cover": "Odoo والمنصات السحابية",
     "agenda": "خريطة العرض: الرحلة في 6 محطات",
     "nile": "شركة النيل",
-    "before": "قبل الكلاود — داشبورد",
-    "need": "ليه النيل بدأت تدور على حل؟",
+    "before": "قبل السحابة — داشبورد",
+    "need": "لماذا بحثت النيل عن حل؟",
     "options": "الحلول المتاحة",
-    "cloud-what": "يعني إيه كلاود",
+    "cloud-what": "ما السحابة؟",
     "cloud-terms": "IaaS وPaaS وSaaS",
-    "cloud-cost": "الكلاود بالأرقام",
-    "cloud-where": "أنواع الكلاود ومكان البيانات",
-    "cloud-cons": "عيوب الكلاود",
-    "erp": "يعني إيه ERP",
-    "compare": "المقارنة: Odoo ولا ERPNext ولا Oracle ولا SAP",
-    "pricing": "ليه Odoo: السعر",
+    "cloud-cost": "السحابة بالأرقام",
+    "cloud-where": "أنواع السحابة ومكان البيانات",
+    "cloud-cons": "عيوب السحابة",
+    "erp": "ما نظام ERP؟",
+    "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
+    "pricing": "لماذا Odoo؟",
     "local-scm": "Odoo في سلسلة الإمداد المحلية",
-    "code": "البيعة جوه النظام",
-    "after": "بعد الكلاود — داشبورد",
+    "code": "الحركة داخل النظام",
+    "after": "بعد السحابة — داشبورد",
     "dashboard": "داشبورد صاحب الشركة",
     "odoo-cons": "عيوب Odoo على النيل",
     "community": "المجتمع",
-    "global": "لو النيل قررت تستورد",
+    "global": "إذا قررت النيل الاستيراد",
     "functions": "15 وظيفة",
-    "compare-global": "Odoo قدام العالميين",
+    "compare-global": "Odoo أمام الأنظمة العالمية",
     "map": "خريطة 50 منصة",
-    "decide": "إمتى أغيّر؟",
+    "decide": "متى أغيّر النظام؟",
     "conclusion": "الخلاصة",
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T11:51Z",
+      "note": "مراجعة اللغة (تكملة): عنوان قسم «قبل السحابة» في شريحة الداشبورد",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة — داشبورد"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T11:48Z",
+      "note": "مراجعة اللغة: نصوص الشرائح بالعربية الفصحى المبسطة، وحذف أي تعليمات من على الشرائح",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        },
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 5,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 6,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 7,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 8,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 9,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 10,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 11,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "erp",
+          "n": 12,
+          "title": "ما نظام ERP؟"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 13,
+          "title": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP"
+        },
+        {
+          "action": "edited",
+          "slide": "pricing",
+          "n": 14,
+          "title": "لماذا Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "local-scm",
+          "n": 15,
+          "title": "Odoo في سلسلة الإمداد المحلية"
+        },
+        {
+          "action": "edited",
+          "slide": "code",
+          "n": 16,
+          "title": "الحركة داخل النظام"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 17,
+          "title": "بعد السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "dashboard",
+          "n": 18,
+          "title": "داشبورد صاحب الشركة"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-cons",
+          "n": 19,
+          "title": "عيوب Odoo على النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "community",
+          "n": 20,
+          "title": "المجتمع"
+        },
+        {
+          "action": "edited",
+          "slide": "global",
+          "n": 21,
+          "title": "إذا قررت النيل الاستيراد"
+        },
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 22,
+          "title": "15 وظيفة"
+        },
+        {
+          "action": "edited",
+          "slide": "compare-global",
+          "n": 23,
+          "title": "Odoo أمام الأنظمة العالمية"
+        },
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 24,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "edited",
+          "slide": "decide",
+          "n": 25,
+          "title": "متى أغيّر النظام؟"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 26,
+          "title": "الخلاصة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T11:07Z",
       "note": "خريطة العرض بقت بتتبني من الشرايح الفعلية (أرقامها وعناوينها) وبتودّي لأي شريحة بالضغط",

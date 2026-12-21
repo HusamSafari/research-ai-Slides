@@ -12,7 +12,7 @@
       editText: '✎ تعديل النص بالضغط', textSaved: 'اتعدّل النص', textNotFound: 'النص ده متكرر أو بيتكوّن من الكود — عدّله من تبويب HTML أو JavaScript',
       slideLog: 'سجل التغييرات لهذه الشريحة', logAdded: 'اتضافت', logEdited: 'اتعدّلت', logRemoved: 'اتشالت', logNone: 'مفيش تغييرات مسجّلة لسه.',
       changes: 'سجل التغييرات', lastChange: 'آخر تعديل', slideN: 'الشريحة', allSlides: 'كل الشرايح', changesOf: 'سجل تغييرات', changeCount: 'تغيير',
-      gateTitle: 'ادخل كلمة السر', gateHint: 'المنصة دي خاصة. اكتب كلمة السر عشان تكمل.', gatePass: 'كلمة السر', gateEnter: 'دخول', gateWrong: 'كلمة السر غلط',
+      gateTitle: 'ادخل كلمة السر', gateHint: 'هذه المنصة خاصة. اكتب كلمة السر للمتابعة.', gatePass: 'كلمة السر', gateEnter: 'دخول', gateWrong: 'كلمة السر غير صحيحة',
       download: 'تنزيل', dlPdf: 'PDF', dlPdfHint: 'ملف PDF — صفحة لكل شريحة', dlPptx: 'PowerPoint (.pptx)', dlPptxHint: 'يفتح في PowerPoint وKeynote، مع ملاحظات المقدم',
       dlGoogle: 'Google Slides', dlGoogleHint: 'يترفع على Google Drive ويتحوّل لعرض Google Slides', dlGoogleHintFile: 'ملف .pptx جاهز تفتحه في Google Slides',
       dlPrint: 'طباعة / حفظ PDF من المتصفح', dlPrintHint: 'نص حقيقي قابل للتحديد', dlHtmlHint: 'ملف HTML واحد يشتغل من غير نت',

@@ -43,7 +43,7 @@
     g.innerHTML = '<form class="sg-card" autocomplete="off">' +
       '<div class="sg-brand"><img src="' + root + 'assets/img/favicon.svg" alt=""><span>Slides</span></div>' +
       '<span class="sg-kick">منطقة خاصة · Private</span>' +
-      '<h1>ادخل كلمة السر</h1><p>المنصة دي خاصة. اكتب كلمة السر عشان تكمل.</p>' +
+      '<h1>ادخل كلمة السر</h1><p>هذه المنصة خاصة. اكتب كلمة السر للمتابعة.</p>' +
       '<label>كلمة السر · Password<input type="password" inputmode="numeric" autofocus></label>' +
       '<button type="submit">دخول · Enter</button><div class="sg-err" role="alert"></div>' +
       '<div class="sg-foot">Slides · static presentations</div></form>';
@@ -57,7 +57,7 @@
         store.set(h); H.classList.remove('gate-locked'); g.remove(); css.remove();
         window.dispatchEvent(new Event('resize'));
       } else {
-        err.textContent = 'كلمة السر غلط · Wrong password'; inp.select();
+        err.textContent = 'كلمة السر غير صحيحة · Wrong password'; inp.select();
         f.classList.remove('sg-shake'); void f.offsetWidth; f.classList.add('sg-shake');
       }
     };
