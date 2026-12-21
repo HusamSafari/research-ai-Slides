@@ -1,7 +1,7 @@
 {
   "hashes": {
     "cover": "c7fb09bb27b9",
-    "agenda": "89a7264e0e6f",
+    "agenda": "10ee8b76f3bd",
     "nile": "61bacd43d650",
     "before": "034b36543bb8",
     "need": "62bdd46e8eff",
@@ -16,6 +16,8 @@
     "cloud-cons": "a7ae6329a4fd",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
+    "odoo-who": "8862cbcc53d7",
+    "odoo-numbers": "4fe99ee7c304",
     "pricing": "e90442cd90ff",
     "local-scm": "aa8e993e0679",
     "code": "4a465515c826",
@@ -32,7 +34,7 @@
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
     "shots-pos": "318f9db37c9e",
-    "refs": "e91eaa234cd0",
+    "refs": "d7023f667ee9",
     "thanks": "8ea3f02b90e1"
   },
   "titles": {
@@ -52,6 +54,8 @@
     "cloud-cons": "عيوب السحابة",
     "erp": "ما نظام ERP؟",
     "compare": "المقارنة: Odoo أم ERPNext أم Oracle أم SAP",
+    "odoo-who": "من هي Odoo؟",
+    "odoo-numbers": "Odoo بالأرقام",
     "pricing": "لماذا Odoo؟",
     "local-scm": "Odoo في سلسلة الإمداد المحلية",
     "code": "الحركة داخل النظام",
@@ -72,6 +76,54 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:47Z",
+      "note": "Odoo slides wording",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "odoo-who",
+          "n": 17,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 18,
+          "title": "Odoo بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T13:47Z",
+      "note": "Add Odoo company profile and numbers slides before the choice slide",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-who",
+          "n": 17,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-numbers",
+          "n": 18,
+          "title": "Odoo بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 35,
+          "title": "المراجع"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T13:43Z",
       "note": "Agenda numbering, refs layout",

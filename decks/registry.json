@@ -9,18 +9,18 @@
       "category": "ماجستير",
       "lang": "ar",
       "dir": "rtl",
-      "slides": 34,
+      "slides": 36,
       "thumbnail": "",
       "updated": "2026-12-20",
       "flags": 0,
       "order": 1,
-      "changes": 182,
+      "changes": 188,
       "lastChange": {
-        "date": "2026-12-21T13:43Z",
+        "date": "2026-12-21T13:47Z",
         "count": 2,
-        "slide": "agenda",
-        "n": 2,
-        "title": "خريطة العرض: الرحلة في 6 محطات",
+        "slide": "odoo-who",
+        "n": 17,
+        "title": "من هي Odoo؟",
         "action": "edited"
       }
     }
