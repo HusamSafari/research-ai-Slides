@@ -40,7 +40,7 @@
     var lang = deck.lang || 'ar', dir = deck.dir || (lang === 'ar' ? 'rtl' : 'ltr');
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = R.plainTitle({ title: deck.title }) + ' — Slides';
+    document.title = R.plainTitle({ title: deck.title }) + ' — MBA Slides';
     var reveal = $('.reveal');
     reveal.classList.add('sl');
     reveal.setAttribute('dir', dir);

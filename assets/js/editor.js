@@ -214,7 +214,7 @@
     document.querySelectorAll('[data-tt]').forEach(function (e) { e.title = t(e.dataset.tt); });
   }
   function renderAll() {
-    $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — Slides';
+    $('#deck-title').textContent = deck.title + '  ·  ' + deck.slug; document.title = deck.title + ' — MBA Slides';
     renderList(); renderPreview(); renderPanel();
   }
   function thumb(i) {
@@ -407,23 +407,24 @@
     if (f.size > max) { alert(t('insBig')); return; }
     var r = new FileReader(); r.onload = function () { cb(String(r.result)); }; r.readAsDataURL(f);
   }
-  $('#ins-img').onclick = function () { $('#ins-img-file').click(); };
-  $('#ins-img-file').onchange = function (e) {
-    var f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    readFile(f, 6 * 1048576, function (url) {
-      var im = new Image(); im.onload = function () {
-        var k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  function insertImageFile(f) {
+    readFile(f, 12 * 1048576, function (url) {
+      var im = new Image(); im.onerror = function () { alert(t('insImgFail')); };
+      im.onload = function () {
+        var k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         var out = /png|svg|gif|webp/.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.86);
-        var w = Math.min(420, c.width);
-        sendInsert('<img src="' + out + '" alt="" style="position:absolute;' + POS(insN++ % 6) + ';width:' + w + 'px;height:auto;border-radius:8px">');
+        sendInsert('<img src="' + out + '" alt="" style="position:absolute;' + POS(insN++ % 6) + ';width:' + Math.min(420, c.width) + 'px;height:auto;border-radius:8px">');
       };
       im.src = url;
     });
-  };
+  }
+  $('#ins-img').onclick = function () { $('#ins-img-file').click(); };
+  $('#ins-img-file').onchange = function (e) { var f = e.target.files[0]; e.target.value = ''; if (f) insertImageFile(f); };
   $('#ins-file').onclick = function () { $('#ins-file-file').click(); };
   $('#ins-file-file').onchange = function (e) {
     var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (/^image\//.test(f.type)) { insertImageFile(f); return; }
     readFile(f, 1.5 * 1048576, function (url) {
       var kb = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
       sendInsert('<a href="' + url + '" download="' + R.esc(f.name) + '" style="position:absolute;' + POS(insN++ % 6) + ';display:inline-flex;gap:10px;align-items:center;padding:10px 18px;border-radius:999px;background:#f1f3f4;color:#1a56c4;font-size:20px;text-decoration:none">📎 ' + R.esc(f.name) + ' <small style="color:#5f6368;font-size:14px">' + kb + '</small></a>');

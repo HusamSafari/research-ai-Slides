@@ -41,7 +41,7 @@
   function show() {
     var g = document.createElement('div'); g.id = 'slides-gate';
     g.innerHTML = '<form class="sg-card" autocomplete="off">' +
-      '<div class="sg-brand"><img src="' + root + 'assets/img/favicon.svg" alt=""><span>Slides</span></div>' +
+      '<div class="sg-brand"><img src="' + root + 'assets/img/favicon.svg" alt=""><span>MBA Slides</span></div>' +
       '<span class="sg-kick">منطقة خاصة · Private</span>' +
       '<h1>ادخل كلمة السر</h1><p>هذه المنصة خاصة. اكتب كلمة السر للمتابعة.</p>' +
       '<label>كلمة السر · Password<input type="password" inputmode="numeric" autofocus></label>' +

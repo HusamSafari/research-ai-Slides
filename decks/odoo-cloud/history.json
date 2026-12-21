@@ -2,9 +2,9 @@
   "hashes": {
     "cover": "41c38d11c98e",
     "agenda": "bd2e0acfb780",
-    "nile": "11d6b7057846",
+    "nile": "61bacd43d650",
     "before": "55910486a608",
-    "need": "7494a844373c",
+    "need": "a64f779dc17f",
     "options": "dd919f7b3a7a",
     "cloud-what": "fda93ffda6c9",
     "cloud-terms": "1ed60c844fc0",
@@ -17,7 +17,7 @@
     "local-scm": "aa8e993e0679",
     "code": "4a465515c826",
     "after": "57f24d471086",
-    "dashboard": "ee6017862df8",
+    "dashboard": "eebca5aa98ea",
     "odoo-cons": "772546d6af2f",
     "community": "fde1e2174196",
     "global": "a69c4d694884",
@@ -58,6 +58,30 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T13:21Z",
+      "note": "Brand renamed to MBA Slides",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 5,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "dashboard",
+          "n": 18,
+          "title": "داشبورد صاحب الشركة"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T12:28Z",
       "note": "الغلاف: نقل شعار الأكاديمية إلى اليسار",

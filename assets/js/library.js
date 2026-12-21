@@ -9,7 +9,7 @@
     document.documentElement.lang = I.lang; document.documentElement.dir = I.dir();
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
     document.getElementById('q').placeholder = t('search');
-    document.title = 'Slides — ' + t('library');
+    document.title = 'MBA Slides — ' + t('library');
   }
 
   // last change of the deck: when, and which slide (from decks/registry.json → lastChange)

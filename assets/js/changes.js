@@ -17,7 +17,7 @@
   function render() {
     applyLang();
     document.getElementById('deck-name').textContent = deck ? deck.title : slug;
-    document.title = 'Slides — ' + t('changes') + ' — ' + (deck ? deck.title : slug);
+    document.title = 'MBA Slides — ' + t('changes') + ' — ' + (deck ? deck.title : slug);
     var ids = deck ? deck.slides.map(function (s, i) { return [s.id, (i + 1) + '. ' + R.plainTitle(s)]; }) : [];
     var sel = document.getElementById('slide-filter');
     sel.innerHTML = '<option value="">' + t('allSlides') + '</option>' + ids.map(function (x) { return '<option value="' + R.esc(x[0]) + '"' + (x[0] === only ? ' selected' : '') + '>' + R.esc(x[1]) + '</option>'; }).join('');
