@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="assets/js/gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides — سجل التغييرات</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/slides.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app library">
+<header class="app-head">
+  <a class="brand" href="./" aria-label="Slides"><img src="assets/img/favicon.svg" alt="" width="34" height="34"><span>Slides</span></a>
+  <p class="tagline" data-t="tagline"></p>
+  <nav class="head-actions">
+    <a class="btn ghost" href="./" data-t="home"></a>
+    <button class="btn ghost" type="button" id="lang-switch" data-t="langSwitch"></button>
+  </nav>
+</header>
+<main class="lib changes">
+  <div class="lib-tools">
+    <div><span class="ch-kick" data-t="changesOf"></span><h1 id="deck-name"></h1></div>
+    <select id="slide-filter" aria-label="slide"></select>
+  </div>
+  <div class="ch-sum" id="summary"></div>
+  <ol class="ch-list" id="list" aria-live="polite"></ol>
+</main>
+<footer class="app-foot">Slides · <span dir="ltr">node tools/slides.mjs sync</span></footer>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/changes.js"></script>
+</body>
+</html>

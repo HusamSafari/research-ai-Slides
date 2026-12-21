@@ -12,6 +12,22 @@
     document.title = 'Slides — ' + t('library');
   }
 
+  // last change of the deck: when, and which slide (from decks/registry.json → lastChange)
+  var ACT = { added: 'logAdded', edited: 'logEdited', removed: 'logRemoved' };
+  function when(iso) {
+    try { return new Date(iso).toLocaleString(I.lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; }
+  }
+  function changeLine(d) {
+    var c = d.lastChange, href = 'changes.html?deck=' + encodeURIComponent(d.slug);
+    if (!c) return d.updated ? '<div class="deck-change"><span>' + t('lastChange') + ': ' + R.esc(d.updated) + '</span></div>' : '';
+    var slide = (c.n ? t('slideN') + ' ' + c.n + ' · ' : '') + R.esc(c.title) + (c.count > 1 ? ' <em>+' + (c.count - 1) + '</em>' : '');
+    return '<div class="deck-change">' +
+      '<div class="dc-row"><span class="dc-k">' + t('lastChange') + '</span><time datetime="' + R.esc(c.date) + '">' + R.esc(when(c.date)) + '</time></div>' +
+      '<div class="dc-row"><span class="dc-tag dc-' + R.esc(c.action) + '">' + t(ACT[c.action]) + '</span>' +
+        (c.action === 'removed' ? '<span class="dc-slide">' + slide + '</span>' : '<a class="dc-slide" href="decks/' + encodeURIComponent(d.slug) + '/#/' + encodeURIComponent(c.slide) + '">' + slide + '</a>') + '</div>' +
+      '<a class="dc-log" href="' + href + '">' + t('changes') + ' (' + (d.changes || 0) + ') ←</a></div>';
+  }
+
   function card(d) {
     var thumb = d.thumbnail
       ? '<img src="' + R.esc(d.thumbnail) + '" alt="" loading="lazy">'
@@ -26,8 +42,8 @@
         '<div class="deck-actions">' +
           '<a class="btn" href="decks/' + encodeURIComponent(d.slug) + '/">' + t('open') + '</a>' +
           '<a class="btn ghost" href="editor.html?deck=' + encodeURIComponent(d.slug) + '">' + t('edit') + '</a>' +
-          '<span class="deck-meta">' + (d.lang === 'ar' ? 'AR · RTL' : 'EN · LTR') + (d.updated ? ' · ' + R.esc(d.updated) : '') + '</span>' +
-        '</div></div></article>';
+          '<span class="deck-meta">' + (d.lang === 'ar' ? 'AR · RTL' : 'EN · LTR') + '</span>' +
+        '</div>' + changeLine(d) + '</div></article>';
   }
 
   function render() {

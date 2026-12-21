@@ -107,3 +107,9 @@ textarea.code:focus { outline: 2px solid var(--ui-brass); outline-offset: 0; }
 [hidden] { display: none !important; }
 .ed-list-head { flex-wrap: wrap; gap: 6px; }
 .ed-list-actions { flex-wrap: wrap; }
+
+/* click-to-edit toggle + slide log */
+.ed-toggle.on { background: var(--ui-accent, #35596A); color: #fff; }
+.slide-log { font-size: 13px; color: #5A544E; max-height: 220px; overflow: auto; }
+.slide-log ol { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
+.slide-log span { color: #857E77; }

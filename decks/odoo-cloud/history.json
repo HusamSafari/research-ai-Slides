@@ -1,0 +1,776 @@
+{
+  "hashes": {
+    "cover": "6a466caa4f00",
+    "agenda": "7a65c9efa005",
+    "nile": "bbcd25214347",
+    "before": "264b0ef1969e",
+    "need": "619efec8402f",
+    "options": "925596a37657",
+    "cloud-what": "b56e4814eaa2",
+    "cloud-terms": "5483a756d9e0",
+    "cloud-cost": "00eab6db1574",
+    "cloud-where": "02f185b5d3ba",
+    "cloud-cons": "423a8abf6e93",
+    "erp": "aa062926010f",
+    "compare": "06d3fb3d0ea4",
+    "pricing": "be6e021932d4",
+    "local-scm": "8aead69602e6",
+    "code": "bc2ef3d6d7cc",
+    "after": "6e29fd71f8ec",
+    "dashboard": "e086b3d32b33",
+    "odoo-cons": "06112b6e958e",
+    "community": "d5fc45a64dc5",
+    "global": "9178558dec34",
+    "functions": "b7f273999095",
+    "compare-global": "c888a60d594e",
+    "map": "0bb631ec8b1b",
+    "decide": "3fece059aa7a",
+    "conclusion": "1c4d2bdc0c36",
+    "thanks": "8ea3f02b90e1"
+  },
+  "titles": {
+    "cover": "Odoo والمنصات السحابية",
+    "agenda": "خريطة العرض: الرحلة في 6 محطات",
+    "nile": "شركة النيل",
+    "before": "قبل الكلاود — داشبورد",
+    "need": "ليه النيل بدأت تدور على حل؟",
+    "options": "الحلول المتاحة",
+    "cloud-what": "يعني إيه كلاود",
+    "cloud-terms": "IaaS وPaaS وSaaS",
+    "cloud-cost": "الكلاود بالأرقام",
+    "cloud-where": "أنواع الكلاود ومكان البيانات",
+    "cloud-cons": "عيوب الكلاود",
+    "erp": "يعني إيه ERP",
+    "compare": "المقارنة: Odoo ولا ERPNext ولا Oracle ولا SAP",
+    "pricing": "ليه Odoo: السعر",
+    "local-scm": "Odoo في سلسلة الإمداد المحلية",
+    "code": "البيعة جوه النظام",
+    "after": "بعد الكلاود — داشبورد",
+    "dashboard": "داشبورد صاحب الشركة",
+    "odoo-cons": "عيوب Odoo على النيل",
+    "community": "المجتمع",
+    "global": "لو النيل قررت تستورد",
+    "functions": "15 وظيفة",
+    "compare-global": "Odoo قدام العالميين",
+    "map": "خريطة 50 منصة",
+    "decide": "إمتى أغيّر؟",
+    "conclusion": "الخلاصة",
+    "thanks": "شكرًا"
+  },
+  "entries": [
+    {
+      "date": "2026-12-21T11:07Z",
+      "note": "خريطة العرض بقت بتتبني من الشرايح الفعلية (أرقامها وعناوينها) وبتودّي لأي شريحة بالضغط",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20T18:05Z",
+      "note": "داشبورد «قبل الكلاود»: مرحلتين (دفاتر / كمبيوتر + فلاشة ودونجل) واحتمالات المخاطر",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        },
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض"
+        },
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل الكلاود — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 6,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "local-scm",
+          "n": 15,
+          "title": "Odoo في سلسلة الإمداد المحلية"
+        },
+        {
+          "action": "edited",
+          "slide": "after",
+          "n": 17,
+          "title": "بعد الكلاود — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "conclusion",
+          "n": 26,
+          "title": "الخلاصة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20T17:47Z",
+      "note": "إعادة بناء العرض: تصميم Google Cloud وخط أخف وقصة شركة النيل الجديدة",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        },
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض"
+        },
+        {
+          "action": "added",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "added",
+          "slide": "before",
+          "n": 4,
+          "title": "قبل الكلاود — داشبورد"
+        },
+        {
+          "action": "added",
+          "slide": "need",
+          "n": 5,
+          "title": "ليه النيل بدأت تدور على حل؟"
+        },
+        {
+          "action": "added",
+          "slide": "options",
+          "n": 6,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 7,
+          "title": "يعني إيه كلاود"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-terms",
+          "n": 8,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-cost",
+          "n": 9,
+          "title": "الكلاود بالأرقام"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-where",
+          "n": 10,
+          "title": "أنواع الكلاود ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 11,
+          "title": "عيوب الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "erp",
+          "n": 12,
+          "title": "يعني إيه ERP"
+        },
+        {
+          "action": "edited",
+          "slide": "compare",
+          "n": 13,
+          "title": "المقارنة: Odoo ولا ERPNext ولا Oracle ولا SAP"
+        },
+        {
+          "action": "added",
+          "slide": "pricing",
+          "n": 14,
+          "title": "ليه Odoo: السعر"
+        },
+        {
+          "action": "added",
+          "slide": "local-scm",
+          "n": 15,
+          "title": "Odoo في سلسلة الإمداد المحلية"
+        },
+        {
+          "action": "added",
+          "slide": "code",
+          "n": 16,
+          "title": "البيعة جوه النظام"
+        },
+        {
+          "action": "added",
+          "slide": "after",
+          "n": 17,
+          "title": "بعد الكلاود — داشبورد"
+        },
+        {
+          "action": "added",
+          "slide": "dashboard",
+          "n": 18,
+          "title": "داشبورد صاحب الشركة"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-cons",
+          "n": 19,
+          "title": "عيوب Odoo على النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "community",
+          "n": 20,
+          "title": "المجتمع"
+        },
+        {
+          "action": "added",
+          "slide": "global",
+          "n": 21,
+          "title": "لو النيل قررت تستورد"
+        },
+        {
+          "action": "edited",
+          "slide": "functions",
+          "n": 22,
+          "title": "15 وظيفة"
+        },
+        {
+          "action": "added",
+          "slide": "compare-global",
+          "n": 23,
+          "title": "Odoo قدام العالميين"
+        },
+        {
+          "action": "edited",
+          "slide": "map",
+          "n": 24,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "edited",
+          "slide": "decide",
+          "n": 25,
+          "title": "إمتى أغيّر؟"
+        },
+        {
+          "action": "added",
+          "slide": "conclusion",
+          "n": 26,
+          "title": "الخلاصة"
+        },
+        {
+          "action": "edited",
+          "slide": "thanks",
+          "n": 27,
+          "title": "شكرًا"
+        },
+        {
+          "action": "removed",
+          "slide": "d1",
+          "n": null,
+          "title": "تعالوا نتعرف على شركة النيل"
+        },
+        {
+          "action": "removed",
+          "slide": "nile-map",
+          "n": null,
+          "title": "شركة النيل: من المورد للزبون"
+        },
+        {
+          "action": "removed",
+          "slide": "nile-q",
+          "n": null,
+          "title": "السؤال اللي هنجاوبه"
+        },
+        {
+          "action": "removed",
+          "slide": "d2",
+          "n": null,
+          "title": "شركة النيل قبل الكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "before-how",
+          "n": null,
+          "title": "قبل الكلاود: كانت بتشتغل إزاي؟"
+        },
+        {
+          "action": "removed",
+          "slide": "before-delay",
+          "n": null,
+          "title": "التأخير قبل الكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "before-server",
+          "n": null,
+          "title": "سيرفر في المقر"
+        },
+        {
+          "action": "removed",
+          "slide": "before-cons",
+          "n": null,
+          "title": "عيوب قبل الكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "d3",
+          "n": null,
+          "title": "طب يعني إيه كلاود؟"
+        },
+        {
+          "action": "removed",
+          "slide": "cloud-layers",
+          "n": null,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "removed",
+          "slide": "cloud-new",
+          "n": null,
+          "title": "الكلاود جاب إيه جديد"
+        },
+        {
+          "action": "removed",
+          "slide": "cloud-why",
+          "n": null,
+          "title": "ليه الناس اتجهت للكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "nile-after",
+          "n": null,
+          "title": "شركة النيل بعد الكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "nile-after-tbl",
+          "n": null,
+          "title": "قبل وبعد الكلاود"
+        },
+        {
+          "action": "removed",
+          "slide": "cloud-egypt",
+          "n": null,
+          "title": "الكلاود في مصر"
+        },
+        {
+          "action": "removed",
+          "slide": "d4",
+          "n": null,
+          "title": "من SAP لـ Odoo"
+        },
+        {
+          "action": "removed",
+          "slide": "erp-what",
+          "n": null,
+          "title": "يعني إيه ERP"
+        },
+        {
+          "action": "removed",
+          "slide": "timeline",
+          "n": null,
+          "title": "خط زمني"
+        },
+        {
+          "action": "removed",
+          "slide": "big-players",
+          "n": null,
+          "title": "الكبار ومش مناسبين للنيل"
+        },
+        {
+          "action": "removed",
+          "slide": "open-source",
+          "n": null,
+          "title": "يعني إيه مفتوح المصدر"
+        },
+        {
+          "action": "removed",
+          "slide": "d5",
+          "n": null,
+          "title": "Odoo في شركة النيل"
+        },
+        {
+          "action": "removed",
+          "slide": "odoo-eco",
+          "n": null,
+          "title": "Community وEnterprise وOCA"
+        },
+        {
+          "action": "removed",
+          "slide": "odoo-pricing",
+          "n": null,
+          "title": "تغيير الأسعار"
+        },
+        {
+          "action": "removed",
+          "slide": "calc",
+          "n": null,
+          "title": "حسبة شركة النيل"
+        },
+        {
+          "action": "removed",
+          "slide": "day",
+          "n": null,
+          "title": "يوم شغل مع Odoo"
+        },
+        {
+          "action": "removed",
+          "slide": "code-move",
+          "n": null,
+          "title": "البيعة جوه النظام"
+        },
+        {
+          "action": "removed",
+          "slide": "result",
+          "n": null,
+          "title": "النتيجة"
+        },
+        {
+          "action": "removed",
+          "slide": "d6",
+          "n": null,
+          "title": "نظرة نقدية"
+        },
+        {
+          "action": "removed",
+          "slide": "erp-vs-gscm",
+          "n": null,
+          "title": "ERP مقابل GSCM"
+        },
+        {
+          "action": "removed",
+          "slide": "is-gscm",
+          "n": null,
+          "title": "هل Odoo نظام GSCM"
+        },
+        {
+          "action": "removed",
+          "slide": "versions",
+          "n": null,
+          "title": "Odoo اتطور إزاي"
+        },
+        {
+          "action": "removed",
+          "slide": "complaints",
+          "n": null,
+          "title": "العيوب والشكاوى"
+        },
+        {
+          "action": "removed",
+          "slide": "who",
+          "n": null,
+          "title": "المشكلة في مين"
+        },
+        {
+          "action": "removed",
+          "slide": "d7",
+          "n": null,
+          "title": "خريطة المنصات… والقرار"
+        },
+        {
+          "action": "removed",
+          "slide": "why-odoo",
+          "n": null,
+          "title": "ليه اخترت Odoo"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20T17:01Z",
+      "note": "أول نسخة من العرض (45 شريحة)",
+      "changes": [
+        {
+          "action": "added",
+          "slide": "cover",
+          "n": 1,
+          "title": "Odoo والمنصات السحابية"
+        },
+        {
+          "action": "added",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض"
+        },
+        {
+          "action": "added",
+          "slide": "d1",
+          "n": 3,
+          "title": "تعالوا نتعرف على شركة النيل"
+        },
+        {
+          "action": "added",
+          "slide": "nile-map",
+          "n": 4,
+          "title": "شركة النيل: من المورد للزبون"
+        },
+        {
+          "action": "added",
+          "slide": "nile-q",
+          "n": 5,
+          "title": "السؤال اللي هنجاوبه"
+        },
+        {
+          "action": "added",
+          "slide": "d2",
+          "n": 6,
+          "title": "شركة النيل قبل الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "before-how",
+          "n": 7,
+          "title": "قبل الكلاود: كانت بتشتغل إزاي؟"
+        },
+        {
+          "action": "added",
+          "slide": "before-delay",
+          "n": 8,
+          "title": "التأخير قبل الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "before-server",
+          "n": 9,
+          "title": "سيرفر في المقر"
+        },
+        {
+          "action": "added",
+          "slide": "before-cons",
+          "n": 10,
+          "title": "عيوب قبل الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "d3",
+          "n": 11,
+          "title": "طب يعني إيه كلاود؟"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-what",
+          "n": 12,
+          "title": "يعني إيه كلاود"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-layers",
+          "n": 13,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-new",
+          "n": 14,
+          "title": "الكلاود جاب إيه جديد"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-why",
+          "n": 15,
+          "title": "ليه الناس اتجهت للكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "nile-after",
+          "n": 16,
+          "title": "شركة النيل بعد الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "nile-after-tbl",
+          "n": 17,
+          "title": "قبل وبعد الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-cons",
+          "n": 18,
+          "title": "عيوب الكلاود"
+        },
+        {
+          "action": "added",
+          "slide": "cloud-egypt",
+          "n": 19,
+          "title": "الكلاود في مصر"
+        },
+        {
+          "action": "added",
+          "slide": "d4",
+          "n": 20,
+          "title": "من SAP لـ Odoo"
+        },
+        {
+          "action": "added",
+          "slide": "erp-what",
+          "n": 21,
+          "title": "يعني إيه ERP"
+        },
+        {
+          "action": "added",
+          "slide": "timeline",
+          "n": 22,
+          "title": "خط زمني"
+        },
+        {
+          "action": "added",
+          "slide": "big-players",
+          "n": 23,
+          "title": "الكبار ومش مناسبين للنيل"
+        },
+        {
+          "action": "added",
+          "slide": "open-source",
+          "n": 24,
+          "title": "يعني إيه مفتوح المصدر"
+        },
+        {
+          "action": "added",
+          "slide": "d5",
+          "n": 25,
+          "title": "Odoo في شركة النيل"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-eco",
+          "n": 26,
+          "title": "Community وEnterprise وOCA"
+        },
+        {
+          "action": "added",
+          "slide": "odoo-pricing",
+          "n": 27,
+          "title": "تغيير الأسعار"
+        },
+        {
+          "action": "added",
+          "slide": "calc",
+          "n": 28,
+          "title": "حسبة شركة النيل"
+        },
+        {
+          "action": "added",
+          "slide": "day",
+          "n": 29,
+          "title": "يوم شغل مع Odoo"
+        },
+        {
+          "action": "added",
+          "slide": "code-move",
+          "n": 30,
+          "title": "البيعة جوه النظام"
+        },
+        {
+          "action": "added",
+          "slide": "result",
+          "n": 31,
+          "title": "النتيجة"
+        },
+        {
+          "action": "added",
+          "slide": "d6",
+          "n": 32,
+          "title": "نظرة نقدية"
+        },
+        {
+          "action": "added",
+          "slide": "erp-vs-gscm",
+          "n": 33,
+          "title": "ERP مقابل GSCM"
+        },
+        {
+          "action": "added",
+          "slide": "is-gscm",
+          "n": 34,
+          "title": "هل Odoo نظام GSCM"
+        },
+        {
+          "action": "added",
+          "slide": "functions",
+          "n": 35,
+          "title": "15 وظيفة"
+        },
+        {
+          "action": "added",
+          "slide": "versions",
+          "n": 36,
+          "title": "Odoo اتطور إزاي"
+        },
+        {
+          "action": "added",
+          "slide": "complaints",
+          "n": 37,
+          "title": "العيوب والشكاوى"
+        },
+        {
+          "action": "added",
+          "slide": "who",
+          "n": 38,
+          "title": "المشكلة في مين"
+        },
+        {
+          "action": "added",
+          "slide": "community",
+          "n": 39,
+          "title": "المجتمع"
+        },
+        {
+          "action": "added",
+          "slide": "compare",
+          "n": 40,
+          "title": "Odoo قدام العالميين"
+        },
+        {
+          "action": "added",
+          "slide": "d7",
+          "n": 41,
+          "title": "خريطة المنصات… والقرار"
+        },
+        {
+          "action": "added",
+          "slide": "map",
+          "n": 42,
+          "title": "خريطة 50 منصة"
+        },
+        {
+          "action": "added",
+          "slide": "decide",
+          "n": 43,
+          "title": "إمتى أغيّر؟"
+        },
+        {
+          "action": "added",
+          "slide": "why-odoo",
+          "n": 44,
+          "title": "ليه اخترت Odoo"
+        },
+        {
+          "action": "added",
+          "slide": "thanks",
+          "n": 45,
+          "title": "شكرًا"
+        }
+      ]
+    }
+  ]
+}

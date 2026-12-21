@@ -7,7 +7,7 @@
   var R = window.SlideRender, I = window.Slidesi18n, t = I.t;
   var SITE = window.SLIDES_SITE || { repo: '', branch: 'main' };
   var params = new URLSearchParams(location.search);
-  var deck, published = null, cur = 0, undoStack = [], redoStack = [], saveTimer, previewTimer, tab = 'html';
+  var deck, published = null, history = null, editMode = I.store('slides.editMode') !== '0', cur = 0, undoStack = [], redoStack = [], saveTimer, previewTimer, tab = 'html';
 
   function $(s) { return document.querySelector(s); }
   function el(tag, attrs, kids) {
@@ -53,6 +53,7 @@
     return fetch('decks/' + encodeURIComponent(slug) + '/deck.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { published = d; }, function () { published = null; })
+      .then(function () { return fetch('decks/' + encodeURIComponent(slug) + '/history.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) { history = h; }, function () {}); })
       .then(function () {
         var draft = I.store('slides.draft.' + slug);
         deck = draft ? JSON.parse(draft) : (published ? clone(published) : Object.assign(newDeck(), { slug: slug }));
@@ -104,7 +105,8 @@
   }
   function renderPreview() {
     var c = $('#canvas'); c.setAttribute('dir', deck.dir || 'rtl');
-    c.innerHTML = deck.slides[cur] ? R.slideHTML(deck.slides[cur], ctx(cur)) : '';
+    c.innerHTML = deck.slides[cur] ? R.slideHTML(deck.slides[cur], Object.assign(ctx(cur), { editText: true })) : '';
+    var f = c.querySelector('iframe'); if (f) f.addEventListener('load', function () { f.contentWindow.postMessage({ slidesEditMode: editMode }, '*'); });
     fit();
   }
   function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 350); }
@@ -124,6 +126,7 @@
     $('#code-pane').hidden = tab === 'info'; $('#info').hidden = tab !== 'info';
     if (tab !== 'info') { $('#code').value = s[tab] || ''; $('#code-hint').textContent = HINT[tab](); }
     $('#f-title').value = s.title || ''; $('#f-id').value = s.id || ''; $('#f-transition').value = s.transition || ''; $('#f-notes').value = s.notes || '';
+    renderSlideLog(s);
   }
   function select(i) {
     cur = Math.max(0, Math.min(deck.slides.length - 1, i));
@@ -131,6 +134,65 @@
     $('#pos').textContent = (cur + 1) + ' / ' + deck.slides.length;
     renderPreview(); renderPanel();
     var a = document.querySelector('.ed-slides > li.active'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+
+
+  // ---------- per-slide change log (decks/<slug>/history.json, written by `node tools/slides.mjs sync`) ----------
+  var ACT = { added: 'logAdded', edited: 'logEdited', removed: 'logRemoved' };
+  function when(iso) {
+    try { return new Date(iso).toLocaleString(I.lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; }
+  }
+  function renderSlideLog(s) {
+    var box = $('#slide-log'); if (!box) return;
+    var rows = [];
+    ((history && history.entries) || []).forEach(function (e) {
+      e.changes.forEach(function (c) { if (c.slide === s.id) rows.push('<li><b>' + t(ACT[c.action]) + '</b> · ' + R.esc(when(e.date)) + (e.note ? '<br><span>' + R.esc(e.note) + '</span>' : '') + '</li>'); });
+    });
+    box.innerHTML = rows.length ? '<ol>' + rows.join('') + '</ol>' : '<p>' + t('logNone') + '</p>';
+  }
+
+  // ---------- click a text in the preview to change it ----------
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEMPLATE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
+  function textNodes(root) {
+    var out = [], w = document.createTreeWalker(root, 4, { acceptNode: function (n) {
+      if (!/\S/.test(n.data)) return 2;
+      for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (SKIP[p.nodeName]) return 2;
+      return 1;
+    } }), n;
+    while ((n = w.nextNode())) out.push(n);
+    return out;
+  }
+  function count(hay, needle) { var n = 0, i = 0; while (needle && (i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length; } return n; }
+  function jsSafe(v) { return v.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, '\\n'); }
+  function applyTextEdit(d) {
+    var s = deck.slides[cur]; if (!s) return;
+    var before = JSON.stringify(deck), ok = false;
+    if (d.i != null) {
+      var tpl = document.createElement('template'); tpl.innerHTML = s.html || '';
+      var n = textNodes(tpl.content)[d.i];
+      if (n && n.data.trim() === d.old) {
+        var lead = n.data.match(/^\s*/)[0], trail = n.data.match(/\s*$/)[0];
+        n.data = lead + d.text + trail; s.html = tpl.innerHTML; ok = true;
+      }
+    }
+    if (!ok && count(s.html || '', d.old) === 1) { s.html = s.html.replace(d.old, d.text); ok = true; }
+    if (!ok && count(s.js || '', d.old) === 1) { s.js = s.js.replace(d.old, jsSafe(d.text)); ok = true; }
+    if (!ok && count(deck.head || '', d.old) === 1) { deck.head = deck.head.replace(d.old, d.text); ok = true; }
+    if (!ok) { status(t('textNotFound')); renderPreview(); return; }
+    undoStack.push(before); redoStack = [];
+    save(); renderListItem(cur);
+    if (tab !== 'info') $('#code').value = s[tab] || '';
+    status(t('textSaved'));
+  }
+  window.addEventListener('message', function (e) {
+    var f = document.querySelector('#canvas iframe');
+    if (!f || e.source !== f.contentWindow || !e.data || !e.data.slidesTextEdit) return;
+    applyTextEdit(e.data.slidesTextEdit);
+  });
+  function setEditMode(v) {
+    editMode = v; I.store('slides.editMode', v ? '1' : '0');
+    var b = $('#edit-mode'); if (b) { b.setAttribute('aria-pressed', v); b.classList.toggle('on', v); }
+    var f = document.querySelector('#canvas iframe'); if (f) f.contentWindow.postMessage({ slidesEditMode: v }, '*');
   }
 
   // ---------- slide operations ----------
@@ -217,6 +279,8 @@
   $('#up').onclick = function () { move(cur, cur - 1); }; $('#down').onclick = function () { move(cur, cur + 1); };
   $('#prev').onclick = function () { select(cur - 1); }; $('#next').onclick = function () { select(cur + 1); };
   $('#rerun').onclick = renderPreview;
+  $('#edit-mode').onclick = function () { setEditMode(!editMode); };
+  setEditMode(editMode);
   $('#settings').onclick = settings; $('#deck-title').onclick = settings;
   $('#export').onclick = exportJson;
   $('#import').onclick = function () { $('#import-file').click(); };

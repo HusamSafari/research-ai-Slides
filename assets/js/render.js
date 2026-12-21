@@ -54,6 +54,30 @@
     ".then(function(u){done({url:u})},function(err){done({error:String(err&&err.message||err)})})}" +
     "if(window.modernScreenshot)go();else{var sc=document.createElement('script');sc.src=d.lib;sc.onload=go;sc.onerror=function(){done({error:'lib'})};document.head.appendChild(sc)}})})();";
 
+
+  // Editor only: click any text in the preview to change it in place. Runs right after the slide's HTML and
+  // before its JavaScript, so text written in the HTML gets its position (__si); text added later by the
+  // slide's script has none and is looked up in the JavaScript instead (see editor.js).
+  var EDIT_JS =
+    "(function(){var SKIP={SCRIPT:1,STYLE:1,TEMPLATE:1,NOSCRIPT:1,TEXTAREA:1};" +
+    "function walk(root,cb){var w=document.createTreeWalker(root,4,{acceptNode:function(n){if(!/\\S/.test(n.data))return 2;for(var p=n.parentNode;p&&p!==root;p=p.parentNode)if(SKIP[p.nodeName])return 2;return 1}});var n,i=0;while((n=w.nextNode()))cb(n,i++)}" +
+    "if(!window.__ED_NOTAG)walk(document.body,function(n,i){n.__si=i});" +
+    "var st=document.createElement('style');st.textContent='html.ed-on .__ed-hl{outline:2px dashed #1a73e8!important;outline-offset:2px;cursor:text!important}#__ed{position:fixed;z-index:2147483647;margin:0;background:#fffbe6;color:#202124;border:2px solid #1a73e8;border-radius:6px;padding:2px 6px;resize:none;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25);outline:none}';" +
+    "document.head.appendChild(st);var H=document.documentElement,on=true,hl=null,ta=null;H.classList.add('ed-on');" +
+    "addEventListener('message',function(e){if(e.data&&'slidesEditMode' in e.data){on=!!e.data.slidesEditMode;H.classList.toggle('ed-on',on);if(!on&&hl){hl.classList.remove('__ed-hl');hl=null}}});" +
+    "function textAt(x,y){var n=null;if(document.caretRangeFromPoint){var r=document.caretRangeFromPoint(x,y);n=r&&r.startContainer}else if(document.caretPositionFromPoint){var p=document.caretPositionFromPoint(x,y);n=p&&p.offsetNode}" +
+    "if(!n||n.nodeType!==3||!/\\S/.test(n.data))return null;var rg=document.createRange();rg.selectNodeContents(n);var b=rg.getBoundingClientRect();if(x<b.left-4||x>b.right+4||y<b.top-4||y>b.bottom+4)return null;return n}" +
+    "addEventListener('mousemove',function(e){if(!on||ta)return;var n=textAt(e.clientX,e.clientY),el=n&&n.parentElement;if(el===hl)return;if(hl)hl.classList.remove('__ed-hl');hl=el;if(el)el.classList.add('__ed-hl')},true);" +
+    "function open(n){var rg=document.createRange();rg.selectNodeContents(n);var b=rg.getBoundingClientRect(),cs=getComputedStyle(n.parentElement),old=n.data.trim();" +
+    "ta=document.createElement('textarea');ta.id='__ed';ta.value=old;ta.dir=cs.direction;" +
+    "ta.style.cssText+=';left:'+Math.max(2,b.left-8)+'px;top:'+Math.max(2,b.top-4)+'px;width:'+Math.min(innerWidth-8,Math.max(180,b.width+40))+'px;font:'+cs.fontWeight+' '+cs.fontSize+'/'+cs.lineHeight+' '+cs.fontFamily;" +
+    "document.body.appendChild(ta);function fit(){ta.style.height='auto';ta.style.height=ta.scrollHeight+4+'px'}fit();ta.focus();ta.select();ta.oninput=fit;" +
+    "var done=false;function close(save){if(done)return;done=true;var v=ta.value.replace(/\\s+$/,'');ta.remove();ta=null;if(!save||v===old)return;" +
+    "var lead=n.data.match(/^\\s*/)[0],trail=n.data.match(/\\s*$/)[0];n.data=lead+v+trail;parent.postMessage({slidesTextEdit:{i:n.__si==null?null:n.__si,old:old,text:v}},'*')}" +
+    "ta.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();close(true)}else if(e.key==='Escape'){e.preventDefault();close(false)}};ta.onblur=function(){close(true)}}" +
+    "function grab(e){if(!on||(e.target&&e.target.id==='__ed'))return;if(ta&&e.type==='mousedown')ta.blur();var n=textAt(e.clientX,e.clientY);if(!n)return;e.preventDefault();e.stopPropagation();if(e.type==='click'&&!ta){if(hl){hl.classList.remove('__ed-hl');hl=null}open(n)}}" +
+    "addEventListener('click',grab,true);addEventListener('mousedown',grab,true)})();";
+
   function isFullDoc(h) { return /^\s*(<!doctype|<html[\s>])/i.test(h || ''); }
 
   // Build the iframe document for one slide.
@@ -75,6 +99,10 @@
       // A complete document: inject only <base> and key forwarding, keep everything else as written.
       var d = String(s.html);
       var inject = baseHref + keys;
+      if (ctx.editText) {
+        var ed = '<script>window.__ED_NOTAG=1;' + EDIT_JS + '<\/script>';
+        d = /<\/body>/i.test(d) ? d.replace(/<\/body>/i, ed + '</body>') : d + ed;
+      }
       return /<head[^>]*>/i.test(d) ? d.replace(/<head[^>]*>/i, function (m) { return m + inject; }) : inject + d;
     }
     return '<!DOCTYPE html><html lang="' + esc(lang) + '" dir="' + esc(dir) + '"><head><meta charset="utf-8">' + baseHref +
@@ -83,6 +111,7 @@
       (s.css ? '<style>' + s.css + '</style>' : '') +
       keys + '</head><body class="slide-' + esc(s.id || '') + '">' +
       (s.html || '') +
+      (ctx.editText ? '<script>' + EDIT_JS + '<\/script>' : '') +
       (s.js ? '<script>' + closeScript(s.js) + '<\/script>' : '') +
       '</body></html>';
   }

@@ -253,10 +253,18 @@
   }
 
   // Keys pressed while a slide (iframe) has focus are forwarded here.
+  // A slide may also ask to jump to another slide by id: parent.postMessage({ slidesGoto: 'slide-id' }, '*')
   window.addEventListener('message', function (e) {
-    var k = e.data && e.data.slidesKey; if (!k || !revealDeck) return;
+    if (!e.data || !revealDeck) return;
     var fromSlide = [].some.call(document.querySelectorAll('.reveal .slide-frame'), function (f) { return f.contentWindow === e.source; });
     if (!fromSlide) return;
+    if (e.data.slidesGoto) {
+      var secs = [].slice.call(document.querySelectorAll('.reveal .slides > section'));
+      var at = secs.findIndex(function (sec) { return sec.id === String(e.data.slidesGoto); });
+      if (at >= 0) revealDeck.slide(at);
+      return;
+    }
+    var k = e.data.slidesKey; if (!k) return;
     var R2 = revealDeck;
     var map = { ArrowLeft: R2.left, ArrowRight: R2.right, ArrowUp: R2.up, ArrowDown: R2.down, PageUp: R2.prev, PageDown: R2.next, ' ': R2.next,
       Escape: R2.toggleOverview, o: R2.toggleOverview, O: R2.toggleOverview, b: R2.togglePause, B: R2.togglePause, '.': R2.togglePause,

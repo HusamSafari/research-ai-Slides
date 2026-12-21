@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="assets/js/gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slides — المحرر</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -45,6 +46,7 @@
       <span id="pos"></span>
       <button class="btn ghost sm" id="next" type="button">›</button>
       <button class="btn ghost sm" id="rerun" type="button" data-t="rerun"></button>
+      <button class="btn ghost sm ed-toggle" id="edit-mode" type="button" aria-pressed="true" data-t="editText"></button>
       <span class="spacer"></span>
       <button class="btn ghost sm" id="dup" type="button" data-t="duplicate"></button>
       <button class="btn ghost sm" id="up" type="button" data-t="moveUp"></button>
@@ -68,6 +70,7 @@
       <label class="fld"><span data-t="slideId"></span><input id="f-id" dir="ltr" pattern="[A-Za-z0-9_-]+"></label>
       <label class="fld"><span data-t="transitionSlide"></span><select id="f-transition"><option value="" data-t="defaultOpt"></option><option>slide</option><option>fade</option><option>convex</option><option>concave</option><option>zoom</option><option>none</option></select></label>
       <label class="fld"><span data-t="notes"></span><textarea id="f-notes" rows="6" dir="auto"></textarea></label>
+      <div class="fld"><span data-t="slideLog"></span><div id="slide-log" class="slide-log"></div></div>
     </form>
   </aside>
 </div>

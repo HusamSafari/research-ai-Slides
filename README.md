@@ -91,6 +91,32 @@ Every push to `main` deploys to production; every other branch / pull request ge
 - Built-in CSS variables: `--font --ink --ink-2 --muted --bg --bg-2 --card --line --slate --brass --olive --night --gold --brand`.
 - Keys pressed inside a slide (outside form fields) still drive the presentation.
 
+## Change log
+
+`node tools/slides.mjs sync` keeps `decks/<slug>/history.json`: every time it runs it compares each slide with the
+fingerprint saved last time and records which slides were **added**, **edited** or **removed**, with the time.
+Add a note with `node tools/slides.mjs sync --note "what changed"`. Run sync before every commit.
+
+- Library cards show the last change: when, and which slide (click it to open that slide).
+- `changes.html?deck=<slug>` lists every change, newest first; pick a slide to see only its history.
+- In the editor, **Slide info** shows the history of the current slide.
+
+## Editing text directly
+
+In the editor, **✎ Click to edit text** is on by default: click any text in the preview, type, press Enter
+(Esc cancels, Shift+Enter adds a line). Text written in the slide HTML is changed in the HTML; text that the
+slide's JavaScript writes (dashboards, charts) is found in the JavaScript and changed there. If the same text
+appears more than once in the code, the editor asks you to change it in the HTML or JavaScript tab.
+Turn the button off to click buttons and tabs inside interactive slides.
+
+## Password screen
+
+`assets/js/gate.js` puts a password screen in front of every page and remembers it in the browser.
+It is a simple lock for a static site, not real security: the files stay public. For real protection use
+Cloudflare Access (Zero Trust → Access → Applications) on the site's domain.
+To change the password, open the browser console on the site, run `gateHash('slides:<new password>')`
+and put the result in `HASHES` in `assets/js/gate.js`.
+
 ## Download: PDF, PowerPoint, Google Slides
 
 The player's **Download** button offers:
