@@ -1,30 +1,30 @@
 {
   "hashes": {
     "cover": "690bff04f53f",
-    "agenda": "37bb15317684",
-    "nile": "0142079b0ccf",
-    "owner-wish": "b81a5c9c4041",
-    "before": "7b8e09615181",
-    "need": "76ccd9a003ac",
-    "options": "aba69e658366",
-    "cloud-what": "0658a23a2cbe",
-    "cloud-glossary": "604602e2d3d5",
-    "cloud-terms": "d1621a0009c4",
-    "cloud-types": "b5af879c3cb1",
-    "cloud-where": "a2e2243e0fe1",
-    "cloud-cost": "d656ecf2ebc9",
-    "cloud-stats": "1a1663f4f782",
-    "cloud-cases": "ce1ab23d6ab8",
-    "cloud-backup": "584a19874584",
-    "cloud-benefits-1": "1e0bef0f9b9d",
-    "cloud-benefits-2": "b1006a43ea47",
-    "cloud-benefits-3": "83c7d8d398a6",
-    "cloud-cons": "d5fa24496044",
-    "cloud-cons-2": "92ce30faafe8",
+    "agenda": "0cea21242edb",
+    "nile": "b285e2cee234",
+    "owner-wish": "d3d355b17c2b",
+    "before": "df77fd0772f8",
+    "need": "4ba3408a3577",
+    "options": "c3a3bf3ff7e8",
+    "cloud-what": "e40a44fe8b03",
+    "cloud-glossary": "f3f9c5bf9ea8",
+    "cloud-terms": "fc54b39693f8",
+    "cloud-types": "8dc49fa1a712",
+    "cloud-where": "f05d4d4478fa",
+    "cloud-cost": "26ccbefef964",
+    "cloud-stats": "1dc833857e62",
+    "cloud-cases": "bb6ea56107c0",
+    "cloud-backup": "5af4ab5d486d",
+    "cloud-benefits-1": "4b114d26e3d1",
+    "cloud-benefits-2": "02f8daacafc9",
+    "cloud-benefits-3": "2a8f3f38ea28",
+    "cloud-cons": "781b1567cdb7",
+    "cloud-cons-2": "e818b3608c5c",
     "erp": "1024ab6be28c",
     "compare": "db6109064c2c",
-    "odoo-who": "8862cbcc53d7",
-    "odoo-numbers": "4fe99ee7c304",
+    "odoo-who": "25e1127649c0",
+    "odoo-numbers": "c32260eadf46",
     "odoo-glossary": "2de59d8bf670",
     "pricing": "e90442cd90ff",
     "local-scm": "27e38b1ca952",
@@ -100,6 +100,210 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:43Z",
+      "note": "agenda group titles + benefit title format",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:43Z",
+      "note": "Add (Cloud) beside السحابة in labels",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "agenda",
+          "n": 2,
+          "title": "خريطة العرض: الرحلة في 6 محطات"
+        },
+        {
+          "action": "edited",
+          "slide": "before",
+          "n": 5,
+          "title": "قبل السحابة — داشبورد"
+        },
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 7,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-what",
+          "n": 8,
+          "title": "ما السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-glossary",
+          "n": 9,
+          "title": "مصطلحات السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-terms",
+          "n": 10,
+          "title": "IaaS وPaaS وSaaS"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-types",
+          "n": 11,
+          "title": "أنواع السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-where",
+          "n": 12,
+          "title": "أنواع السحابة ومكان البيانات"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 14,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cases",
+          "n": 15,
+          "title": "هل وفّرت السحابة؟"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-backup",
+          "n": 16,
+          "title": "النسخ الاحتياطي"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-1",
+          "n": 17,
+          "title": "مزايا السحابة 1"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-2",
+          "n": 18,
+          "title": "مزايا السحابة 2"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-benefits-3",
+          "n": 19,
+          "title": "مزايا السحابة 3"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons",
+          "n": 20,
+          "title": "عيوب السحابة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cons-2",
+          "n": 21,
+          "title": "مصطلحات عيوب السحابة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:42Z",
+      "note": "need layout",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:42Z",
+      "note": "need slide clearer, no Nile card",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:41Z",
+      "note": "Remove irrelevant Nile cards; owner dream title",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "nile",
+          "n": 3,
+          "title": "شركة النيل"
+        },
+        {
+          "action": "edited",
+          "slide": "owner-wish",
+          "n": 4,
+          "title": "حلم المدير"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 14,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-who",
+          "n": 24,
+          "title": "من هي Odoo؟"
+        },
+        {
+          "action": "edited",
+          "slide": "odoo-numbers",
+          "n": 25,
+          "title": "Odoo بالأرقام"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:41Z",
       "note": "Remove fictional-data disclaimers",
