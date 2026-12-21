@@ -5,14 +5,14 @@
     "nile": "84889b71f431",
     "owner-wish": "d3d355b17c2b",
     "before": "df77fd0772f8",
-    "need": "4ba3408a3577",
-    "options": "c3a3bf3ff7e8",
+    "need": "f1342f6af1a3",
+    "options": "5811f7877b4f",
     "cloud-what": "e34273c1d968",
     "cloud-glossary": "d19bcc1372d1",
     "cloud-terms": "8878654f55e8",
     "cloud-types": "3103a36b2e09",
     "cloud-where": "a13af4a6910a",
-    "cloud-cost": "26ccbefef964",
+    "cloud-cost": "5212139e6e5c",
     "cloud-stats": "1dc833857e62",
     "cloud-cases": "c3c3851d994f",
     "cloud-backup": "90286f389a54",
@@ -100,6 +100,42 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T15:07Z",
+      "note": "need notes",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T15:07Z",
+      "note": "Replace R-codes with Arabic requirement numbers",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "need",
+          "n": 6,
+          "title": "لماذا بحثت النيل عن حل؟"
+        },
+        {
+          "action": "edited",
+          "slide": "options",
+          "n": 7,
+          "title": "الحلول المتاحة"
+        },
+        {
+          "action": "edited",
+          "slide": "cloud-cost",
+          "n": 13,
+          "title": "السحابة بالأرقام"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T15:02Z",
       "note": "remove disclaimer from dashboard speaker notes",
