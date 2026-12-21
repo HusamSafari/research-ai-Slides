@@ -14,7 +14,7 @@
     "cloud-types": "ad5c5cd99237",
     "cloud-where": "e665f9f37e54",
     "cloud-cost": "1ce7b38125c4",
-    "cloud-stats": "fbad8186d0fe",
+    "cloud-stats": "13fd93cbaacd",
     "cloud-cases": "5ea9cc02882b",
     "cloud-benefits-1": "6bae50885c70",
     "cloud-benefits-2": "1be610d868f4",
@@ -46,7 +46,7 @@
     "shots-po": "c73f77920949",
     "shots-transfer": "2ffe26c80798",
     "shots-pos": "318f9db37c9e",
-    "refs": "d7023f667ee9",
+    "refs": "ea574aaa8411",
     "thanks": "8ea3f02b90e1"
   },
   "titles": {
@@ -100,6 +100,48 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-21T14:28Z",
+      "note": "refs spacing",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 47,
+          "title": "المراجع"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:28Z",
+      "note": "stats tweak",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 15,
+          "title": "السحابة عالميًا بالأرقام"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21T14:28Z",
+      "note": "cloud-stats: real Synergy figures, competition",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cloud-stats",
+          "n": 15,
+          "title": "السحابة عالميًا بالأرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "refs",
+          "n": 47,
+          "title": "المراجع"
+        }
+      ]
+    },
     {
       "date": "2026-12-21T14:20Z",
       "note": "agenda fix",
