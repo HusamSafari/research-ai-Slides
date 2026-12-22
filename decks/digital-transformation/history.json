@@ -1,0 +1,306 @@
+{
+  "hashes": {
+    "cover": "92babf10b56e",
+    "exam": "aadb46981237",
+    "challenges": "709f010c0a27",
+    "concepts": "8eccb4864eaa",
+    "idea": "3cdd14a2c0db",
+    "facts": "a98ada6ba661",
+    "vpc1": "f88b29ebca57",
+    "vpc2": "3d1c2b7d1d39",
+    "lean": "87f2f7190e5f",
+    "uvp": "db843a788518",
+    "bmc": "642505423875",
+    "finance": "7a3351e3d67d",
+    "ai": "95b3f581514d",
+    "metrics": "b43a2543891a",
+    "roadmap": "262fc9e1bf1f",
+    "risks": "1ac0184f5b1b",
+    "impact": "20a2753d65b5",
+    "recs": "dcbe51ee754a",
+    "sources": "3d196e96e2e0",
+    "thanks": "b3e95510b0aa"
+  },
+  "titles": {
+    "cover": "الغلاف",
+    "exam": "ماذا يطلب الامتحان",
+    "challenges": "التحديات الستة",
+    "concepts": "المفاهيم",
+    "idea": "الفكرة",
+    "facts": "أرقام",
+    "vpc1": "Customer Profile",
+    "vpc2": "Value Map",
+    "lean": "Lean Canvas",
+    "uvp": "التميّز",
+    "bmc": "Business Model Canvas",
+    "finance": "النموذج المالي",
+    "ai": "الذكاء الاصطناعي",
+    "metrics": "المؤشرات",
+    "roadmap": "خارطة الطريق",
+    "risks": "المخاطر",
+    "impact": "الأثر",
+    "recs": "التوصيات",
+    "sources": "المصادر",
+    "thanks": "شكرًا"
+  },
+  "entries": [
+    {
+      "date": "2026-12-22T10:29Z",
+      "note": "polish3",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "challenges",
+          "n": 3,
+          "title": "التحديات الستة"
+        },
+        {
+          "action": "edited",
+          "slide": "vpc2",
+          "n": 8,
+          "title": "Value Map"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22T10:29Z",
+      "note": "polish2",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "exam",
+          "n": 2,
+          "title": "ماذا يطلب الامتحان"
+        },
+        {
+          "action": "edited",
+          "slide": "idea",
+          "n": 5,
+          "title": "الفكرة"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22T10:27Z",
+      "note": "polish",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "exam",
+          "n": 2,
+          "title": "ماذا يطلب الامتحان"
+        },
+        {
+          "action": "edited",
+          "slide": "concepts",
+          "n": 4,
+          "title": "المفاهيم"
+        },
+        {
+          "action": "edited",
+          "slide": "idea",
+          "n": 5,
+          "title": "الفكرة"
+        },
+        {
+          "action": "edited",
+          "slide": "facts",
+          "n": 6,
+          "title": "أرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "vpc1",
+          "n": 7,
+          "title": "Customer Profile"
+        },
+        {
+          "action": "edited",
+          "slide": "vpc2",
+          "n": 8,
+          "title": "Value Map"
+        },
+        {
+          "action": "edited",
+          "slide": "lean",
+          "n": 9,
+          "title": "Lean Canvas"
+        },
+        {
+          "action": "edited",
+          "slide": "uvp",
+          "n": 10,
+          "title": "التميّز"
+        },
+        {
+          "action": "edited",
+          "slide": "bmc",
+          "n": 11,
+          "title": "Business Model Canvas"
+        },
+        {
+          "action": "edited",
+          "slide": "finance",
+          "n": 12,
+          "title": "النموذج المالي"
+        },
+        {
+          "action": "edited",
+          "slide": "ai",
+          "n": 13,
+          "title": "الذكاء الاصطناعي"
+        },
+        {
+          "action": "edited",
+          "slide": "roadmap",
+          "n": 15,
+          "title": "خارطة الطريق"
+        },
+        {
+          "action": "edited",
+          "slide": "recs",
+          "n": 18,
+          "title": "التوصيات"
+        },
+        {
+          "action": "edited",
+          "slide": "sources",
+          "n": 19,
+          "title": "المصادر"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22T10:25Z",
+      "note": "new deck: digital transformation",
+      "changes": [
+        {
+          "action": "added",
+          "slide": "cover",
+          "n": 1,
+          "title": "الغلاف"
+        },
+        {
+          "action": "added",
+          "slide": "exam",
+          "n": 2,
+          "title": "ماذا يطلب الامتحان"
+        },
+        {
+          "action": "added",
+          "slide": "challenges",
+          "n": 3,
+          "title": "التحديات الستة"
+        },
+        {
+          "action": "added",
+          "slide": "concepts",
+          "n": 4,
+          "title": "المفاهيم"
+        },
+        {
+          "action": "added",
+          "slide": "idea",
+          "n": 5,
+          "title": "الفكرة"
+        },
+        {
+          "action": "added",
+          "slide": "facts",
+          "n": 6,
+          "title": "أرقام"
+        },
+        {
+          "action": "added",
+          "slide": "vpc1",
+          "n": 7,
+          "title": "Customer Profile"
+        },
+        {
+          "action": "added",
+          "slide": "vpc2",
+          "n": 8,
+          "title": "Value Map"
+        },
+        {
+          "action": "added",
+          "slide": "lean",
+          "n": 9,
+          "title": "Lean Canvas"
+        },
+        {
+          "action": "added",
+          "slide": "uvp",
+          "n": 10,
+          "title": "التميّز"
+        },
+        {
+          "action": "added",
+          "slide": "bmc",
+          "n": 11,
+          "title": "Business Model Canvas"
+        },
+        {
+          "action": "added",
+          "slide": "finance",
+          "n": 12,
+          "title": "النموذج المالي"
+        },
+        {
+          "action": "added",
+          "slide": "ai",
+          "n": 13,
+          "title": "الذكاء الاصطناعي"
+        },
+        {
+          "action": "added",
+          "slide": "metrics",
+          "n": 14,
+          "title": "المؤشرات"
+        },
+        {
+          "action": "added",
+          "slide": "roadmap",
+          "n": 15,
+          "title": "خارطة الطريق"
+        },
+        {
+          "action": "added",
+          "slide": "risks",
+          "n": 16,
+          "title": "المخاطر"
+        },
+        {
+          "action": "added",
+          "slide": "impact",
+          "n": 17,
+          "title": "الأثر"
+        },
+        {
+          "action": "added",
+          "slide": "recs",
+          "n": 18,
+          "title": "التوصيات"
+        },
+        {
+          "action": "added",
+          "slide": "sources",
+          "n": 19,
+          "title": "المصادر"
+        },
+        {
+          "action": "added",
+          "slide": "thanks",
+          "n": 20,
+          "title": "شكرًا"
+        },
+        {
+          "action": "removed",
+          "slide": "slide-1",
+          "n": null,
+          "title": "الشريحة الأولى"
+        }
+      ]
+    }
+  ]
+}
