@@ -1,25 +1,25 @@
 {
   "hashes": {
-    "cover": "9ac0919cc414",
-    "exam": "aadb46981237",
-    "challenges": "709f010c0a27",
-    "concepts": "8eccb4864eaa",
-    "idea": "3cdd14a2c0db",
-    "facts": "a98ada6ba661",
-    "vpc1": "f88b29ebca57",
-    "vpc2": "3d1c2b7d1d39",
-    "lean": "87f2f7190e5f",
-    "uvp": "db843a788518",
-    "bmc": "642505423875",
-    "finance": "7a3351e3d67d",
-    "ai": "95b3f581514d",
-    "metrics": "b43a2543891a",
-    "roadmap": "262fc9e1bf1f",
-    "risks": "1ac0184f5b1b",
-    "impact": "20a2753d65b5",
-    "recs": "dcbe51ee754a",
-    "sources": "3d196e96e2e0",
-    "thanks": "79eb55de2750"
+    "cover": "12639edc39d0",
+    "exam": "73614e5aede8",
+    "challenges": "f91c75f355f2",
+    "concepts": "c5459f7b3699",
+    "idea": "dc679152043a",
+    "facts": "0c6b74a9634a",
+    "vpc1": "5e644d5a51e2",
+    "vpc2": "6dc4cf622bbf",
+    "lean": "29928163dc4d",
+    "uvp": "f2bc810a10d0",
+    "bmc": "9730f33fad9c",
+    "finance": "ab872ce29245",
+    "ai": "a7879e08e28d",
+    "metrics": "d67f03aaefc4",
+    "roadmap": "584fe0ec32a3",
+    "risks": "a206f35a7b15",
+    "impact": "f6a58ba5d938",
+    "recs": "0299050067d0",
+    "sources": "bdb3eecd9584",
+    "thanks": "7e26f1c6198f"
   },
   "titles": {
     "cover": "الغلاف",
@@ -44,6 +44,132 @@
     "thanks": "شكرًا"
   },
   "entries": [
+    {
+      "date": "2026-12-22T10:50Z",
+      "note": "fintech redesign",
+      "changes": [
+        {
+          "action": "edited",
+          "slide": "cover",
+          "n": 1,
+          "title": "الغلاف"
+        },
+        {
+          "action": "edited",
+          "slide": "exam",
+          "n": 2,
+          "title": "ماذا يطلب الامتحان"
+        },
+        {
+          "action": "edited",
+          "slide": "challenges",
+          "n": 3,
+          "title": "التحديات الستة"
+        },
+        {
+          "action": "edited",
+          "slide": "concepts",
+          "n": 4,
+          "title": "المفاهيم"
+        },
+        {
+          "action": "edited",
+          "slide": "idea",
+          "n": 5,
+          "title": "الفكرة"
+        },
+        {
+          "action": "edited",
+          "slide": "facts",
+          "n": 6,
+          "title": "أرقام"
+        },
+        {
+          "action": "edited",
+          "slide": "vpc1",
+          "n": 7,
+          "title": "Customer Profile"
+        },
+        {
+          "action": "edited",
+          "slide": "vpc2",
+          "n": 8,
+          "title": "Value Map"
+        },
+        {
+          "action": "edited",
+          "slide": "lean",
+          "n": 9,
+          "title": "Lean Canvas"
+        },
+        {
+          "action": "edited",
+          "slide": "uvp",
+          "n": 10,
+          "title": "التميّز"
+        },
+        {
+          "action": "edited",
+          "slide": "bmc",
+          "n": 11,
+          "title": "Business Model Canvas"
+        },
+        {
+          "action": "edited",
+          "slide": "finance",
+          "n": 12,
+          "title": "النموذج المالي"
+        },
+        {
+          "action": "edited",
+          "slide": "ai",
+          "n": 13,
+          "title": "الذكاء الاصطناعي"
+        },
+        {
+          "action": "edited",
+          "slide": "metrics",
+          "n": 14,
+          "title": "المؤشرات"
+        },
+        {
+          "action": "edited",
+          "slide": "roadmap",
+          "n": 15,
+          "title": "خارطة الطريق"
+        },
+        {
+          "action": "edited",
+          "slide": "risks",
+          "n": 16,
+          "title": "المخاطر"
+        },
+        {
+          "action": "edited",
+          "slide": "impact",
+          "n": 17,
+          "title": "الأثر"
+        },
+        {
+          "action": "edited",
+          "slide": "recs",
+          "n": 18,
+          "title": "التوصيات"
+        },
+        {
+          "action": "edited",
+          "slide": "sources",
+          "n": 19,
+          "title": "المصادر"
+        },
+        {
+          "action": "edited",
+          "slide": "thanks",
+          "n": 20,
+          "title": "شكرًا"
+        }
+      ]
+    },
     {
       "date": "2026-12-22T10:39Z",
       "note": "cover dark, student name",
